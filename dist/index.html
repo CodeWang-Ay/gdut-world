@@ -1,0 +1,3476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081d30">
+  <link rel="icon" href="seal.svg">
+  <title>地球 Online · 广工 | 六校区漫游</title>
+  <style>:root{--sea:#081d30;--sky:#123550;--sun:#ffda71;--snow:#f7fbff;--ice:#d8ebf5;--pad:clamp(24px,5.4vw,98px);color:var(--snow);background:var(--sea);font:16px/1.45 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;transition:background-color .18s,transform .18s}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+button:active{transform:scale(.97)}
+button:disabled{cursor:default}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.symbols{position:absolute;width:0;height:0}
+.reverse{transform:rotate(180deg)}
+#chooser{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:max(26px,env(safe-area-inset-top)) var(--pad) max(5vh,env(safe-area-inset-bottom));gap:clamp(26px,5.5vh,76px)}
+.scene,.scene:after,.scene img{position:absolute;inset:0;width:100%;height:100%}
+.scene{z-index:-1;overflow:hidden;background:var(--sky)}
+.scene img{object-fit:cover;object-position:50% 42%}
+.scene:after{content:'';background:linear-gradient(0deg,var(--sea) 0%,#081d30e0 19%,#081d3030 62%,transparent 75%,#081d3080),linear-gradient(90deg,#081d3099,transparent 68%)}
+.scene .enter{animation:arrive .5s ease both}
+@keyframes arrive{from{opacity:.5;transform:scale(1.025)}}
+header,.brand,.where,.route,.stepper,.actions,.actions button,.stepper button,#back,#from,.bar,.bar strong,.bar button,.ticket-title,.routeNames{display:flex;align-items:center}
+header,.summary,.route{justify-content:space-between}
+header{gap:10px}
+.brand,.ticket-title{gap:11px;font-size:20px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.brand svg,.ticket-title svg,.bar strong svg{width:38px;height:38px;stroke-width:1.45}
+.brand i{font:italic 950 1.15em/1 Avenir Next,Arial,sans-serif;letter-spacing:-.04em;color:var(--sun)}
+#mobile,#record,#back,#from{font-weight:650;font-size:14px;border-radius:40px;padding:9px 17px;background:#081d3099;backdrop-filter:blur(14px);gap:10px}
+#record b{color:var(--sun);margin-left:7px;font-variant-numeric:tabular-nums}
+#back:hover,.actions button:hover,.stepper button:hover{background-color:#123550}
+.summary{display:flex;align-items:flex-end;margin-top:auto;padding-top:14vh}
+.where{font-size:16px;font-weight:650;letter-spacing:.06em;gap:9px}
+.where svg,#from svg{color:var(--sun)}
+.rule{width:30px;height:1px;background:currentColor;opacity:.6;margin:0 6px}
+#english,.route small{font:650 12px/1.3 Avenir Next,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+#name{font-size:clamp(62px,6.4vw,115px);font-weight:850;letter-spacing:.025em;margin:13px 0 12px;line-height:1.14}
+#sites{font-size:clamp(16px,1.35vw,23px);font-weight:550;letter-spacing:.05em;color:var(--ice)}
+#sites,#name,.where,.brand{text-shadow:0 2px 18px #081d3055}
+#from{margin-bottom:18px;width:max-content;color:var(--sun)}
+.actions,.stepper{gap:12px}
+.actions{margin-top:clamp(20px,3.7vh,44px);flex-wrap:wrap}
+.actions button,.stepper button,.ticket-actions button{justify-content:center;gap:10px;font-weight:650;padding:0 22px;min-height:52px;border-radius:40px;backdrop-filter:blur(16px);background:#081d3066;border:1px solid #d8ebf578}
+.actions .primary,.ticket-actions .primary{background:var(--sun);color:var(--sea);gap:24px;font-weight:800;border-color:transparent}
+.actions .primary:hover,.ticket-actions .primary:hover{background:var(--snow)}
+.stepper button{width:50px;min-height:50px;padding:0}
+.route{margin-bottom:15px;gap:18px}
+.route b{letter-spacing:.1em}
+.route span{height:1px;flex:1;background:#d8ebf54d}
+.route small{font-size:11px;color:var(--ice)}
+#stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,24px)}
+.stop{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;min-height:85px;aspect-ratio:1.68;display:flex;align-items:flex-end;padding:12px 14px;font-size:clamp(16px,1.32vw,22px);font-weight:700;letter-spacing:.04em}
+.stop img,.stop:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+.stop:before{content:'';z-index:-1;background:linear-gradient(0deg,#081d30e6,transparent 90%)}
+.stop:hover:not(:disabled) img{transform:scale(1.09)}
+.stop[aria-pressed=true]{outline:3px solid var(--sun);outline-offset:3px;color:var(--sun)}
+.stop[aria-pressed=true]:after{content:'';position:absolute;right:12px;bottom:19px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.stop small{position:absolute;top:7px;right:7px;padding:3px 7px;background:#081d30c9;color:var(--snow);font-size:11px;border-radius:6px}
+#game,#journey{position:fixed;inset:0}
+#game{display:flex;flex-direction:column}
+.bar{gap:12px;padding:calc(env(safe-area-inset-top) + 5px) max(14px,env(safe-area-inset-right)) 5px max(14px,env(safe-area-inset-left));font-size:14px}
+.bar strong{gap:9px;margin-right:auto;letter-spacing:.04em}
+.bar strong svg{width:27px;height:27px}
+.bar button{font-size:14px;gap:6px;justify-content:center;padding:0 10px;height:34px;border-radius:8px;font-weight:650}
+.bar button:hover{background:var(--sky)}
+.bar #switch{background:var(--sun);color:var(--sea)}
+.bar #switch:hover{background:var(--snow)}
+#station{color:var(--sun);font-size:13px}
+#station:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--sun)}
+.bar button svg{width:17px;height:17px}
+kbd{border-radius:4px;border:1px solid #081d3055;padding:0 5px;font:600 12px/16px system-ui}
+#stage{flex:1;min-height:0}
+iframe{display:block;width:100%;height:100%;border:0}
+#journey{background:linear-gradient(150deg,var(--sky),var(--sea));display:grid;place-items:center;z-index:2;text-align:center}
+.ticket{width:min(540px,88vw)}
+.ticket-title,.routeNames{justify-content:center;gap:14px}
+.ticket-title{font-size:16px;color:var(--sun)}
+.routeNames{margin:28px 0;font-size:clamp(20px,4.8vw,42px);letter-spacing:.04em;font-weight:750}
+.routeNames svg{width:1em;height:1em;color:var(--sun)}
+.ticket p{color:var(--ice);margin:28px 0;font-variant-numeric:tabular-nums;text-wrap:balance}
+.road{--vehicle-width:72px;height:52px;margin:auto;position:relative;border-bottom:2px dashed #d8ebf54d}
+/* Keep the download transition and the scene loop on separate layers.
+   Otherwise a pending transition can block compositing when the loop resumes. */
+.lane{position:absolute;bottom:0;left:0;width:calc(100% - var(--vehicle-width));pointer-events:none}
+.coach{transform:translateX(50%);will-change:transform,opacity;animation:drive 2.8s linear infinite}
+.coach svg{display:block;width:var(--vehicle-width);height:40px;stroke:none}
+@keyframes drive{
+  0%{opacity:0;transform:translateX(0)}
+  5%,95%{opacity:1}
+  100%{opacity:0;transform:translateX(100%)}
+}
+.road[aria-valuenow]::after{
+  content:"";position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--sun);
+  transform-origin:left;transform:scaleX(var(--progress));transition:transform .15s linear
+}
+.road[aria-valuenow]:not([aria-valuenow="100"]) .lane{
+  transform:translateX(calc(var(--progress) * 100%));transition:transform .15s linear
+}
+.road[aria-valuenow]:not([aria-valuenow="100"]) .coach{animation:none;transform:none}
+/* Keep the completed download bar full. Resume the loop at the right edge. */
+.road[aria-valuenow="100"]::after{transition:none}
+.road[aria-valuenow="100"] .coach{transform:translateX(100%);animation-delay:-2.66s}
+.road[aria-hidden] .coach{animation:none}
+.ticket-actions{display:flex;justify-content:center;gap:12px}
+.ticket-actions button{min-height:44px;font-size:14px}
+#notice{position:fixed;z-index:4;top:max(65px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;background:var(--sea);color:var(--snow);box-shadow:0 4px 20px #081d3044;border-radius:12px;padding:12px 20px}
+@media(max-width:920px){
+  :root{--pad:4vw}
+  .stepper{display:none}
+  .stop{padding:9px;font-size:15px;min-height:0;aspect-ratio:1.34}
+  .stop[aria-pressed=true]:after{display:none}
+  .actions button{padding:0 16px;min-height:46px;font-size:15px}
+}
+@media(max-width:680px){
+  :root{--pad:5vw}
+  #chooser{gap:26px;padding-top:max(17px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  .brand{gap:6px;font-size:16px}
+  .brand svg{width:30px;height:30px}
+  #back,#record,#from{font-size:12px;padding:7px 10px;gap:5px}
+  .summary{padding-top:0}
+  .scene img{height:68%;object-position:50% 35%}
+  .scene:after{background:linear-gradient(0deg,var(--sea) 32%,#081d307a 64%,transparent 80%,#081d3099)}
+  #name{font-size:clamp(40px,12vw,63px);margin:10px 0}
+  #sites,.where{font-size:14px}
+  #english{font-size:10px;letter-spacing:.1em}
+  .rule{width:14px;margin:0}
+  .where{gap:6px}
+  .actions{gap:7px}
+  .actions button,.actions .primary{min-height:44px;gap:4px;font-size:13px;padding:0 11px}
+  .actions svg,.where svg{width:16px;height:16px}
+  .route{margin-bottom:11px;gap:10px;font-size:14px}
+  .route small{font-size:9px}
+  #stops{grid-template-columns:repeat(3,1fr);gap:12px 10px}
+  .stop{border-radius:9px;aspect-ratio:1.58}
+  .stop[aria-pressed=true]{outline-width:2px;outline-offset:2px}
+  .stop small{font-size:10px;padding:2px 5px;top:4px;right:4px}
+  .bar{gap:5px;padding-left:8px;padding-right:8px}
+  .bar strong{font-size:13px;gap:5px}
+  .bar button{font-size:13px;padding:0 8px}
+  #station,.bar kbd{display:none}
+}
+@media(max-width:480px){
+  html:not(.compact) .intro{width:100%}
+  html:not(.compact) .actions button{flex:1 0 auto;padding-inline:5px}
+  /* Four actions form two pairs when a saved position is available. */
+  html:not(.compact) .actions:has(#resume:not([hidden])):has(#watchOpening:not([hidden]),#drive:not([hidden])) button{flex-basis:42%}
+}
+@media(max-height:650px) and (min-width:681px){
+  #chooser{gap:16px;padding-top:12px;padding-bottom:18px}
+  .summary{padding-top:0}
+  #name{font-size:42px;margin:6px 0}
+  #from{margin-bottom:8px;padding:4px 12px}
+  #sites,.where{font-size:14px}
+  .actions{margin-top:13px}
+  .actions button,.stepper button{min-height:38px;font-size:14px}
+  .stop{min-height:0;aspect-ratio:auto;height:clamp(60px,17vh,100px)}
+  .route{margin-bottom:9px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+#journey:not([data-vehicle="car"]) .travelCar,
+#journey:not([data-vehicle="bike"]) .travelBike,
+#journey:not([data-vehicle="bus"]) .travelBus{display:none}
+#mobile:hover,#record:hover{background:#132e47}
+#phone,#results{border:1px solid #ffffff30;font-variant-numeric:tabular-nums;border-radius:22px;padding:24px 26px;width:min(610px,94vw);max-height:92dvh;overscroll-behavior:contain;color:var(--snow);background:#0d283f;box-shadow:0 24px 70px #0005}
+#phone::backdrop,#results::backdrop{background:#001326ad;backdrop-filter:blur(7px)}
+.resultsBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#phone h2,#results h2{margin:0;font-size:24px}
+#phone button,#closeResults{display:grid;place-items:center;border-radius:50%;background:#ffffff12;width:38px;height:38px}
+#phone button:hover,#closeResults:hover{background:#ffffff24}
+#results .series{padding:16px 18px;background:linear-gradient(105deg,#155559,#134360);border-radius:14px}
+.series strong{float:right;color:var(--sun);font-size:14px}
+#results table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:14px 0}
+#results :is(th,td){text-align:right;border-bottom:1px solid #ffffff1c;padding:11px 2px}
+#results :is(th,td):first-child{text-align:left}
+#results td:nth-child(2){color:var(--sun)}
+#results th,.resultsHint,.series p{font-size:13px;font-weight:450;color:#c0d8e7}
+.series p,.resultsHint{margin-top:8px;line-height:1.6}
+#vaultCount{color:var(--sun);font-size:14px}
+@media(max-width:520px){
+ #record{font-size:11px;padding:7px 9px;white-space:nowrap}
+ #record b{margin-left:3px}
+ #results{padding:15px 12px}
+ #results table,#results th,.series p,.resultsHint{font-size:11px}
+ .series strong{font-size:12px}
+ #results .series{padding:10px;font-size:14px}
+}
+@media(max-width:355px){.brand{font-size:13px}.brand svg{width:23px}#record{font-size:10px;padding:6px}}
+
+#mobile{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
+#mobile svg,#phone a{color:var(--sun)}
+#phone{width:min(390px,94vw);text-align:center}
+#phone img{display:block;width:min(250px,54vh,100%);margin:18px auto 12px;border-radius:12px;image-rendering:pixelated}
+#phone p{font-size:14px;color:var(--ice)}
+#phone a{display:block;margin-bottom:14px;overflow-wrap:anywhere}
+@media(max-width:680px){#mobile{display:none}}
+
+/* The mobile game owns the entire screen, including its travel controls.
+   The outer document knows the physical screen's safe area, unlike an iframe. */
+html.mobile{
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px)
+}
+.mobile .bar{display:none}
+html.rotate{
+  overflow:hidden;
+  --safe-top:env(safe-area-inset-right,0px);
+  --safe-right:env(safe-area-inset-bottom,0px);
+  --safe-bottom:env(safe-area-inset-left,0px);
+  --safe-left:env(safe-area-inset-top,0px)
+}
+.rotate body{
+  position:fixed;top:0;left:0;width:100vh;width:100dvh;height:100vw;
+  transform-origin:0 0;transform:rotate(90deg) translateY(-100%)
+}
+.rotate #chooser{height:100%;min-height:0;overflow:auto}
+.rotate .ticket{width:min(540px,88%)}
+.rotate #notice{max-width:85%}
+
+/* A short landscape screen has room for one row of six stops. */
+.compact #chooser{
+  gap:10px;padding:max(10px,var(--safe-top)) max(20px,var(--safe-right))
+    max(12px,var(--safe-bottom)) max(20px,var(--safe-left))
+}
+.compact .scene img{height:100%}
+.compact .summary{padding-top:0}
+.compact .stepper{display:none}
+.compact .intro{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+.compact #from{margin:0;padding:3px 10px;font-size:12px}
+.compact #from[hidden]+.where,.compact .actions{grid-column:1/-1}
+.compact #name{font-size:34px;margin:4px 0}
+.compact .where,.compact #sites,.compact .route{font-size:13px}
+.compact .actions{margin-top:5px;gap:8px}
+.compact .actions button{min-height:42px;padding:0 10px;font-size:13px;gap:5px}
+.compact .route{margin-bottom:6px}
+.compact #stops{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.compact .stop{aspect-ratio:auto;height:62px;min-height:0;padding:6px;font-size:14px}
+.compact .stop[aria-pressed=true]:after{display:none}
+.compact .routeNames,.compact .ticket p{margin:14px 0}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="bird" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M3 4v5h5M3 9a9 9 0 1 1 .5 7M12 7v5l3 2"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M4 10l2-5h12l2 5m-16 0h16l2 2v6H2v-6l2-2Zm1 4h3m8 0h3M4 18v2h2v-2m12 0v2h2v-2"/></symbol>
+  <symbol id="bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l4-8h7l-4 8H5Zm7 0L8 5H6m13 11L15 4h3"/></symbol>
+  <symbol id="bus" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="18" rx="4"/><path d="M4 6h16M4 13h16M8 16.5h1m6 0h1M7 20v2m10-2v2"/></symbol>
+  <symbol id="earth" viewBox="0 0 40 40"><g transform="rotate(25 20 20)"><circle cx="20" cy="20" r="15"/><ellipse cx="20" cy="20" rx="7" ry="15"/><path d="M6 14q14 5 28 0M6 26q14-5 28 0"/></g><ellipse cx="20" cy="20" rx="22" ry="7" transform="rotate(-32 20 20)"/></symbol>
+</defs></svg>
+<section id="game" hidden aria-label="校园漫游">
+  <div class="bar">
+    <strong><svg><use href="#earth"/></svg><span id="current"></span></strong>
+    <span id="station" hidden></span>
+    <button id="switch"><svg><use href="#bus"/></svg><span>跨校区班车</span><kbd>9</kbd></button>
+    <button id="home">回首页</button>
+  </div>
+  <div id="stage"></div>
+</section>
+<main id="chooser">
+  <div class="scene" aria-hidden="true"><img id="backdrop" alt=""></div>
+  <header>
+    <div class="brand"><svg><use href="#earth"/></svg><div>地球 <i>online</i> · 广工</div></div>
+    <button id="mobile" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>手机游玩</button>
+    <button id="record" aria-live="polite" aria-haspopup="dialog" title="六校挑战成绩"></button>
+    <button id="back" hidden><svg class="reverse"><use href="#next"/></svg><span>返回漫游</span></button>
+  </header>
+  <section class="summary" aria-labelledby="name">
+    <div class="intro">
+      <div id="from" hidden><svg><use href="#bus"/></svg><span></span></div>
+      <div class="where"><svg><use href="#pin"/></svg><span id="area"></span><span class="rule"></span><span id="english" lang="en"></span></div>
+      <h1 id="name"></h1>
+      <p id="sites"></p>
+      <div class="actions">
+        <button class="primary" id="drive" hidden><span></span><svg><use href="#next"/></svg></button>
+        <button class="primary" id="gate"><span></span><svg><use href="#next"/></svg></button>
+        <button id="watchOpening"><svg aria-hidden="true"><use href="#play"/></svg>观看开场</button>
+        <button id="overview"><svg><use href="#bird"/></svg>全校鸟瞰</button>
+        <button id="resume" hidden><svg><use href="#clock"/></svg>继续上次</button>
+      </div>
+    </div>
+    <div class="stepper">
+      <button id="prev" aria-label="上一个校区"><svg class="reverse"><use href="#next"/></svg></button>
+      <button id="forward" aria-label="下一个校区"><svg><use href="#next"/></svg></button>
+    </div>
+  </section>
+  <nav aria-label="选择校区">
+    <div class="route"><b id="chooseTitle">选择校区</b><span></span><small>GDUT CAMPUS EXPLORER</small></div>
+    <div id="stops"></div>
+  </nav>
+</main>
+<dialog id="phone" aria-labelledby="phoneTitle">
+  <div class="resultsBar"><h2 id="phoneTitle">手机扫码游玩</h2>
+    <form method="dialog"><button aria-label="关闭二维码"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+  </div>
+  <p id="phoneHint">手机和电脑连接同一 Wi-Fi 后，用相机扫码。</p>
+  <img alt="六校区漫游入口二维码">
+  <a></a>
+  <p id="phoneNote">游玩时请保持电脑上的服务运行。</p>
+</dialog>
+<dialog id="results" aria-labelledby="resultsTitle">
+  <div class="resultsBar"><h2 id="resultsTitle">六校挑战</h2>
+    <button id="closeResults" aria-label="关闭成绩"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="series"><b>六校锦标赛</b><strong id="seriesCount"></strong><p>大学城经典外环与五校校门冲刺各一站，每站取最高星级。</p></div>
+  <table><thead><tr><th>校区</th><th>分站</th><th>竞速总星</th><th>成功撤离</th><th>跳伞偏差</th></tr></thead><tbody id="resultRows"></tbody></table>
+  <p id="vaultCount"></p>
+  <p class="resultsHint">大学城在设置中心或载具栏进入，其余校区漫游时按 J 打开挑战。跳伞记录距靶心最近的一次。</p>
+</dialog>
+<section id="journey" hidden aria-live="polite">
+  <div class="ticket">
+    <div class="ticket-title"><svg><use href="#earth"/></svg><span id="service"></span></div>
+    <div class="routeNames"><span id="origin"></span><svg id="arrow"><use href="#next"/></svg><strong id="target"></strong></div>
+    <div class="road" role="progressbar" aria-label="校园资源下载进度">
+      <div class="lane" aria-hidden="true">
+        <div class="coach">
+          <svg viewBox="0 0 72 40">
+            <g class="travelCar" fill="#ffda71">
+              <path d="M3 32V20l8-3 9-12h21l13 12 13 3 3 12Z"/>
+              <path fill="#123550" d="m15 17 7-9h7v9Zm18 0V8h7l10 9Z"/>
+              <g fill="#123550" stroke="#f7fbff" stroke-width="2"><circle cx="17" cy="31" r="6"/><circle cx="55" cy="31" r="6"/></g>
+            </g>
+            <g class="travelBike" fill="none" stroke="#ffda71" stroke-width="3" stroke-linejoin="round">
+              <circle cx="17" cy="27" r="10"/><circle cx="55" cy="27" r="10"/>
+              <path d="M17 27 28 10h20L36 27H17Zm19 0L26 5h-6m35 22L46 3h9"/>
+            </g>
+            <g class="travelBus">
+              <path fill="#ffda71" d="M4 31V8q0-4 4-4h45q8 0 11 10l5 12v6H4Z"/>
+              <path fill="#123550" d="M9 10h34v11H9Zm38 0h9q2 0 7 11H47Z"/>
+              <path stroke="#ffda71" d="M20 9v14M32 9v14"/>
+              <path stroke="#123550" d="M6 26h57"/>
+              <g fill="#123550" stroke="#f7fbff" stroke-width="2"><circle cx="18" cy="32" r="5"/><circle cx="54" cy="32" r="5"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <p id="status"></p>
+    <div class="ticket-actions">
+      <button id="retry" class="primary" hidden>重新加载</button>
+      <button id="cancel">返回选校</button>
+    </div>
+  </div>
+</section>
+<div id="notice" role="status" hidden></div>
+<script>/*! qrcode
+The MIT License (MIT)
+
+Copyright (c) 2012 Ryan Day
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+dijkstrajs
+```
+Dijkstra path-finding functions. Adapted from the Dijkstar Python project.
+
+Copyright (C) 2008
+  Wyatt Baldwin <self@wyattbaldwin.com>
+  All rights reserved
+
+Licensed under the MIT license.
+
+  http://www.opensource.org/licenses/mit-license.php
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+*/
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // node_modules/qrcode/lib/can-promise.js
+  var require_can_promise = __commonJS({
+    "node_modules/qrcode/lib/can-promise.js"(exports, module) {
+      module.exports = function() {
+        return typeof Promise === "function" && Promise.prototype && Promise.prototype.then;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/utils.js
+  var require_utils = __commonJS({
+    "node_modules/qrcode/lib/core/utils.js"(exports) {
+      var toSJISFunction;
+      var CODEWORDS_COUNT = [
+        0,
+        // Not used
+        26,
+        44,
+        70,
+        100,
+        134,
+        172,
+        196,
+        242,
+        292,
+        346,
+        404,
+        466,
+        532,
+        581,
+        655,
+        733,
+        815,
+        901,
+        991,
+        1085,
+        1156,
+        1258,
+        1364,
+        1474,
+        1588,
+        1706,
+        1828,
+        1921,
+        2051,
+        2185,
+        2323,
+        2465,
+        2611,
+        2761,
+        2876,
+        3034,
+        3196,
+        3362,
+        3532,
+        3706
+      ];
+      exports.getSymbolSize = function getSymbolSize(version) {
+        if (!version) throw new Error('"version" cannot be null or undefined');
+        if (version < 1 || version > 40) throw new Error('"version" should be in range from 1 to 40');
+        return version * 4 + 17;
+      };
+      exports.getSymbolTotalCodewords = function getSymbolTotalCodewords(version) {
+        return CODEWORDS_COUNT[version];
+      };
+      exports.getBCHDigit = function(data) {
+        let digit = 0;
+        while (data !== 0) {
+          digit++;
+          data >>>= 1;
+        }
+        return digit;
+      };
+      exports.setToSJISFunction = function setToSJISFunction(f) {
+        if (typeof f !== "function") {
+          throw new Error('"toSJISFunc" is not a valid function.');
+        }
+        toSJISFunction = f;
+      };
+      exports.isKanjiModeEnabled = function() {
+        return typeof toSJISFunction !== "undefined";
+      };
+      exports.toSJIS = function toSJIS(kanji) {
+        return toSJISFunction(kanji);
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/error-correction-level.js
+  var require_error_correction_level = __commonJS({
+    "node_modules/qrcode/lib/core/error-correction-level.js"(exports) {
+      exports.L = { bit: 1 };
+      exports.M = { bit: 0 };
+      exports.Q = { bit: 3 };
+      exports.H = { bit: 2 };
+      function fromString(string) {
+        if (typeof string !== "string") {
+          throw new Error("Param is not a string");
+        }
+        const lcStr = string.toLowerCase();
+        switch (lcStr) {
+          case "l":
+          case "low":
+            return exports.L;
+          case "m":
+          case "medium":
+            return exports.M;
+          case "q":
+          case "quartile":
+            return exports.Q;
+          case "h":
+          case "high":
+            return exports.H;
+          default:
+            throw new Error("Unknown EC Level: " + string);
+        }
+      }
+      exports.isValid = function isValid(level) {
+        return level && typeof level.bit !== "undefined" && level.bit >= 0 && level.bit < 4;
+      };
+      exports.from = function from(value, defaultValue) {
+        if (exports.isValid(value)) {
+          return value;
+        }
+        try {
+          return fromString(value);
+        } catch (e) {
+          return defaultValue;
+        }
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/bit-buffer.js
+  var require_bit_buffer = __commonJS({
+    "node_modules/qrcode/lib/core/bit-buffer.js"(exports, module) {
+      function BitBuffer() {
+        this.buffer = [];
+        this.length = 0;
+      }
+      BitBuffer.prototype = {
+        get: function(index) {
+          const bufIndex = Math.floor(index / 8);
+          return (this.buffer[bufIndex] >>> 7 - index % 8 & 1) === 1;
+        },
+        put: function(num, length) {
+          for (let i = 0; i < length; i++) {
+            this.putBit((num >>> length - i - 1 & 1) === 1);
+          }
+        },
+        getLengthInBits: function() {
+          return this.length;
+        },
+        putBit: function(bit) {
+          const bufIndex = Math.floor(this.length / 8);
+          if (this.buffer.length <= bufIndex) {
+            this.buffer.push(0);
+          }
+          if (bit) {
+            this.buffer[bufIndex] |= 128 >>> this.length % 8;
+          }
+          this.length++;
+        }
+      };
+      module.exports = BitBuffer;
+    }
+  });
+
+  // node_modules/qrcode/lib/core/bit-matrix.js
+  var require_bit_matrix = __commonJS({
+    "node_modules/qrcode/lib/core/bit-matrix.js"(exports, module) {
+      function BitMatrix(size) {
+        if (!size || size < 1) {
+          throw new Error("BitMatrix size must be defined and greater than 0");
+        }
+        this.size = size;
+        this.data = new Uint8Array(size * size);
+        this.reservedBit = new Uint8Array(size * size);
+      }
+      BitMatrix.prototype.set = function(row, col, value, reserved) {
+        const index = row * this.size + col;
+        this.data[index] = value;
+        if (reserved) this.reservedBit[index] = true;
+      };
+      BitMatrix.prototype.get = function(row, col) {
+        return this.data[row * this.size + col];
+      };
+      BitMatrix.prototype.xor = function(row, col, value) {
+        this.data[row * this.size + col] ^= value;
+      };
+      BitMatrix.prototype.isReserved = function(row, col) {
+        return this.reservedBit[row * this.size + col];
+      };
+      module.exports = BitMatrix;
+    }
+  });
+
+  // node_modules/qrcode/lib/core/alignment-pattern.js
+  var require_alignment_pattern = __commonJS({
+    "node_modules/qrcode/lib/core/alignment-pattern.js"(exports) {
+      var getSymbolSize = require_utils().getSymbolSize;
+      exports.getRowColCoords = function getRowColCoords(version) {
+        if (version === 1) return [];
+        const posCount = Math.floor(version / 7) + 2;
+        const size = getSymbolSize(version);
+        const intervals = size === 145 ? 26 : Math.ceil((size - 13) / (2 * posCount - 2)) * 2;
+        const positions = [size - 7];
+        for (let i = 1; i < posCount - 1; i++) {
+          positions[i] = positions[i - 1] - intervals;
+        }
+        positions.push(6);
+        return positions.reverse();
+      };
+      exports.getPositions = function getPositions(version) {
+        const coords = [];
+        const pos = exports.getRowColCoords(version);
+        const posLength = pos.length;
+        for (let i = 0; i < posLength; i++) {
+          for (let j = 0; j < posLength; j++) {
+            if (i === 0 && j === 0 || // top-left
+            i === 0 && j === posLength - 1 || // bottom-left
+            i === posLength - 1 && j === 0) {
+              continue;
+            }
+            coords.push([pos[i], pos[j]]);
+          }
+        }
+        return coords;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/finder-pattern.js
+  var require_finder_pattern = __commonJS({
+    "node_modules/qrcode/lib/core/finder-pattern.js"(exports) {
+      var getSymbolSize = require_utils().getSymbolSize;
+      var FINDER_PATTERN_SIZE = 7;
+      exports.getPositions = function getPositions(version) {
+        const size = getSymbolSize(version);
+        return [
+          // top-left
+          [0, 0],
+          // top-right
+          [size - FINDER_PATTERN_SIZE, 0],
+          // bottom-left
+          [0, size - FINDER_PATTERN_SIZE]
+        ];
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/mask-pattern.js
+  var require_mask_pattern = __commonJS({
+    "node_modules/qrcode/lib/core/mask-pattern.js"(exports) {
+      exports.Patterns = {
+        PATTERN000: 0,
+        PATTERN001: 1,
+        PATTERN010: 2,
+        PATTERN011: 3,
+        PATTERN100: 4,
+        PATTERN101: 5,
+        PATTERN110: 6,
+        PATTERN111: 7
+      };
+      var PenaltyScores = {
+        N1: 3,
+        N2: 3,
+        N3: 40,
+        N4: 10
+      };
+      exports.isValid = function isValid(mask) {
+        return mask != null && mask !== "" && !isNaN(mask) && mask >= 0 && mask <= 7;
+      };
+      exports.from = function from(value) {
+        return exports.isValid(value) ? parseInt(value, 10) : void 0;
+      };
+      exports.getPenaltyN1 = function getPenaltyN1(data) {
+        const size = data.size;
+        let points = 0;
+        let sameCountCol = 0;
+        let sameCountRow = 0;
+        let lastCol = null;
+        let lastRow = null;
+        for (let row = 0; row < size; row++) {
+          sameCountCol = sameCountRow = 0;
+          lastCol = lastRow = null;
+          for (let col = 0; col < size; col++) {
+            let module2 = data.get(row, col);
+            if (module2 === lastCol) {
+              sameCountCol++;
+            } else {
+              if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5);
+              lastCol = module2;
+              sameCountCol = 1;
+            }
+            module2 = data.get(col, row);
+            if (module2 === lastRow) {
+              sameCountRow++;
+            } else {
+              if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5);
+              lastRow = module2;
+              sameCountRow = 1;
+            }
+          }
+          if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5);
+          if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5);
+        }
+        return points;
+      };
+      exports.getPenaltyN2 = function getPenaltyN2(data) {
+        const size = data.size;
+        let points = 0;
+        for (let row = 0; row < size - 1; row++) {
+          for (let col = 0; col < size - 1; col++) {
+            const last = data.get(row, col) + data.get(row, col + 1) + data.get(row + 1, col) + data.get(row + 1, col + 1);
+            if (last === 4 || last === 0) points++;
+          }
+        }
+        return points * PenaltyScores.N2;
+      };
+      exports.getPenaltyN3 = function getPenaltyN3(data) {
+        const size = data.size;
+        let points = 0;
+        let bitsCol = 0;
+        let bitsRow = 0;
+        for (let row = 0; row < size; row++) {
+          bitsCol = bitsRow = 0;
+          for (let col = 0; col < size; col++) {
+            bitsCol = bitsCol << 1 & 2047 | data.get(row, col);
+            if (col >= 10 && (bitsCol === 1488 || bitsCol === 93)) points++;
+            bitsRow = bitsRow << 1 & 2047 | data.get(col, row);
+            if (col >= 10 && (bitsRow === 1488 || bitsRow === 93)) points++;
+          }
+        }
+        return points * PenaltyScores.N3;
+      };
+      exports.getPenaltyN4 = function getPenaltyN4(data) {
+        let darkCount = 0;
+        const modulesCount = data.data.length;
+        for (let i = 0; i < modulesCount; i++) darkCount += data.data[i];
+        const k = Math.abs(Math.ceil(darkCount * 100 / modulesCount / 5) - 10);
+        return k * PenaltyScores.N4;
+      };
+      function getMaskAt(maskPattern, i, j) {
+        switch (maskPattern) {
+          case exports.Patterns.PATTERN000:
+            return (i + j) % 2 === 0;
+          case exports.Patterns.PATTERN001:
+            return i % 2 === 0;
+          case exports.Patterns.PATTERN010:
+            return j % 3 === 0;
+          case exports.Patterns.PATTERN011:
+            return (i + j) % 3 === 0;
+          case exports.Patterns.PATTERN100:
+            return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+          case exports.Patterns.PATTERN101:
+            return i * j % 2 + i * j % 3 === 0;
+          case exports.Patterns.PATTERN110:
+            return (i * j % 2 + i * j % 3) % 2 === 0;
+          case exports.Patterns.PATTERN111:
+            return (i * j % 3 + (i + j) % 2) % 2 === 0;
+          default:
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+      }
+      exports.applyMask = function applyMask(pattern, data) {
+        const size = data.size;
+        for (let col = 0; col < size; col++) {
+          for (let row = 0; row < size; row++) {
+            if (data.isReserved(row, col)) continue;
+            data.xor(row, col, getMaskAt(pattern, row, col));
+          }
+        }
+      };
+      exports.getBestMask = function getBestMask(data, setupFormatFunc) {
+        const numPatterns = Object.keys(exports.Patterns).length;
+        let bestPattern = 0;
+        let lowerPenalty = Infinity;
+        for (let p = 0; p < numPatterns; p++) {
+          setupFormatFunc(p);
+          exports.applyMask(p, data);
+          const penalty = exports.getPenaltyN1(data) + exports.getPenaltyN2(data) + exports.getPenaltyN3(data) + exports.getPenaltyN4(data);
+          exports.applyMask(p, data);
+          if (penalty < lowerPenalty) {
+            lowerPenalty = penalty;
+            bestPattern = p;
+          }
+        }
+        return bestPattern;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/error-correction-code.js
+  var require_error_correction_code = __commonJS({
+    "node_modules/qrcode/lib/core/error-correction-code.js"(exports) {
+      var ECLevel = require_error_correction_level();
+      var EC_BLOCKS_TABLE = [
+        // L  M  Q  H
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        4,
+        1,
+        2,
+        4,
+        4,
+        2,
+        4,
+        4,
+        4,
+        2,
+        4,
+        6,
+        5,
+        2,
+        4,
+        6,
+        6,
+        2,
+        5,
+        8,
+        8,
+        4,
+        5,
+        8,
+        8,
+        4,
+        5,
+        8,
+        11,
+        4,
+        8,
+        10,
+        11,
+        4,
+        9,
+        12,
+        16,
+        4,
+        9,
+        16,
+        16,
+        6,
+        10,
+        12,
+        18,
+        6,
+        10,
+        17,
+        16,
+        6,
+        11,
+        16,
+        19,
+        6,
+        13,
+        18,
+        21,
+        7,
+        14,
+        21,
+        25,
+        8,
+        16,
+        20,
+        25,
+        8,
+        17,
+        23,
+        25,
+        9,
+        17,
+        23,
+        34,
+        9,
+        18,
+        25,
+        30,
+        10,
+        20,
+        27,
+        32,
+        12,
+        21,
+        29,
+        35,
+        12,
+        23,
+        34,
+        37,
+        12,
+        25,
+        34,
+        40,
+        13,
+        26,
+        35,
+        42,
+        14,
+        28,
+        38,
+        45,
+        15,
+        29,
+        40,
+        48,
+        16,
+        31,
+        43,
+        51,
+        17,
+        33,
+        45,
+        54,
+        18,
+        35,
+        48,
+        57,
+        19,
+        37,
+        51,
+        60,
+        19,
+        38,
+        53,
+        63,
+        20,
+        40,
+        56,
+        66,
+        21,
+        43,
+        59,
+        70,
+        22,
+        45,
+        62,
+        74,
+        24,
+        47,
+        65,
+        77,
+        25,
+        49,
+        68,
+        81
+      ];
+      var EC_CODEWORDS_TABLE = [
+        // L  M  Q  H
+        7,
+        10,
+        13,
+        17,
+        10,
+        16,
+        22,
+        28,
+        15,
+        26,
+        36,
+        44,
+        20,
+        36,
+        52,
+        64,
+        26,
+        48,
+        72,
+        88,
+        36,
+        64,
+        96,
+        112,
+        40,
+        72,
+        108,
+        130,
+        48,
+        88,
+        132,
+        156,
+        60,
+        110,
+        160,
+        192,
+        72,
+        130,
+        192,
+        224,
+        80,
+        150,
+        224,
+        264,
+        96,
+        176,
+        260,
+        308,
+        104,
+        198,
+        288,
+        352,
+        120,
+        216,
+        320,
+        384,
+        132,
+        240,
+        360,
+        432,
+        144,
+        280,
+        408,
+        480,
+        168,
+        308,
+        448,
+        532,
+        180,
+        338,
+        504,
+        588,
+        196,
+        364,
+        546,
+        650,
+        224,
+        416,
+        600,
+        700,
+        224,
+        442,
+        644,
+        750,
+        252,
+        476,
+        690,
+        816,
+        270,
+        504,
+        750,
+        900,
+        300,
+        560,
+        810,
+        960,
+        312,
+        588,
+        870,
+        1050,
+        336,
+        644,
+        952,
+        1110,
+        360,
+        700,
+        1020,
+        1200,
+        390,
+        728,
+        1050,
+        1260,
+        420,
+        784,
+        1140,
+        1350,
+        450,
+        812,
+        1200,
+        1440,
+        480,
+        868,
+        1290,
+        1530,
+        510,
+        924,
+        1350,
+        1620,
+        540,
+        980,
+        1440,
+        1710,
+        570,
+        1036,
+        1530,
+        1800,
+        570,
+        1064,
+        1590,
+        1890,
+        600,
+        1120,
+        1680,
+        1980,
+        630,
+        1204,
+        1770,
+        2100,
+        660,
+        1260,
+        1860,
+        2220,
+        720,
+        1316,
+        1950,
+        2310,
+        750,
+        1372,
+        2040,
+        2430
+      ];
+      exports.getBlocksCount = function getBlocksCount(version, errorCorrectionLevel) {
+        switch (errorCorrectionLevel) {
+          case ECLevel.L:
+            return EC_BLOCKS_TABLE[(version - 1) * 4 + 0];
+          case ECLevel.M:
+            return EC_BLOCKS_TABLE[(version - 1) * 4 + 1];
+          case ECLevel.Q:
+            return EC_BLOCKS_TABLE[(version - 1) * 4 + 2];
+          case ECLevel.H:
+            return EC_BLOCKS_TABLE[(version - 1) * 4 + 3];
+          default:
+            return void 0;
+        }
+      };
+      exports.getTotalCodewordsCount = function getTotalCodewordsCount(version, errorCorrectionLevel) {
+        switch (errorCorrectionLevel) {
+          case ECLevel.L:
+            return EC_CODEWORDS_TABLE[(version - 1) * 4 + 0];
+          case ECLevel.M:
+            return EC_CODEWORDS_TABLE[(version - 1) * 4 + 1];
+          case ECLevel.Q:
+            return EC_CODEWORDS_TABLE[(version - 1) * 4 + 2];
+          case ECLevel.H:
+            return EC_CODEWORDS_TABLE[(version - 1) * 4 + 3];
+          default:
+            return void 0;
+        }
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/galois-field.js
+  var require_galois_field = __commonJS({
+    "node_modules/qrcode/lib/core/galois-field.js"(exports) {
+      var EXP_TABLE = new Uint8Array(512);
+      var LOG_TABLE = new Uint8Array(256);
+      (function initTables() {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP_TABLE[i] = x;
+          LOG_TABLE[x] = i;
+          x <<= 1;
+          if (x & 256) {
+            x ^= 285;
+          }
+        }
+        for (let i = 255; i < 512; i++) {
+          EXP_TABLE[i] = EXP_TABLE[i - 255];
+        }
+      })();
+      exports.log = function log2(n) {
+        if (n < 1) throw new Error("log(" + n + ")");
+        return LOG_TABLE[n];
+      };
+      exports.exp = function exp(n) {
+        return EXP_TABLE[n];
+      };
+      exports.mul = function mul(x, y) {
+        if (x === 0 || y === 0) return 0;
+        return EXP_TABLE[LOG_TABLE[x] + LOG_TABLE[y]];
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/polynomial.js
+  var require_polynomial = __commonJS({
+    "node_modules/qrcode/lib/core/polynomial.js"(exports) {
+      var GF = require_galois_field();
+      exports.mul = function mul(p1, p2) {
+        const coeff = new Uint8Array(p1.length + p2.length - 1);
+        for (let i = 0; i < p1.length; i++) {
+          for (let j = 0; j < p2.length; j++) {
+            coeff[i + j] ^= GF.mul(p1[i], p2[j]);
+          }
+        }
+        return coeff;
+      };
+      exports.mod = function mod(divident, divisor) {
+        let result = new Uint8Array(divident);
+        while (result.length - divisor.length >= 0) {
+          const coeff = result[0];
+          for (let i = 0; i < divisor.length; i++) {
+            result[i] ^= GF.mul(divisor[i], coeff);
+          }
+          let offset = 0;
+          while (offset < result.length && result[offset] === 0) offset++;
+          result = result.slice(offset);
+        }
+        return result;
+      };
+      exports.generateECPolynomial = function generateECPolynomial(degree) {
+        let poly = new Uint8Array([1]);
+        for (let i = 0; i < degree; i++) {
+          poly = exports.mul(poly, new Uint8Array([1, GF.exp(i)]));
+        }
+        return poly;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/reed-solomon-encoder.js
+  var require_reed_solomon_encoder = __commonJS({
+    "node_modules/qrcode/lib/core/reed-solomon-encoder.js"(exports, module) {
+      var Polynomial = require_polynomial();
+      function ReedSolomonEncoder(degree) {
+        this.genPoly = void 0;
+        this.degree = degree;
+        if (this.degree) this.initialize(this.degree);
+      }
+      ReedSolomonEncoder.prototype.initialize = function initialize(degree) {
+        this.degree = degree;
+        this.genPoly = Polynomial.generateECPolynomial(this.degree);
+      };
+      ReedSolomonEncoder.prototype.encode = function encode(data) {
+        if (!this.genPoly) {
+          throw new Error("Encoder not initialized");
+        }
+        const paddedData = new Uint8Array(data.length + this.degree);
+        paddedData.set(data);
+        const remainder = Polynomial.mod(paddedData, this.genPoly);
+        const start2 = this.degree - remainder.length;
+        if (start2 > 0) {
+          const buff = new Uint8Array(this.degree);
+          buff.set(remainder, start2);
+          return buff;
+        }
+        return remainder;
+      };
+      module.exports = ReedSolomonEncoder;
+    }
+  });
+
+  // node_modules/qrcode/lib/core/version-check.js
+  var require_version_check = __commonJS({
+    "node_modules/qrcode/lib/core/version-check.js"(exports) {
+      exports.isValid = function isValid(version) {
+        return !isNaN(version) && version >= 1 && version <= 40;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/regex.js
+  var require_regex = __commonJS({
+    "node_modules/qrcode/lib/core/regex.js"(exports) {
+      var numeric = "[0-9]+";
+      var alphanumeric = "[A-Z $%*+\\-./:]+";
+      var kanji = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
+      kanji = kanji.replace(/u/g, "\\u");
+      var byte = "(?:(?![A-Z0-9 $%*+\\-./:]|" + kanji + ")(?:.|[\r\n]))+";
+      exports.KANJI = new RegExp(kanji, "g");
+      exports.BYTE_KANJI = new RegExp("[^A-Z0-9 $%*+\\-./:]+", "g");
+      exports.BYTE = new RegExp(byte, "g");
+      exports.NUMERIC = new RegExp(numeric, "g");
+      exports.ALPHANUMERIC = new RegExp(alphanumeric, "g");
+      var TEST_KANJI = new RegExp("^" + kanji + "$");
+      var TEST_NUMERIC = new RegExp("^" + numeric + "$");
+      var TEST_ALPHANUMERIC = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
+      exports.testKanji = function testKanji(str) {
+        return TEST_KANJI.test(str);
+      };
+      exports.testNumeric = function testNumeric(str) {
+        return TEST_NUMERIC.test(str);
+      };
+      exports.testAlphanumeric = function testAlphanumeric(str) {
+        return TEST_ALPHANUMERIC.test(str);
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/mode.js
+  var require_mode = __commonJS({
+    "node_modules/qrcode/lib/core/mode.js"(exports) {
+      var VersionCheck = require_version_check();
+      var Regex = require_regex();
+      exports.NUMERIC = {
+        id: "Numeric",
+        bit: 1 << 0,
+        ccBits: [10, 12, 14]
+      };
+      exports.ALPHANUMERIC = {
+        id: "Alphanumeric",
+        bit: 1 << 1,
+        ccBits: [9, 11, 13]
+      };
+      exports.BYTE = {
+        id: "Byte",
+        bit: 1 << 2,
+        ccBits: [8, 16, 16]
+      };
+      exports.KANJI = {
+        id: "Kanji",
+        bit: 1 << 3,
+        ccBits: [8, 10, 12]
+      };
+      exports.MIXED = {
+        bit: -1
+      };
+      exports.getCharCountIndicator = function getCharCountIndicator(mode, version) {
+        if (!mode.ccBits) throw new Error("Invalid mode: " + mode);
+        if (!VersionCheck.isValid(version)) {
+          throw new Error("Invalid version: " + version);
+        }
+        if (version >= 1 && version < 10) return mode.ccBits[0];
+        else if (version < 27) return mode.ccBits[1];
+        return mode.ccBits[2];
+      };
+      exports.getBestModeForData = function getBestModeForData(dataStr) {
+        if (Regex.testNumeric(dataStr)) return exports.NUMERIC;
+        else if (Regex.testAlphanumeric(dataStr)) return exports.ALPHANUMERIC;
+        else if (Regex.testKanji(dataStr)) return exports.KANJI;
+        else return exports.BYTE;
+      };
+      exports.toString = function toString(mode) {
+        if (mode && mode.id) return mode.id;
+        throw new Error("Invalid mode");
+      };
+      exports.isValid = function isValid(mode) {
+        return mode && mode.bit && mode.ccBits;
+      };
+      function fromString(string) {
+        if (typeof string !== "string") {
+          throw new Error("Param is not a string");
+        }
+        const lcStr = string.toLowerCase();
+        switch (lcStr) {
+          case "numeric":
+            return exports.NUMERIC;
+          case "alphanumeric":
+            return exports.ALPHANUMERIC;
+          case "kanji":
+            return exports.KANJI;
+          case "byte":
+            return exports.BYTE;
+          default:
+            throw new Error("Unknown mode: " + string);
+        }
+      }
+      exports.from = function from(value, defaultValue) {
+        if (exports.isValid(value)) {
+          return value;
+        }
+        try {
+          return fromString(value);
+        } catch (e) {
+          return defaultValue;
+        }
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/version.js
+  var require_version = __commonJS({
+    "node_modules/qrcode/lib/core/version.js"(exports) {
+      var Utils = require_utils();
+      var ECCode = require_error_correction_code();
+      var ECLevel = require_error_correction_level();
+      var Mode = require_mode();
+      var VersionCheck = require_version_check();
+      var G18 = 1 << 12 | 1 << 11 | 1 << 10 | 1 << 9 | 1 << 8 | 1 << 5 | 1 << 2 | 1 << 0;
+      var G18_BCH = Utils.getBCHDigit(G18);
+      function getBestVersionForDataLength(mode, length, errorCorrectionLevel) {
+        for (let currentVersion = 1; currentVersion <= 40; currentVersion++) {
+          if (length <= exports.getCapacity(currentVersion, errorCorrectionLevel, mode)) {
+            return currentVersion;
+          }
+        }
+        return void 0;
+      }
+      function getReservedBitsCount(mode, version) {
+        return Mode.getCharCountIndicator(mode, version) + 4;
+      }
+      function getTotalBitsFromDataArray(segments, version) {
+        let totalBits = 0;
+        segments.forEach(function(data) {
+          const reservedBits = getReservedBitsCount(data.mode, version);
+          totalBits += reservedBits + data.getBitsLength();
+        });
+        return totalBits;
+      }
+      function getBestVersionForMixedData(segments, errorCorrectionLevel) {
+        for (let currentVersion = 1; currentVersion <= 40; currentVersion++) {
+          const length = getTotalBitsFromDataArray(segments, currentVersion);
+          if (length <= exports.getCapacity(currentVersion, errorCorrectionLevel, Mode.MIXED)) {
+            return currentVersion;
+          }
+        }
+        return void 0;
+      }
+      exports.from = function from(value, defaultValue) {
+        if (VersionCheck.isValid(value)) {
+          return parseInt(value, 10);
+        }
+        return defaultValue;
+      };
+      exports.getCapacity = function getCapacity(version, errorCorrectionLevel, mode) {
+        if (!VersionCheck.isValid(version)) {
+          throw new Error("Invalid QR Code version");
+        }
+        if (typeof mode === "undefined") mode = Mode.BYTE;
+        const totalCodewords = Utils.getSymbolTotalCodewords(version);
+        const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
+        const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8;
+        if (mode === Mode.MIXED) return dataTotalCodewordsBits;
+        const usableBits = dataTotalCodewordsBits - getReservedBitsCount(mode, version);
+        switch (mode) {
+          case Mode.NUMERIC:
+            return Math.floor(usableBits / 10 * 3);
+          case Mode.ALPHANUMERIC:
+            return Math.floor(usableBits / 11 * 2);
+          case Mode.KANJI:
+            return Math.floor(usableBits / 13);
+          case Mode.BYTE:
+          default:
+            return Math.floor(usableBits / 8);
+        }
+      };
+      exports.getBestVersionForData = function getBestVersionForData(data, errorCorrectionLevel) {
+        let seg;
+        const ecl = ECLevel.from(errorCorrectionLevel, ECLevel.M);
+        if (Array.isArray(data)) {
+          if (data.length > 1) {
+            return getBestVersionForMixedData(data, ecl);
+          }
+          if (data.length === 0) {
+            return 1;
+          }
+          seg = data[0];
+        } else {
+          seg = data;
+        }
+        return getBestVersionForDataLength(seg.mode, seg.getLength(), ecl);
+      };
+      exports.getEncodedBits = function getEncodedBits(version) {
+        if (!VersionCheck.isValid(version) || version < 7) {
+          throw new Error("Invalid QR Code version");
+        }
+        let d = version << 12;
+        while (Utils.getBCHDigit(d) - G18_BCH >= 0) {
+          d ^= G18 << Utils.getBCHDigit(d) - G18_BCH;
+        }
+        return version << 12 | d;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/format-info.js
+  var require_format_info = __commonJS({
+    "node_modules/qrcode/lib/core/format-info.js"(exports) {
+      var Utils = require_utils();
+      var G15 = 1 << 10 | 1 << 8 | 1 << 5 | 1 << 4 | 1 << 2 | 1 << 1 | 1 << 0;
+      var G15_MASK = 1 << 14 | 1 << 12 | 1 << 10 | 1 << 4 | 1 << 1;
+      var G15_BCH = Utils.getBCHDigit(G15);
+      exports.getEncodedBits = function getEncodedBits(errorCorrectionLevel, mask) {
+        const data = errorCorrectionLevel.bit << 3 | mask;
+        let d = data << 10;
+        while (Utils.getBCHDigit(d) - G15_BCH >= 0) {
+          d ^= G15 << Utils.getBCHDigit(d) - G15_BCH;
+        }
+        return (data << 10 | d) ^ G15_MASK;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/numeric-data.js
+  var require_numeric_data = __commonJS({
+    "node_modules/qrcode/lib/core/numeric-data.js"(exports, module) {
+      var Mode = require_mode();
+      function NumericData(data) {
+        this.mode = Mode.NUMERIC;
+        this.data = data.toString();
+      }
+      NumericData.getBitsLength = function getBitsLength(length) {
+        return 10 * Math.floor(length / 3) + (length % 3 ? length % 3 * 3 + 1 : 0);
+      };
+      NumericData.prototype.getLength = function getLength() {
+        return this.data.length;
+      };
+      NumericData.prototype.getBitsLength = function getBitsLength() {
+        return NumericData.getBitsLength(this.data.length);
+      };
+      NumericData.prototype.write = function write(bitBuffer) {
+        let i, group, value;
+        for (i = 0; i + 3 <= this.data.length; i += 3) {
+          group = this.data.substr(i, 3);
+          value = parseInt(group, 10);
+          bitBuffer.put(value, 10);
+        }
+        const remainingNum = this.data.length - i;
+        if (remainingNum > 0) {
+          group = this.data.substr(i);
+          value = parseInt(group, 10);
+          bitBuffer.put(value, remainingNum * 3 + 1);
+        }
+      };
+      module.exports = NumericData;
+    }
+  });
+
+  // node_modules/qrcode/lib/core/alphanumeric-data.js
+  var require_alphanumeric_data = __commonJS({
+    "node_modules/qrcode/lib/core/alphanumeric-data.js"(exports, module) {
+      var Mode = require_mode();
+      var ALPHA_NUM_CHARS = [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        " ",
+        "$",
+        "%",
+        "*",
+        "+",
+        "-",
+        ".",
+        "/",
+        ":"
+      ];
+      function AlphanumericData(data) {
+        this.mode = Mode.ALPHANUMERIC;
+        this.data = data;
+      }
+      AlphanumericData.getBitsLength = function getBitsLength(length) {
+        return 11 * Math.floor(length / 2) + 6 * (length % 2);
+      };
+      AlphanumericData.prototype.getLength = function getLength() {
+        return this.data.length;
+      };
+      AlphanumericData.prototype.getBitsLength = function getBitsLength() {
+        return AlphanumericData.getBitsLength(this.data.length);
+      };
+      AlphanumericData.prototype.write = function write(bitBuffer) {
+        let i;
+        for (i = 0; i + 2 <= this.data.length; i += 2) {
+          let value = ALPHA_NUM_CHARS.indexOf(this.data[i]) * 45;
+          value += ALPHA_NUM_CHARS.indexOf(this.data[i + 1]);
+          bitBuffer.put(value, 11);
+        }
+        if (this.data.length % 2) {
+          bitBuffer.put(ALPHA_NUM_CHARS.indexOf(this.data[i]), 6);
+        }
+      };
+      module.exports = AlphanumericData;
+    }
+  });
+
+  // node_modules/qrcode/lib/core/byte-data.js
+  var require_byte_data = __commonJS({
+    "node_modules/qrcode/lib/core/byte-data.js"(exports, module) {
+      var Mode = require_mode();
+      function ByteData(data) {
+        this.mode = Mode.BYTE;
+        if (typeof data === "string") {
+          this.data = new TextEncoder().encode(data);
+        } else {
+          this.data = new Uint8Array(data);
+        }
+      }
+      ByteData.getBitsLength = function getBitsLength(length) {
+        return length * 8;
+      };
+      ByteData.prototype.getLength = function getLength() {
+        return this.data.length;
+      };
+      ByteData.prototype.getBitsLength = function getBitsLength() {
+        return ByteData.getBitsLength(this.data.length);
+      };
+      ByteData.prototype.write = function(bitBuffer) {
+        for (let i = 0, l = this.data.length; i < l; i++) {
+          bitBuffer.put(this.data[i], 8);
+        }
+      };
+      module.exports = ByteData;
+    }
+  });
+
+  // node_modules/qrcode/lib/core/kanji-data.js
+  var require_kanji_data = __commonJS({
+    "node_modules/qrcode/lib/core/kanji-data.js"(exports, module) {
+      var Mode = require_mode();
+      var Utils = require_utils();
+      function KanjiData(data) {
+        this.mode = Mode.KANJI;
+        this.data = data;
+      }
+      KanjiData.getBitsLength = function getBitsLength(length) {
+        return length * 13;
+      };
+      KanjiData.prototype.getLength = function getLength() {
+        return this.data.length;
+      };
+      KanjiData.prototype.getBitsLength = function getBitsLength() {
+        return KanjiData.getBitsLength(this.data.length);
+      };
+      KanjiData.prototype.write = function(bitBuffer) {
+        let i;
+        for (i = 0; i < this.data.length; i++) {
+          let value = Utils.toSJIS(this.data[i]);
+          if (value >= 33088 && value <= 40956) {
+            value -= 33088;
+          } else if (value >= 57408 && value <= 60351) {
+            value -= 49472;
+          } else {
+            throw new Error(
+              "Invalid SJIS character: " + this.data[i] + "\nMake sure your charset is UTF-8"
+            );
+          }
+          value = (value >>> 8 & 255) * 192 + (value & 255);
+          bitBuffer.put(value, 13);
+        }
+      };
+      module.exports = KanjiData;
+    }
+  });
+
+  // node_modules/dijkstrajs/dijkstra.js
+  var require_dijkstra = __commonJS({
+    "node_modules/dijkstrajs/dijkstra.js"(exports, module) {
+      "use strict";
+      var dijkstra = {
+        single_source_shortest_paths: function(graph, s, d) {
+          var predecessors = {};
+          var costs = {};
+          costs[s] = 0;
+          var open = dijkstra.PriorityQueue.make();
+          open.push(s, 0);
+          var closest, u, v, cost_of_s_to_u, adjacent_nodes, cost_of_e, cost_of_s_to_u_plus_cost_of_e, cost_of_s_to_v, first_visit;
+          while (!open.empty()) {
+            closest = open.pop();
+            u = closest.value;
+            cost_of_s_to_u = closest.cost;
+            adjacent_nodes = graph[u] || {};
+            for (v in adjacent_nodes) {
+              if (adjacent_nodes.hasOwnProperty(v)) {
+                cost_of_e = adjacent_nodes[v];
+                cost_of_s_to_u_plus_cost_of_e = cost_of_s_to_u + cost_of_e;
+                cost_of_s_to_v = costs[v];
+                first_visit = typeof costs[v] === "undefined";
+                if (first_visit || cost_of_s_to_v > cost_of_s_to_u_plus_cost_of_e) {
+                  costs[v] = cost_of_s_to_u_plus_cost_of_e;
+                  open.push(v, cost_of_s_to_u_plus_cost_of_e);
+                  predecessors[v] = u;
+                }
+              }
+            }
+          }
+          if (typeof d !== "undefined" && typeof costs[d] === "undefined") {
+            var msg = ["Could not find a path from ", s, " to ", d, "."].join("");
+            throw new Error(msg);
+          }
+          return predecessors;
+        },
+        extract_shortest_path_from_predecessor_list: function(predecessors, d) {
+          var nodes = [];
+          var u = d;
+          var predecessor;
+          while (u) {
+            nodes.push(u);
+            predecessor = predecessors[u];
+            u = predecessors[u];
+          }
+          nodes.reverse();
+          return nodes;
+        },
+        find_path: function(graph, s, d) {
+          var predecessors = dijkstra.single_source_shortest_paths(graph, s, d);
+          return dijkstra.extract_shortest_path_from_predecessor_list(
+            predecessors,
+            d
+          );
+        },
+        /**
+         * A very naive priority queue implementation.
+         */
+        PriorityQueue: {
+          make: function(opts) {
+            var T = dijkstra.PriorityQueue, t = {}, key;
+            opts = opts || {};
+            for (key in T) {
+              if (T.hasOwnProperty(key)) {
+                t[key] = T[key];
+              }
+            }
+            t.queue = [];
+            t.sorter = opts.sorter || T.default_sorter;
+            return t;
+          },
+          default_sorter: function(a, b) {
+            return a.cost - b.cost;
+          },
+          /**
+           * Add a new item to the queue and ensure the highest priority element
+           * is at the front of the queue.
+           */
+          push: function(value, cost) {
+            var item = { value, cost };
+            this.queue.push(item);
+            this.queue.sort(this.sorter);
+          },
+          /**
+           * Return the highest priority element in the queue.
+           */
+          pop: function() {
+            return this.queue.shift();
+          },
+          empty: function() {
+            return this.queue.length === 0;
+          }
+        }
+      };
+      if (typeof module !== "undefined") {
+        module.exports = dijkstra;
+      }
+    }
+  });
+
+  // node_modules/qrcode/lib/core/segments.js
+  var require_segments = __commonJS({
+    "node_modules/qrcode/lib/core/segments.js"(exports) {
+      var Mode = require_mode();
+      var NumericData = require_numeric_data();
+      var AlphanumericData = require_alphanumeric_data();
+      var ByteData = require_byte_data();
+      var KanjiData = require_kanji_data();
+      var Regex = require_regex();
+      var Utils = require_utils();
+      var dijkstra = require_dijkstra();
+      function getStringByteLength(str) {
+        return unescape(encodeURIComponent(str)).length;
+      }
+      function getSegments(regex, mode, str) {
+        const segments = [];
+        let result;
+        while ((result = regex.exec(str)) !== null) {
+          segments.push({
+            data: result[0],
+            index: result.index,
+            mode,
+            length: result[0].length
+          });
+        }
+        return segments;
+      }
+      function getSegmentsFromString(dataStr) {
+        const numSegs = getSegments(Regex.NUMERIC, Mode.NUMERIC, dataStr);
+        const alphaNumSegs = getSegments(Regex.ALPHANUMERIC, Mode.ALPHANUMERIC, dataStr);
+        let byteSegs;
+        let kanjiSegs;
+        if (Utils.isKanjiModeEnabled()) {
+          byteSegs = getSegments(Regex.BYTE, Mode.BYTE, dataStr);
+          kanjiSegs = getSegments(Regex.KANJI, Mode.KANJI, dataStr);
+        } else {
+          byteSegs = getSegments(Regex.BYTE_KANJI, Mode.BYTE, dataStr);
+          kanjiSegs = [];
+        }
+        const segs = numSegs.concat(alphaNumSegs, byteSegs, kanjiSegs);
+        return segs.sort(function(s1, s2) {
+          return s1.index - s2.index;
+        }).map(function(obj) {
+          return {
+            data: obj.data,
+            mode: obj.mode,
+            length: obj.length
+          };
+        });
+      }
+      function getSegmentBitsLength(length, mode) {
+        switch (mode) {
+          case Mode.NUMERIC:
+            return NumericData.getBitsLength(length);
+          case Mode.ALPHANUMERIC:
+            return AlphanumericData.getBitsLength(length);
+          case Mode.KANJI:
+            return KanjiData.getBitsLength(length);
+          case Mode.BYTE:
+            return ByteData.getBitsLength(length);
+        }
+      }
+      function mergeSegments(segs) {
+        return segs.reduce(function(acc, curr) {
+          const prevSeg = acc.length - 1 >= 0 ? acc[acc.length - 1] : null;
+          if (prevSeg && prevSeg.mode === curr.mode) {
+            acc[acc.length - 1].data += curr.data;
+            return acc;
+          }
+          acc.push(curr);
+          return acc;
+        }, []);
+      }
+      function buildNodes(segs) {
+        const nodes = [];
+        for (let i = 0; i < segs.length; i++) {
+          const seg = segs[i];
+          switch (seg.mode) {
+            case Mode.NUMERIC:
+              nodes.push([
+                seg,
+                { data: seg.data, mode: Mode.ALPHANUMERIC, length: seg.length },
+                { data: seg.data, mode: Mode.BYTE, length: seg.length }
+              ]);
+              break;
+            case Mode.ALPHANUMERIC:
+              nodes.push([
+                seg,
+                { data: seg.data, mode: Mode.BYTE, length: seg.length }
+              ]);
+              break;
+            case Mode.KANJI:
+              nodes.push([
+                seg,
+                { data: seg.data, mode: Mode.BYTE, length: getStringByteLength(seg.data) }
+              ]);
+              break;
+            case Mode.BYTE:
+              nodes.push([
+                { data: seg.data, mode: Mode.BYTE, length: getStringByteLength(seg.data) }
+              ]);
+          }
+        }
+        return nodes;
+      }
+      function buildGraph(nodes, version) {
+        const table = {};
+        const graph = { start: {} };
+        let prevNodeIds = ["start"];
+        for (let i = 0; i < nodes.length; i++) {
+          const nodeGroup = nodes[i];
+          const currentNodeIds = [];
+          for (let j = 0; j < nodeGroup.length; j++) {
+            const node = nodeGroup[j];
+            const key = "" + i + j;
+            currentNodeIds.push(key);
+            table[key] = { node, lastCount: 0 };
+            graph[key] = {};
+            for (let n = 0; n < prevNodeIds.length; n++) {
+              const prevNodeId = prevNodeIds[n];
+              if (table[prevNodeId] && table[prevNodeId].node.mode === node.mode) {
+                graph[prevNodeId][key] = getSegmentBitsLength(table[prevNodeId].lastCount + node.length, node.mode) - getSegmentBitsLength(table[prevNodeId].lastCount, node.mode);
+                table[prevNodeId].lastCount += node.length;
+              } else {
+                if (table[prevNodeId]) table[prevNodeId].lastCount = node.length;
+                graph[prevNodeId][key] = getSegmentBitsLength(node.length, node.mode) + 4 + Mode.getCharCountIndicator(node.mode, version);
+              }
+            }
+          }
+          prevNodeIds = currentNodeIds;
+        }
+        for (let n = 0; n < prevNodeIds.length; n++) {
+          graph[prevNodeIds[n]].end = 0;
+        }
+        return { map: graph, table };
+      }
+      function buildSingleSegment(data, modesHint) {
+        let mode;
+        const bestMode = Mode.getBestModeForData(data);
+        mode = Mode.from(modesHint, bestMode);
+        if (mode !== Mode.BYTE && mode.bit < bestMode.bit) {
+          throw new Error('"' + data + '" cannot be encoded with mode ' + Mode.toString(mode) + ".\n Suggested mode is: " + Mode.toString(bestMode));
+        }
+        if (mode === Mode.KANJI && !Utils.isKanjiModeEnabled()) {
+          mode = Mode.BYTE;
+        }
+        switch (mode) {
+          case Mode.NUMERIC:
+            return new NumericData(data);
+          case Mode.ALPHANUMERIC:
+            return new AlphanumericData(data);
+          case Mode.KANJI:
+            return new KanjiData(data);
+          case Mode.BYTE:
+            return new ByteData(data);
+        }
+      }
+      exports.fromArray = function fromArray(array) {
+        return array.reduce(function(acc, seg) {
+          if (typeof seg === "string") {
+            acc.push(buildSingleSegment(seg, null));
+          } else if (seg.data) {
+            acc.push(buildSingleSegment(seg.data, seg.mode));
+          }
+          return acc;
+        }, []);
+      };
+      exports.fromString = function fromString(data, version) {
+        const segs = getSegmentsFromString(data, Utils.isKanjiModeEnabled());
+        const nodes = buildNodes(segs);
+        const graph = buildGraph(nodes, version);
+        const path = dijkstra.find_path(graph.map, "start", "end");
+        const optimizedSegs = [];
+        for (let i = 1; i < path.length - 1; i++) {
+          optimizedSegs.push(graph.table[path[i]].node);
+        }
+        return exports.fromArray(mergeSegments(optimizedSegs));
+      };
+      exports.rawSplit = function rawSplit(data) {
+        return exports.fromArray(
+          getSegmentsFromString(data, Utils.isKanjiModeEnabled())
+        );
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/core/qrcode.js
+  var require_qrcode = __commonJS({
+    "node_modules/qrcode/lib/core/qrcode.js"(exports) {
+      var Utils = require_utils();
+      var ECLevel = require_error_correction_level();
+      var BitBuffer = require_bit_buffer();
+      var BitMatrix = require_bit_matrix();
+      var AlignmentPattern = require_alignment_pattern();
+      var FinderPattern = require_finder_pattern();
+      var MaskPattern = require_mask_pattern();
+      var ECCode = require_error_correction_code();
+      var ReedSolomonEncoder = require_reed_solomon_encoder();
+      var Version = require_version();
+      var FormatInfo = require_format_info();
+      var Mode = require_mode();
+      var Segments = require_segments();
+      function setupFinderPattern(matrix, version) {
+        const size = matrix.size;
+        const pos = FinderPattern.getPositions(version);
+        for (let i = 0; i < pos.length; i++) {
+          const row = pos[i][0];
+          const col = pos[i][1];
+          for (let r = -1; r <= 7; r++) {
+            if (row + r <= -1 || size <= row + r) continue;
+            for (let c = -1; c <= 7; c++) {
+              if (col + c <= -1 || size <= col + c) continue;
+              if (r >= 0 && r <= 6 && (c === 0 || c === 6) || c >= 0 && c <= 6 && (r === 0 || r === 6) || r >= 2 && r <= 4 && c >= 2 && c <= 4) {
+                matrix.set(row + r, col + c, true, true);
+              } else {
+                matrix.set(row + r, col + c, false, true);
+              }
+            }
+          }
+        }
+      }
+      function setupTimingPattern(matrix) {
+        const size = matrix.size;
+        for (let r = 8; r < size - 8; r++) {
+          const value = r % 2 === 0;
+          matrix.set(r, 6, value, true);
+          matrix.set(6, r, value, true);
+        }
+      }
+      function setupAlignmentPattern(matrix, version) {
+        const pos = AlignmentPattern.getPositions(version);
+        for (let i = 0; i < pos.length; i++) {
+          const row = pos[i][0];
+          const col = pos[i][1];
+          for (let r = -2; r <= 2; r++) {
+            for (let c = -2; c <= 2; c++) {
+              if (r === -2 || r === 2 || c === -2 || c === 2 || r === 0 && c === 0) {
+                matrix.set(row + r, col + c, true, true);
+              } else {
+                matrix.set(row + r, col + c, false, true);
+              }
+            }
+          }
+        }
+      }
+      function setupVersionInfo(matrix, version) {
+        const size = matrix.size;
+        const bits = Version.getEncodedBits(version);
+        let row, col, mod;
+        for (let i = 0; i < 18; i++) {
+          row = Math.floor(i / 3);
+          col = i % 3 + size - 8 - 3;
+          mod = (bits >> i & 1) === 1;
+          matrix.set(row, col, mod, true);
+          matrix.set(col, row, mod, true);
+        }
+      }
+      function setupFormatInfo(matrix, errorCorrectionLevel, maskPattern) {
+        const size = matrix.size;
+        const bits = FormatInfo.getEncodedBits(errorCorrectionLevel, maskPattern);
+        let i, mod;
+        for (i = 0; i < 15; i++) {
+          mod = (bits >> i & 1) === 1;
+          if (i < 6) {
+            matrix.set(i, 8, mod, true);
+          } else if (i < 8) {
+            matrix.set(i + 1, 8, mod, true);
+          } else {
+            matrix.set(size - 15 + i, 8, mod, true);
+          }
+          if (i < 8) {
+            matrix.set(8, size - i - 1, mod, true);
+          } else if (i < 9) {
+            matrix.set(8, 15 - i - 1 + 1, mod, true);
+          } else {
+            matrix.set(8, 15 - i - 1, mod, true);
+          }
+        }
+        matrix.set(size - 8, 8, 1, true);
+      }
+      function setupData(matrix, data) {
+        const size = matrix.size;
+        let inc = -1;
+        let row = size - 1;
+        let bitIndex = 7;
+        let byteIndex = 0;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          while (true) {
+            for (let c = 0; c < 2; c++) {
+              if (!matrix.isReserved(row, col - c)) {
+                let dark = false;
+                if (byteIndex < data.length) {
+                  dark = (data[byteIndex] >>> bitIndex & 1) === 1;
+                }
+                matrix.set(row, col - c, dark);
+                bitIndex--;
+                if (bitIndex === -1) {
+                  byteIndex++;
+                  bitIndex = 7;
+                }
+              }
+            }
+            row += inc;
+            if (row < 0 || size <= row) {
+              row -= inc;
+              inc = -inc;
+              break;
+            }
+          }
+        }
+      }
+      function createData(version, errorCorrectionLevel, segments) {
+        const buffer = new BitBuffer();
+        segments.forEach(function(data) {
+          buffer.put(data.mode.bit, 4);
+          buffer.put(data.getLength(), Mode.getCharCountIndicator(data.mode, version));
+          data.write(buffer);
+        });
+        const totalCodewords = Utils.getSymbolTotalCodewords(version);
+        const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
+        const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8;
+        if (buffer.getLengthInBits() + 4 <= dataTotalCodewordsBits) {
+          buffer.put(0, 4);
+        }
+        while (buffer.getLengthInBits() % 8 !== 0) {
+          buffer.putBit(0);
+        }
+        const remainingByte = (dataTotalCodewordsBits - buffer.getLengthInBits()) / 8;
+        for (let i = 0; i < remainingByte; i++) {
+          buffer.put(i % 2 ? 17 : 236, 8);
+        }
+        return createCodewords(buffer, version, errorCorrectionLevel);
+      }
+      function createCodewords(bitBuffer, version, errorCorrectionLevel) {
+        const totalCodewords = Utils.getSymbolTotalCodewords(version);
+        const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
+        const dataTotalCodewords = totalCodewords - ecTotalCodewords;
+        const ecTotalBlocks = ECCode.getBlocksCount(version, errorCorrectionLevel);
+        const blocksInGroup2 = totalCodewords % ecTotalBlocks;
+        const blocksInGroup1 = ecTotalBlocks - blocksInGroup2;
+        const totalCodewordsInGroup1 = Math.floor(totalCodewords / ecTotalBlocks);
+        const dataCodewordsInGroup1 = Math.floor(dataTotalCodewords / ecTotalBlocks);
+        const dataCodewordsInGroup2 = dataCodewordsInGroup1 + 1;
+        const ecCount = totalCodewordsInGroup1 - dataCodewordsInGroup1;
+        const rs = new ReedSolomonEncoder(ecCount);
+        let offset = 0;
+        const dcData = new Array(ecTotalBlocks);
+        const ecData = new Array(ecTotalBlocks);
+        let maxDataSize = 0;
+        const buffer = new Uint8Array(bitBuffer.buffer);
+        for (let b = 0; b < ecTotalBlocks; b++) {
+          const dataSize = b < blocksInGroup1 ? dataCodewordsInGroup1 : dataCodewordsInGroup2;
+          dcData[b] = buffer.slice(offset, offset + dataSize);
+          ecData[b] = rs.encode(dcData[b]);
+          offset += dataSize;
+          maxDataSize = Math.max(maxDataSize, dataSize);
+        }
+        const data = new Uint8Array(totalCodewords);
+        let index = 0;
+        let i, r;
+        for (i = 0; i < maxDataSize; i++) {
+          for (r = 0; r < ecTotalBlocks; r++) {
+            if (i < dcData[r].length) {
+              data[index++] = dcData[r][i];
+            }
+          }
+        }
+        for (i = 0; i < ecCount; i++) {
+          for (r = 0; r < ecTotalBlocks; r++) {
+            data[index++] = ecData[r][i];
+          }
+        }
+        return data;
+      }
+      function createSymbol(data, version, errorCorrectionLevel, maskPattern) {
+        let segments;
+        if (Array.isArray(data)) {
+          segments = Segments.fromArray(data);
+        } else if (typeof data === "string") {
+          let estimatedVersion = version;
+          if (!estimatedVersion) {
+            const rawSegments = Segments.rawSplit(data);
+            estimatedVersion = Version.getBestVersionForData(rawSegments, errorCorrectionLevel);
+          }
+          segments = Segments.fromString(data, estimatedVersion || 40);
+        } else {
+          throw new Error("Invalid data");
+        }
+        const bestVersion = Version.getBestVersionForData(segments, errorCorrectionLevel);
+        if (!bestVersion) {
+          throw new Error("The amount of data is too big to be stored in a QR Code");
+        }
+        if (!version) {
+          version = bestVersion;
+        } else if (version < bestVersion) {
+          throw new Error(
+            "\nThe chosen QR Code version cannot contain this amount of data.\nMinimum version required to store current data is: " + bestVersion + ".\n"
+          );
+        }
+        const dataBits = createData(version, errorCorrectionLevel, segments);
+        const moduleCount = Utils.getSymbolSize(version);
+        const modules = new BitMatrix(moduleCount);
+        setupFinderPattern(modules, version);
+        setupTimingPattern(modules);
+        setupAlignmentPattern(modules, version);
+        setupFormatInfo(modules, errorCorrectionLevel, 0);
+        if (version >= 7) {
+          setupVersionInfo(modules, version);
+        }
+        setupData(modules, dataBits);
+        if (isNaN(maskPattern)) {
+          maskPattern = MaskPattern.getBestMask(
+            modules,
+            setupFormatInfo.bind(null, modules, errorCorrectionLevel)
+          );
+        }
+        MaskPattern.applyMask(maskPattern, modules);
+        setupFormatInfo(modules, errorCorrectionLevel, maskPattern);
+        return {
+          modules,
+          version,
+          errorCorrectionLevel,
+          maskPattern,
+          segments
+        };
+      }
+      exports.create = function create(data, options) {
+        if (typeof data === "undefined" || data === "") {
+          throw new Error("No input text");
+        }
+        let errorCorrectionLevel = ECLevel.M;
+        let version;
+        let mask;
+        if (typeof options !== "undefined") {
+          errorCorrectionLevel = ECLevel.from(options.errorCorrectionLevel, ECLevel.M);
+          version = Version.from(options.version);
+          mask = MaskPattern.from(options.maskPattern);
+          if (options.toSJISFunc) {
+            Utils.setToSJISFunction(options.toSJISFunc);
+          }
+        }
+        return createSymbol(data, version, errorCorrectionLevel, mask);
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/renderer/utils.js
+  var require_utils2 = __commonJS({
+    "node_modules/qrcode/lib/renderer/utils.js"(exports) {
+      function hex2rgba(hex) {
+        if (typeof hex === "number") {
+          hex = hex.toString();
+        }
+        if (typeof hex !== "string") {
+          throw new Error("Color should be defined as hex string");
+        }
+        let hexCode = hex.slice().replace("#", "").split("");
+        if (hexCode.length < 3 || hexCode.length === 5 || hexCode.length > 8) {
+          throw new Error("Invalid hex color: " + hex);
+        }
+        if (hexCode.length === 3 || hexCode.length === 4) {
+          hexCode = Array.prototype.concat.apply([], hexCode.map(function(c) {
+            return [c, c];
+          }));
+        }
+        if (hexCode.length === 6) hexCode.push("F", "F");
+        const hexValue = parseInt(hexCode.join(""), 16);
+        return {
+          r: hexValue >> 24 & 255,
+          g: hexValue >> 16 & 255,
+          b: hexValue >> 8 & 255,
+          a: hexValue & 255,
+          hex: "#" + hexCode.slice(0, 6).join("")
+        };
+      }
+      exports.getOptions = function getOptions(options) {
+        if (!options) options = {};
+        if (!options.color) options.color = {};
+        const margin = typeof options.margin === "undefined" || options.margin === null || options.margin < 0 ? 4 : options.margin;
+        const width = options.width && options.width >= 21 ? options.width : void 0;
+        const scale = options.scale || 4;
+        return {
+          width,
+          scale: width ? 4 : scale,
+          margin,
+          color: {
+            dark: hex2rgba(options.color.dark || "#000000ff"),
+            light: hex2rgba(options.color.light || "#ffffffff")
+          },
+          type: options.type,
+          rendererOpts: options.rendererOpts || {}
+        };
+      };
+      exports.getScale = function getScale(qrSize, opts) {
+        return opts.width && opts.width >= qrSize + opts.margin * 2 ? opts.width / (qrSize + opts.margin * 2) : opts.scale;
+      };
+      exports.getImageWidth = function getImageWidth(qrSize, opts) {
+        const scale = exports.getScale(qrSize, opts);
+        return Math.floor((qrSize + opts.margin * 2) * scale);
+      };
+      exports.qrToImageData = function qrToImageData(imgData, qr, opts) {
+        const size = qr.modules.size;
+        const data = qr.modules.data;
+        const scale = exports.getScale(size, opts);
+        const symbolSize = Math.floor((size + opts.margin * 2) * scale);
+        const scaledMargin = opts.margin * scale;
+        const palette = [opts.color.light, opts.color.dark];
+        for (let i = 0; i < symbolSize; i++) {
+          for (let j = 0; j < symbolSize; j++) {
+            let posDst = (i * symbolSize + j) * 4;
+            let pxColor = opts.color.light;
+            if (i >= scaledMargin && j >= scaledMargin && i < symbolSize - scaledMargin && j < symbolSize - scaledMargin) {
+              const iSrc = Math.floor((i - scaledMargin) / scale);
+              const jSrc = Math.floor((j - scaledMargin) / scale);
+              pxColor = palette[data[iSrc * size + jSrc] ? 1 : 0];
+            }
+            imgData[posDst++] = pxColor.r;
+            imgData[posDst++] = pxColor.g;
+            imgData[posDst++] = pxColor.b;
+            imgData[posDst] = pxColor.a;
+          }
+        }
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/renderer/canvas.js
+  var require_canvas = __commonJS({
+    "node_modules/qrcode/lib/renderer/canvas.js"(exports) {
+      var Utils = require_utils2();
+      function clearCanvas(ctx, canvas, size) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (!canvas.style) canvas.style = {};
+        canvas.height = size;
+        canvas.width = size;
+        canvas.style.height = size + "px";
+        canvas.style.width = size + "px";
+      }
+      function getCanvasElement() {
+        try {
+          return document.createElement("canvas");
+        } catch (e) {
+          throw new Error("You need to specify a canvas element");
+        }
+      }
+      exports.render = function render(qrData, canvas, options) {
+        let opts = options;
+        let canvasEl = canvas;
+        if (typeof opts === "undefined" && (!canvas || !canvas.getContext)) {
+          opts = canvas;
+          canvas = void 0;
+        }
+        if (!canvas) {
+          canvasEl = getCanvasElement();
+        }
+        opts = Utils.getOptions(opts);
+        const size = Utils.getImageWidth(qrData.modules.size, opts);
+        const ctx = canvasEl.getContext("2d");
+        const image = ctx.createImageData(size, size);
+        Utils.qrToImageData(image.data, qrData, opts);
+        clearCanvas(ctx, canvasEl, size);
+        ctx.putImageData(image, 0, 0);
+        return canvasEl;
+      };
+      exports.renderToDataURL = function renderToDataURL(qrData, canvas, options) {
+        let opts = options;
+        if (typeof opts === "undefined" && (!canvas || !canvas.getContext)) {
+          opts = canvas;
+          canvas = void 0;
+        }
+        if (!opts) opts = {};
+        const canvasEl = exports.render(qrData, canvas, opts);
+        const type = opts.type || "image/png";
+        const rendererOpts = opts.rendererOpts || {};
+        return canvasEl.toDataURL(type, rendererOpts.quality);
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/renderer/svg-tag.js
+  var require_svg_tag = __commonJS({
+    "node_modules/qrcode/lib/renderer/svg-tag.js"(exports) {
+      var Utils = require_utils2();
+      function getColorAttrib(color, attrib) {
+        const alpha = color.a / 255;
+        const str = attrib + '="' + color.hex + '"';
+        return alpha < 1 ? str + " " + attrib + '-opacity="' + alpha.toFixed(2).slice(1) + '"' : str;
+      }
+      function svgCmd(cmd, x, y) {
+        let str = cmd + x;
+        if (typeof y !== "undefined") str += " " + y;
+        return str;
+      }
+      function qrToPath(data, size, margin) {
+        let path = "";
+        let moveBy = 0;
+        let newRow = false;
+        let lineLength = 0;
+        for (let i = 0; i < data.length; i++) {
+          const col = Math.floor(i % size);
+          const row = Math.floor(i / size);
+          if (!col && !newRow) newRow = true;
+          if (data[i]) {
+            lineLength++;
+            if (!(i > 0 && col > 0 && data[i - 1])) {
+              path += newRow ? svgCmd("M", col + margin, 0.5 + row + margin) : svgCmd("m", moveBy, 0);
+              moveBy = 0;
+              newRow = false;
+            }
+            if (!(col + 1 < size && data[i + 1])) {
+              path += svgCmd("h", lineLength);
+              lineLength = 0;
+            }
+          } else {
+            moveBy++;
+          }
+        }
+        return path;
+      }
+      exports.render = function render(qrData, options, cb) {
+        const opts = Utils.getOptions(options);
+        const size = qrData.modules.size;
+        const data = qrData.modules.data;
+        const qrcodesize = size + opts.margin * 2;
+        const bg = !opts.color.light.a ? "" : "<path " + getColorAttrib(opts.color.light, "fill") + ' d="M0 0h' + qrcodesize + "v" + qrcodesize + 'H0z"/>';
+        const path = "<path " + getColorAttrib(opts.color.dark, "stroke") + ' d="' + qrToPath(data, size, opts.margin) + '"/>';
+        const viewBox = 'viewBox="0 0 ' + qrcodesize + " " + qrcodesize + '"';
+        const width = !opts.width ? "" : 'width="' + opts.width + '" height="' + opts.width + '" ';
+        const svgTag = '<svg xmlns="http://www.w3.org/2000/svg" ' + width + viewBox + ' shape-rendering="crispEdges">' + bg + path + "</svg>\n";
+        if (typeof cb === "function") {
+          cb(null, svgTag);
+        }
+        return svgTag;
+      };
+    }
+  });
+
+  // node_modules/qrcode/lib/browser.js
+  var require_browser = __commonJS({
+    "node_modules/qrcode/lib/browser.js"(exports) {
+      var canPromise = require_can_promise();
+      var QRCode2 = require_qrcode();
+      var CanvasRenderer = require_canvas();
+      var SvgRenderer = require_svg_tag();
+      function renderCanvas(renderFunc, canvas, text, opts, cb) {
+        const args = [].slice.call(arguments, 1);
+        const argsNum = args.length;
+        const isLastArgCb = typeof args[argsNum - 1] === "function";
+        if (!isLastArgCb && !canPromise()) {
+          throw new Error("Callback required as last argument");
+        }
+        if (isLastArgCb) {
+          if (argsNum < 2) {
+            throw new Error("Too few arguments provided");
+          }
+          if (argsNum === 2) {
+            cb = text;
+            text = canvas;
+            canvas = opts = void 0;
+          } else if (argsNum === 3) {
+            if (canvas.getContext && typeof cb === "undefined") {
+              cb = opts;
+              opts = void 0;
+            } else {
+              cb = opts;
+              opts = text;
+              text = canvas;
+              canvas = void 0;
+            }
+          }
+        } else {
+          if (argsNum < 1) {
+            throw new Error("Too few arguments provided");
+          }
+          if (argsNum === 1) {
+            text = canvas;
+            canvas = opts = void 0;
+          } else if (argsNum === 2 && !canvas.getContext) {
+            opts = text;
+            text = canvas;
+            canvas = void 0;
+          }
+          return new Promise(function(resolve, reject) {
+            try {
+              const data = QRCode2.create(text, opts);
+              resolve(renderFunc(data, canvas, opts));
+            } catch (e) {
+              reject(e);
+            }
+          });
+        }
+        try {
+          const data = QRCode2.create(text, opts);
+          cb(null, renderFunc(data, canvas, opts));
+        } catch (e) {
+          cb(e);
+        }
+      }
+      exports.create = QRCode2.create;
+      exports.toCanvas = renderCanvas.bind(null, CanvasRenderer.render);
+      exports.toDataURL = renderCanvas.bind(null, CanvasRenderer.renderToDataURL);
+      exports.toString = renderCanvas.bind(null, function(data, _, opts) {
+        return SvgRenderer.render(data, opts);
+      });
+    }
+  });
+
+  // launcher/main.js
+  var import_qrcode = __toESM(require_browser(), 1);
+
+  // packages/travel/campuses.js
+  var campuses = [
+    {
+      id: "university-town",
+      name: "大学城",
+      english: "University Town",
+      area: "广州 · 番禺区",
+      gate: "南门",
+      sites: "南门广场　图书馆　东八宿舍",
+      photo: "university-town/previews/south-gate.jpg",
+      file: "dist/地球online-广工.html"
+    },
+    {
+      id: "longdong",
+      name: "龙洞",
+      english: "Longdong",
+      area: "广州 · 天河区",
+      gate: "正门",
+      sites: "圆广　洞平湖　图书馆",
+      photo: "校区预览/龙洞正门.jpg"
+    },
+    {
+      id: "dongfeng-road",
+      name: "东风路",
+      english: "Dongfeng Road",
+      area: "广州 · 越秀区",
+      gate: "正门",
+      sites: "七号楼　图书馆　人行天桥"
+    },
+    {
+      id: "shahe",
+      name: "沙河",
+      english: "Shahe",
+      area: "广州 · 天河区",
+      gate: "正门",
+      sites: "科技园主楼　前庭花园　北区双楼"
+    },
+    {
+      id: "panyu",
+      name: "番禺",
+      english: "Panyu",
+      area: "广州 · 番禺区",
+      gate: "正门",
+      sites: "学院牌坊　田径场　花海"
+    },
+    {
+      id: "jieyang",
+      name: "揭阳",
+      english: "Jieyang",
+      area: "揭阳 · 惠来县",
+      gate: "北门",
+      sites: "大学路北门　锡坑洋　环形图书馆"
+    }
+  ].map((c) => ({ ...c, photo: c.photo || c.id + "/预览/正门正视.jpg", file: c.file || c.name + "校区.html" }));
+  var findCampus = (id) => campuses.find((c) => c.id === id);
+
+  // launcher/phone.js
+  async function phoneShare(page, request = fetch) {
+    const { protocol, hostname, origin, pathname, hash } = page;
+    if (!/^https?:$/.test(protocol)) return null;
+    if (/(^|\.)localhost\.?$/.test(hostname) || ["[::1]", "0.0.0.0", "[::]"].includes(hostname) || /^127\.\d+\.\d+\.\d+$/.test(hostname)) {
+      try {
+        const response = await request("/api/mobile");
+        const info = response.ok && await response.json();
+        return info?.url && info.image ? { ...info, lan: true } : null;
+      } catch {
+        return null;
+      }
+    }
+    const url = origin + pathname + (findCampus(hash.slice(1)) ? hash : "");
+    const lan = /^(?:10\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+$/.test(hostname) || hostname.endsWith(".local");
+    return { url, lan };
+  }
+
+  // packages/travel/mobile.js
+  function isMobileDevice(nav) {
+    return !!nav && (nav.userAgentData?.mobile === true || /Android|iPhone|iPad|iPod/i.test(nav.userAgent) || nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  }
+  var mobile = isMobileDevice(globalThis.navigator);
+
+  // packages/travel/bridge.js
+  var channel = "gdut.travel.v1";
+  function sameSite(event) {
+    return event.origin === location.origin || location.protocol === "file:" && ["null", "file://"].includes(event.origin);
+  }
+
+  // packages/profile/results.js
+  function courseIds(id) {
+    return id === "university-town" ? ["ring", "campus", "nanting", "eight", "snake", "morning", "free"] : ["gate", "tour", "bike"].map((type) => id + "-" + type);
+  }
+  function mergeResults(old, incoming) {
+    const results = {};
+    for (const { id } of campuses) {
+      const a = old?.[id], b = incoming?.[id];
+      if (!a && !b) continue;
+      const row = {};
+      for (const key of courseIds(id)) {
+        for (const n of [a?.[key], b?.[key]]) {
+          if (Number.isInteger(n) && n > 0 && n <= 3) row[key] = Math.max(row[key] ?? 0, n);
+        }
+      }
+      for (const d of [a?.dive, b?.dive]) {
+        if (Number.isFinite(d) && d >= 0) row.dive = Math.min(row.dive ?? Infinity, d);
+      }
+      if (Object.keys(row).length) results[id] = row;
+    }
+    return results;
+  }
+
+  // packages/profile/vault.js
+  function clean(v) {
+    const valid2 = (n) => Number.isSafeInteger(n) && n >= 0;
+    if (!valid2(v?.wins) || !v.wins || !valid2(v.total) || !valid2(v.best) || v.best > v.total || !v.items || typeof v.items !== "object" || Array.isArray(v.items)) return;
+    const items = {};
+    for (const [name, count] of Object.entries(v.items)) {
+      if (!name || name.length > 80 || Object.hasOwn(Object.prototype, name) || !valid2(count) || !count) continue;
+      items[name] = count;
+    }
+    return { wins: v.wins, total: v.total, best: v.best, items };
+  }
+  function mergeVaults(old, incoming) {
+    const next = {};
+    for (const { id } of campuses) {
+      const a = clean(old?.[id]), b = clean(incoming?.[id]);
+      if (a || b) next[id] = !b || a && a.wins >= b.wins ? a : b;
+    }
+    return next;
+  }
+  function warehouse(vaults) {
+    const all = { wins: 0, total: 0, best: 0, items: {} };
+    for (const v of Object.values(mergeVaults(null, vaults))) {
+      all.wins += v.wins;
+      all.total += v.total;
+      all.best = Math.max(all.best, v.best);
+      for (const [name, count] of Object.entries(v.items)) all.items[name] = (all.items[name] ?? 0) + count;
+    }
+    return all;
+  }
+
+  // packages/profile/landmarks.js
+  var longdongSpots = [
+    {
+      id: "avenue",
+      title: "芒果树大道",
+      place: "avenue",
+      x: 365.275,
+      z: 1.236,
+      ground: 0.174,
+      hint: "从芒果树大道朝圆广走，在两排行道树之间找一抹金色。"
+    },
+    {
+      id: "plaza",
+      title: "圆形广场",
+      place: "plaza",
+      x: 149.878,
+      z: -52.504,
+      ground: 1.163,
+      hint: "从圆广中心面朝教学楼，走到花纹铺装的外圈。"
+    },
+    {
+      id: "lake",
+      title: "洞平湖九曲桥",
+      place: "lake",
+      x: -157.979,
+      z: -40.507,
+      ground: 0.74,
+      hint: "面向洞平湖，向右转，沿木栈道走到下一个折角前。"
+    },
+    {
+      id: "garden",
+      title: "山顶公园",
+      place: "garden",
+      x: -50.116,
+      z: -122.663,
+      ground: 11.891,
+      hint: "面朝山坡上的八角亭，沿坡向上，在到亭子前停一停。"
+    },
+    {
+      id: "teaching",
+      title: "教学楼二层",
+      place: "teach1",
+      x: 88.431,
+      z: -98.026,
+      ground: 7.255,
+      hint: "上到教学楼二层，从楼梯口走向中央走廊。"
+    },
+    {
+      id: "library",
+      title: "图书馆中庭",
+      place: "atrium",
+      x: 80.172,
+      z: -1.518,
+      ground: 0.98,
+      hint: "在一楼中庭面向前方，向右横移几步，留意回廊边。"
+    }
+  ];
+  var campusSpots = {
+    longdong: longdongSpots,
+    "dongfeng-road": [
+      {
+        id: "avenue",
+        title: "林荫校道",
+        place: "avenue",
+        x: -23.069,
+        z: 106.087,
+        ground: 0.132,
+        hint: "面向七号楼双塔，沿林荫校道往中央花坛走。"
+      },
+      {
+        id: "bridge",
+        title: "环市东路天桥",
+        place: "bridge",
+        x: -21.6,
+        z: -174.1,
+        ground: 6.36,
+        hint: "走上跨过环市东路的天桥，朝北苑走到桥面中段。"
+      },
+      {
+        id: "museum",
+        title: "设计博物馆",
+        place: "museum",
+        x: -100.4,
+        z: -63.007,
+        ground: 0.0985,
+        hint: "在设计博物馆前，朝红色立柱旁的深色门廊走。"
+      },
+      {
+        id: "class808",
+        title: "808 智慧教室",
+        place: "class808",
+        x: -24.132,
+        z: 5.953,
+        ground: 26.78,
+        hint: "来到七号楼八层的 808 智慧教室，沿过道往前走。"
+      },
+      {
+        id: "libcourt",
+        title: "图书馆中庭",
+        place: "libcourt",
+        x: -46.127,
+        z: -75.093,
+        ground: 0.18,
+        hint: "在一楼中庭找到木亭和螺旋楼梯，向左前方走几步。"
+      },
+      {
+        id: "arch",
+        title: "建筑学院庭院",
+        place: "arch",
+        x: -141.768,
+        z: 58.789,
+        ground: 0.0985,
+        hint: "到建筑与城市规划学院，往一号楼与二号楼围成的院子里走。"
+      }
+    ],
+    shahe: [
+      {
+        id: "lane",
+        title: "林荫校道",
+        place: "lane",
+        x: 18.161,
+        z: 41.406,
+        ground: 0.089,
+        hint: "从主楼前的林荫校道出发，沿路朝篮球场走。"
+      },
+      {
+        id: "lab",
+        title: "科技园主楼",
+        place: "lab",
+        x: 66.926,
+        z: 48.429,
+        ground: 0.074,
+        hint: "从科技园主楼前场往前走，留意弧形外墙前的金光。"
+      },
+      {
+        id: "garden",
+        title: "前庭花园",
+        place: "garden",
+        x: 90.487,
+        z: 76.838,
+        ground: 0,
+        hint: "到先烈东路和横街转角处的花园，往前方的绿地里找。"
+      },
+      {
+        id: "tower",
+        title: "主楼东塔",
+        place: "tower",
+        x: 104.356,
+        z: 60.874,
+        ground: 0.074,
+        hint: "认准竖写着「科技园」的橙红色东塔，走近塔下。"
+      },
+      {
+        id: "sport",
+        title: "篮球场",
+        place: "sport",
+        x: -19.667,
+        z: 10.143,
+        ground: 0.158,
+        hint: "从篮球场边走向球场中央。"
+      },
+      {
+        id: "north",
+        title: "北端长楼",
+        place: "north",
+        x: 95.581,
+        z: -103.993,
+        ground: 0.077,
+        hint: "来到校园北端，朝原 18 号宿舍这栋长楼走。"
+      }
+    ],
+    panyu: [
+      {
+        id: "arch",
+        title: "学院牌坊",
+        place: "arch",
+        x: 30.462,
+        z: -9.37,
+        ground: 0.096,
+        hint: "面向老牌坊直走，看看红砖台阶前有什么。"
+      },
+      {
+        id: "field",
+        title: "田径场",
+        place: "field",
+        x: -43.303,
+        z: 74.552,
+        ground: 0.31,
+        hint: "走进红跑道围着的足球场，沿条纹草坪往前走。"
+      },
+      {
+        id: "library",
+        title: "图书馆门廊",
+        place: "library",
+        x: -48.841,
+        z: -83.049,
+        ground: 0.485,
+        hint: "在图书馆前，朝暖色门框和蓝色门廊直走。"
+      },
+      {
+        id: "teach",
+        title: "教学楼庭院",
+        place: "teach",
+        x: 54.779,
+        z: -18.573,
+        ground: 0.99,
+        hint: "走向两侧白色柱廊之间的绿色庭院。"
+      },
+      {
+        id: "garden",
+        title: "花海",
+        place: "garden",
+        x: 32.21,
+        z: 39.726,
+        ground: 0,
+        hint: "面朝花带，向左横移几步，在花海旁找一抹金色。"
+      },
+      {
+        id: "dining",
+        title: "学生食堂",
+        place: "dining",
+        x: -124.796,
+        z: -133.367,
+        ground: 0,
+        hint: "去生活区西侧，向学生食堂门前走。"
+      }
+    ],
+    jieyang: [
+      {
+        id: "lawn",
+        title: "中轴草坪",
+        place: "lawn",
+        x: 52.921,
+        z: -214.121,
+        ground: 0.094,
+        hint: "从北门内侧的中轴草坪出发，朝旗台直走。"
+      },
+      {
+        id: "lake",
+        title: "锡坑洋弧桥",
+        place: "lake",
+        x: 47.545,
+        z: 41.086,
+        ground: 1.095,
+        hint: "站在锡坑洋北岸的弧桥上，面向湖水，沿桥面向左走。"
+      },
+      {
+        id: "tower",
+        title: "湖畔景观塔",
+        place: "tower",
+        x: 90.886,
+        z: 25.6,
+        ground: 0.07,
+        hint: "在湖畔走向圆形广场上的白色塔架。"
+      },
+      {
+        id: "atrium",
+        title: "图书馆二层",
+        place: "atrium",
+        x: 20.791,
+        z: 241.251,
+        ground: 7.75,
+        hint: "在图书馆二层中庭面向天井，沿回廊向右走。"
+      },
+      {
+        id: "hall",
+        title: "礼堂",
+        place: "hall",
+        x: 168.549,
+        z: -153.718,
+        ground: 0.069,
+        hint: "走向礼堂赭红色的墙面，找找五排方孔下的金光。"
+      },
+      {
+        id: "stadium",
+        title: "东区体育场",
+        place: "stadium",
+        x: 439.485,
+        z: -179.32,
+        ground: 0.31,
+        hint: "在东区体育场西侧看台前，朝红色跑道走。"
+      }
+    ]
+  };
+
+  // packages/vehicles/finishes.js
+  var provinces = "粤京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵青藏川宁琼";
+  var letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  var formulaLiveries = [
+    { color: "17181c", name: "黑银", number: "07", design: "black" },
+    { color: "45c6e7", name: "银蓝", number: "E59", design: "silver" },
+    { color: "b80f2b", name: "冠军红金", number: "989", design: "redGold" },
+    { color: "e7e8e9", name: "球衣原色", number: "989", design: "jersey" },
+    { color: "ee0b2d", name: "冲线飘带", number: "989", design: "ribbon" },
+    { color: "12151d", name: "战术板", number: "989", design: "playbook" }
+  ];
+  var finishes = {
+    a5: { name: "奥迪 A5", series: "Sportback", paint: ["546346 金属橄榄绿", "efefeb 冰川白", "1c2026 曜石黑", "193563 纳瓦拉蓝", "656e7a 天云灰"], plate: "粤AGD532" },
+    m4: { name: "宝马 M4", series: "Competition", paint: ["b5c6dc 冰川蓝灰", "e6d82e 圣保罗黄", "164da9 圣马力诺蓝", "08705c 曼岛绿", "161924 碳黑"], plate: "粤AM4444" },
+    su7: { name: "小米 SU7", series: "Max", paint: ["f3f3f2 珍珠白", "45b7dc 海湾蓝", "5e746b 橄榄绿", "978da9 暮光紫", "17191c 钻石黑"], plate: "粤AD007SU", green: true },
+    ae86: {
+      name: "丰田 AE86",
+      series: "Sprinter Trueno · GT APEX",
+      paint: ["f5f5f1 熊猫白", "bd2827 朱红", "969c9d 钛银", "2b4056 海军蓝", "454540 石墨灰"],
+      plate: "粤AAE086",
+      lights: { auto: "自动", on: "翻起亮灯", off: "熄灯收起" }
+    },
+    mx5: {
+      name: "马自达 MX-5",
+      series: "NA 敞篷",
+      paint: ["f2f5f1 经典白", "c5222b 经典红", "208ac7 马里纳蓝", "104839 英伦绿", "f4cd32 阳光黄"],
+      plate: "粤AMX532",
+      interiors: { tan: "红棕色", ivory: "象牙白" },
+      lights: { auto: "自动", on: "翻起亮灯", off: "熄灯收起" }
+    },
+    e300: { name: "奔驰 E 300", series: "立标版 · W214", paint: ["11151b 曜岩黑", "f2f3f0 北极白", "b4bdc6 时空银", "545c64 石墨灰", "18334d 海夜蓝"], plate: "粤AE300X" },
+    fsae: {
+      name: "广工 FSAE",
+      series: "电动方程式",
+      paint: formulaLiveries.map((v) => v.color + " " + v.name),
+      frontWings: { standard: "原装", raised: "抬高 6 cm", off: "不装" },
+      raceNumbers: Object.fromEntries(formulaLiveries.map((v) => [v.color, v.number])),
+      plate: "07"
+    },
+    bike: { name: "共享单车", series: "校园骑行", paint: ["ffcc00 美团单车", "15847d 广工绿"], plate: "001" }
+  };
+  function stock(id) {
+    const item = finishes[id], v = { plate: item.plate, green: !!item.green, color: item.paint[0].slice(0, 6) };
+    if (item.lights) v.lights = "auto";
+    if (item.interiors) v.interior = "tan";
+    if (item.frontWings) v.frontWing = "standard";
+    return v;
+  }
+  function valid(id, v) {
+    if (!Object.hasOwn(finishes, id) || !v || typeof v.plate !== "string") return false;
+    const numbers = finishes[id].raceNumbers;
+    if (v.frontWing !== void 0 && (!finishes[id].frontWings || typeof v.frontWing !== "string" || !Object.hasOwn(finishes[id].frontWings, v.frontWing))) return false;
+    if (numbers) return typeof v.color === "string" && Object.hasOwn(numbers, v.color) && numbers[v.color] === v.plate && v.green === false && v.lights === void 0 && v.interior === void 0;
+    if (finishes[id].lights && !(id === "mx5" && v.lights === "closed") && (typeof v.lights !== "string" || !Object.hasOwn(finishes[id].lights, v.lights))) return false;
+    if (finishes[id].interiors && v.interior !== void 0 && (typeof v.interior !== "string" || !Object.hasOwn(finishes[id].interiors, v.interior))) return false;
+    if (id === "bike") return (v.color === void 0 || finishes.bike.paint.some((s) => s.split(" ")[0] === v.color)) && v.green === false && /^\d{3}$/.test(v.plate);
+    return typeof v.color === "string" && typeof v.green === "boolean" && provinces.includes(v.plate[0]) && letters.includes(v.plate[1]) && v.plate.length === (v.green ? 8 : 7) && /^[A-HJ-NP-Z0-9]+$/.test(v.plate.slice(2)) && finishes[id].paint.some((s) => s.startsWith(v.color + " "));
+  }
+  function restoreFinish(id, v) {
+    if (id === "fsae" && v?.color === "3739ad" && v.plate === "E12")
+      v = { ...v, color: "45c6e7", plate: "E59" };
+    if (!valid(id, v)) return stock(id);
+    if (id === "fsae" && v.frontWing === void 0) return { ...v, frontWing: stock(id).frontWing };
+    return v;
+  }
+
+  // packages/profile/profile.js
+  var townIds = [
+    "south-gate",
+    "east-eight-532",
+    "second-dining",
+    "library-arch",
+    "basketball-court",
+    "lab-bridge",
+    "sixth-balcony",
+    "admin-terrace"
+  ];
+  var albums = campuses.map(({ id, name }) => {
+    const key = id === "university-town" ? "town" : id;
+    const ids = key === "town" ? townIds : campusSpots[id].map((s) => s.id);
+    return { id, name, key, ids };
+  });
+  var longdongIds = albums.find((album) => album.id === "longdong").ids;
+  var sharedCampus = (id) => albums.some((album) => album.id === id);
+  var rideKind = (kind) => kind === "car" || kind === "bike" ? kind : null;
+  var unlocked = (p) => p.quiz === true || albums.some(({ key, ids }) => ids.length && Array.isArray(p[key]) && ids.every((id) => p[key].includes(id)));
+  function union(ids, a, b) {
+    return ids.filter((id) => Array.isArray(a) && a.includes(id) || Array.isArray(b) && b.includes(id));
+  }
+  function restoreGarage(value, canRace) {
+    const cars = {};
+    for (const id of Object.keys(finishes)) {
+      const v = restoreFinish(id, value?.cars?.[id]);
+      cars[id] = stock(id);
+      for (const key of Object.keys(cars[id])) if (v[key] !== void 0) cars[id][key] = v[key];
+    }
+    if (cars.mx5.lights === "closed") cars.mx5.lights = "off";
+    const selected2 = value?.selected;
+    const car = selected2 === "bike" ? value.lastCar : selected2;
+    const lastCar = typeof car === "string" && Object.hasOwn(cars, car) && car !== "bike" && (car !== "fsae" || canRace) ? car : "a5";
+    return { cars, lastCar, selected: selected2 === "bike" ? "bike" : lastCar };
+  }
+  function mergeProfile(old, incoming) {
+    const next = { quiz: old?.quiz === true || incoming?.quiz === true };
+    for (const { key, ids } of albums) next[key] = union(ids, old?.[key], incoming?.[key]);
+    for (const key of ["firstPerson", "cockpit", "night", "sound"]) {
+      const v = typeof incoming?.[key] === "boolean" ? incoming[key] : old?.[key];
+      if (typeof v === "boolean") next[key] = v;
+    }
+    const results = mergeResults(old?.results, incoming?.results);
+    if (Object.keys(results).length) next.results = results;
+    const vaults = mergeVaults(old?.vaults, incoming?.vaults);
+    if (Object.keys(vaults).length) next.vaults = vaults;
+    const garage = incoming?.garage?.cars ? incoming.garage : old?.garage;
+    if (garage?.cars) next.garage = restoreGarage(garage, unlocked(next));
+    return next;
+  }
+
+  // packages/travel/storage.js
+  var prefix = "gdut-online.travel.v1.";
+  function journal(storage) {
+    const memory = /* @__PURE__ */ new Map();
+    let durable = true;
+    function read(key) {
+      if (memory.has(key)) return memory.get(key);
+      try {
+        return JSON.parse(storage().getItem(prefix + key));
+      } catch {
+        return null;
+      }
+    }
+    function write(key, value) {
+      memory.set(key, value);
+      try {
+        storage().setItem(prefix + key, JSON.stringify(value));
+      } catch {
+        durable = false;
+      }
+    }
+    return {
+      profile: () => mergeProfile(null, read("profile")),
+      sync(profile) {
+        const old = read("profile");
+        const next = mergeProfile(old, profile);
+        if (JSON.stringify(old) !== JSON.stringify(next)) write("profile", next);
+      },
+      last: () => findCampus(read("last")),
+      position(id) {
+        const value = read(id);
+        return findCampus(id) && Number.isFinite(value?.x) && Number.isFinite(value?.z) ? value : null;
+      },
+      visited: (id) => !!read("seen." + id),
+      arrive(id) {
+        if (!findCampus(id)) return;
+        write("last", id);
+        write("seen." + id, true);
+      },
+      record(id, position) {
+        if (findCampus(id) && Number.isFinite(position?.x) && Number.isFinite(position?.z)) write(id, position);
+      },
+      get durable() {
+        return durable;
+      }
+    };
+  }
+
+  // launcher/main.js
+  var $ = (selector) => document.querySelector(selector);
+  var log = journal(() => localStorage);
+  var names = (c) => c.name + "校区";
+  var photo = (c) => "gates/" + c.id + ".jpg";
+  var reduced = matchMedia("(prefers-reduced-motion:reduce)");
+  var targetOrigin = location.protocol === "file:" ? "*" : location.origin;
+  var session;
+  var selected;
+  var phase;
+  var waiting;
+  var timeout;
+  var noticeTimer;
+  var landscape = false;
+  function updateViewport(ports = []) {
+    const root = document.documentElement;
+    const rotate = landscape && innerWidth < innerHeight;
+    root.classList.toggle("rotate", rotate);
+    root.classList.toggle("compact", (rotate || innerWidth > innerHeight) && Math.min(innerWidth, innerHeight) <= 520);
+    if (!session) return;
+    const style = getComputedStyle(root);
+    const inset = (edge) => parseFloat(style.getPropertyValue("--safe-" + edge)) || 0;
+    const safe = { top: inset("top"), right: inset("right"), bottom: inset("bottom"), left: inset("left") };
+    send("viewport", { landscape, safe, switchLabel: $("#switch span").textContent }, ports);
+  }
+  if (mobile) {
+    document.documentElement.classList.add("mobile");
+    addEventListener("resize", () => updateViewport());
+  }
+  function phoneAction(type) {
+    if (!mobile || phase !== "play") return;
+    if (type === "menu") openMenu();
+    else if (type === "home") travel("home");
+    else if (type === "landscape") {
+      landscape = !landscape;
+      updateViewport();
+    }
+  }
+  function connectPhone(current) {
+    const { port1, port2 } = new MessageChannel();
+    current.phone = port1;
+    port1.onmessage = ({ data }) => {
+      if (session === current) phoneAction(data);
+    };
+    updateViewport([port2]);
+  }
+  var stops = campuses.map((c) => {
+    const button = document.createElement("button");
+    button.className = "stop";
+    button.dataset.id = c.id;
+    button.innerHTML = '<img alt=""><span></span><small hidden></small>';
+    button.querySelector("img").src = photo(c);
+    button.querySelector("span").textContent = c.name;
+    button.onclick = () => select(c);
+    $("#stops").append(button);
+    return button;
+  });
+  function select(c) {
+    selected = c;
+    for (const [i, b] of stops.entries()) b.setAttribute("aria-pressed", String(c === campuses[i]));
+    const img = $("#backdrop");
+    img.classList.remove("enter");
+    img.onload = () => img.classList.add("enter");
+    img.src = photo(c);
+    $("#name").textContent = names(c);
+    $("#english").textContent = c.english + " Campus";
+    $("#area").textContent = c.area;
+    $("#sites").textContent = c.sites;
+    $("#gate span").textContent = session ? "乘车到" + c.gate : "从" + c.gate + "出发";
+    $("#watchOpening").title = "观看" + names(c) + "开场";
+    const drive = session?.ride && sharedCampus(c.id) && c !== session.campus;
+    $("#drive").hidden = !drive;
+    $("#gate").classList.toggle("primary", !drive);
+    $("#drive span").textContent = (drive && session.ride === "bike" ? "骑行到" : "开车到") + c.gate;
+    $("#resume").hidden = !log.position(c.id);
+    $("#resume").title = "回到" + c.name + "上次的步行位置";
+    document.title = names(c) + " · 地球 Online · 广工";
+  }
+  function cycle(step) {
+    const i = campuses.indexOf(selected);
+    const next = campuses[(i + step + campuses.length) % campuses.length];
+    select(next === session?.campus ? campuses[(i + step * 2 + campuses.length) % campuses.length] : next);
+  }
+  function choose(campus) {
+    $("#notice").hidden = true;
+    const here = session?.campus;
+    if (mobile && !here) {
+      landscape = false;
+      updateViewport();
+    }
+    phase = "choose";
+    $("#chooser").hidden = false;
+    $("#game").inert = true;
+    $("#game").hidden = !here;
+    $("#journey").hidden = true;
+    $("#record").hidden = !!here;
+    $("#watchOpening").hidden = !!here;
+    $("#back").hidden = $("#from").hidden = !here;
+    $("#chooseTitle").textContent = here ? "选择下一站" : "选择校区";
+    if (here) {
+      $("#from span").textContent = "从" + names(here) + (session.ride === "bike" ? "骑行出发" : session.ride ? "自驾出发" : "出发");
+      $("#from use").setAttribute("href", "#" + (session.ride || "bus"));
+      $("#back span").textContent = "返回" + here.name;
+    } else {
+      const visits = campuses.filter((c) => log.visited(c.id)).length;
+      $("#record").innerHTML = "足迹 <b>" + visits + " / " + campuses.length + "</b>　挑战成绩 ›";
+    }
+    for (const [i, b] of stops.entries()) {
+      const c = campuses[i], tag = b.querySelector("small");
+      b.disabled = c === here;
+      tag.hidden = !log.visited(c.id);
+      tag.textContent = c === here ? "本站" : "已到访";
+    }
+    select(campus);
+    if (here) $("#back").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  function openMenu() {
+    if (phase === "play") travel("menu");
+  }
+  function play() {
+    phase = "play";
+    $(".bar").hidden = false;
+    $("#journey").hidden = $("#chooser").hidden = true;
+    $("#game").hidden = $("#game").inert = false;
+    document.title = names(session.campus) + " · 地球 Online · 广工";
+    session.frame.focus();
+  }
+  function notify(text) {
+    clearTimeout(noticeTimer);
+    $("#notice").textContent = text;
+    $("#notice").hidden = false;
+    noticeTimer = setTimeout(() => $("#notice").hidden = true, 3800);
+  }
+  function send(type, data = {}, ports = []) {
+    session.frame.contentWindow.postMessage({ channel, type, ...data }, targetOrigin, ports);
+  }
+  function unload() {
+    clearTimeout(timeout);
+    waiting = null;
+    session?.phone?.close();
+    session?.frame.remove();
+    session = null;
+  }
+  function home() {
+    const campus = session?.campus || selected;
+    unload();
+    choose(campus);
+  }
+  function resetRoad() {
+    const road = $(".road");
+    road.removeAttribute("aria-valuenow");
+    road.style.removeProperty("--progress");
+  }
+  var loadErrors = {
+    network: "网络连接中断，请检查网络后重试。",
+    timeout: "校园资源加载超时，请检查网络后重试。",
+    sceneTimeout: "校园场景启动超时，请关闭其他占用较多内存的页面后重试。",
+    resource: "校园资源缺失或损坏，请重新加载。",
+    origin: "当前网址无法启动游戏，请从正式发布的链接进入。",
+    script: "游戏程序加载失败，请刷新页面后重试。",
+    scene: "校园场景初始化失败，请重新加载。",
+    webgl: "浏览器无法启动 WebGL 2，请检查硬件加速设置或更换浏览器。"
+  };
+  function fail(reason) {
+    const { mode, from, ride } = session;
+    unload();
+    phase = "failed";
+    $("#status").textContent = Object.hasOwn(loadErrors, reason) ? loadErrors[reason] : "校园加载失败，请重新加载。";
+    resetRoad();
+    $(".road").setAttribute("aria-hidden", "true");
+    $("#retry").hidden = false;
+    $("#retry").onclick = () => {
+      if (phase === "failed") start(mode, from, ride);
+    };
+    $("#retry").focus({ preventScroll: true });
+  }
+  function watchLoad(step) {
+    session.step = step;
+    clearTimeout(timeout);
+    const building = step === "scene" || step === "render";
+    timeout = setTimeout(() => fail(building ? "sceneTimeout" : "timeout"), 12e4);
+  }
+  function loadProgress({ done, total, loaded = 0, bytes = 0, attempt = 1 }) {
+    if (session.step === "scene" || session.step === "render") return;
+    if (!(total > 0 && done >= 0 && done <= total && loaded >= 0)) return;
+    const complete = done === total;
+    if (session.step === "page" || done > session.done || loaded > session.loaded) {
+      session.done = Math.max(session.done, done);
+      session.loaded = Math.max(session.loaded, loaded);
+      watchLoad(complete ? "scene" : "download");
+    }
+    const fraction = bytes > 0 ? loaded / bytes : done / total;
+    const percent = complete ? 100 : Math.min(99, Math.floor(fraction * 100));
+    const road = $(".road");
+    road.style.setProperty("--progress", String(percent / 100));
+    road.setAttribute("aria-valuenow", percent);
+    const label = attempt > 1 ? "正在重试下载" : "正在下载校园资源";
+    const text = complete ? "正在构建" + names(session.campus) + "场景…" : label + "　" + percent + "% · " + done + "/" + total;
+    if ($("#status").textContent !== text) $("#status").textContent = text;
+  }
+  function start(mode, from = session?.campus, ride = mode === "drive" ? session?.ride : null) {
+    $("#notice").hidden = true;
+    if (mode === "drive" && (!ride || !sharedCampus(selected.id))) mode = "gate";
+    unload();
+    phase = "loading";
+    const c = selected;
+    const frame = document.createElement("iframe");
+    frame.title = names(c);
+    const useMobile = mobile && /^https?:$/.test(location.protocol);
+    frame.src = (useMobile ? "mobile/" : "campuses/") + c.id + ".html?shuttle=1";
+    frame.allow = "fullscreen; clipboard-write";
+    frame.onerror = () => {
+      if (frame === session?.frame && phase === "loading") fail(location.protocol === "file:" ? "resource" : "network");
+    };
+    session = { campus: c, frame, mode, from, ride, started: performance.now(), done: 0, loaded: 0 };
+    $(".bar").hidden = mode === "opening";
+    $("#game").hidden = false;
+    $("#game").inert = $("#chooser").hidden = true;
+    $("#journey").dataset.vehicle = ride || "bus";
+    $(".road").removeAttribute("aria-hidden");
+    resetRoad();
+    $("#retry").hidden = true;
+    $("#journey").hidden = false;
+    $("#station").hidden = true;
+    $("#current").textContent = names(c);
+    $("#origin").hidden = $("#arrow").hidden = !from;
+    $("#origin").textContent = from?.name || "";
+    $("#target").textContent = from ? c.name : names(c);
+    $("#service").textContent = mode === "drive" ? ride === "bike" ? "广工 · 跨校骑行" : "广工 · 跨校自驾" : from ? "广工 · 跨校区班车" : "地球 Online · 广工";
+    $("#status").textContent = mode === "resume" ? "正在返回上次的步行位置…" : mode === "opening" ? "正在准备" + names(c) + "开场…" : mode === "overview" ? "正在加载全校鸟瞰…" : "正在前往" + names(c) + c.gate + "…";
+    if (useMobile) $("#status").textContent = "正在下载" + names(c) + "地图…";
+    $("#cancel").focus({ preventScroll: true });
+    watchLoad("page");
+    $("#stage").append(frame);
+  }
+  function travel(mode) {
+    if (waiting || !["choose", "play"].includes(phase)) return;
+    if (!session) return start(mode);
+    waiting = mode;
+    send("leave");
+    timeout = setTimeout(() => {
+      waiting = null;
+      notify("当前校区没有响应，请稍后再试");
+    }, 15e3);
+  }
+  addEventListener("message", (event) => {
+    if (!session || event.source !== session.frame.contentWindow || !sameSite(event) || event.data?.channel !== channel) return;
+    const { type, near, position, reason } = event.data;
+    const { campus, mode } = session;
+    if (type === "startup-error" && phase === "loading") {
+      fail(reason);
+    } else if (type === "load-progress" && phase === "loading") {
+      loadProgress(event.data);
+    } else if (type === "building" && phase === "loading" && session.step === "page") {
+      watchLoad("download");
+      $("#status").textContent = "正在启动" + names(campus) + "…";
+    } else if (type === "hello" && phase === "loading" && session.step !== "render") {
+      watchLoad("render");
+      $("#status").textContent = "正在绘制首帧…";
+      if (mobile) connectPhone(session);
+      const profile = sharedCampus(campus.id) ? log.profile() : void 0;
+      send("enter", { mode, state: mode === "resume" ? log.position(campus.id) : null, profile, ride: session.ride });
+    } else if (type === "opening-shown" && mode === "opening" && phase === "loading") {
+      clearTimeout(timeout);
+      phase = "opening";
+      $("#journey").hidden = true;
+      $("#game").inert = false;
+      session.frame.focus();
+    } else if (type === "opening-cancel" && phase === "opening") {
+      home();
+      $("#watchOpening").focus({ preventScroll: true });
+    } else if (type === "failed") {
+      if (phase === "opening") {
+        $("#game").inert = true;
+        $("#journey").hidden = false;
+      }
+      fail(reason || "scene");
+    } else if (type === "menu") {
+      openMenu();
+    } else if (type === "home" || type === "landscape") {
+      phoneAction(type);
+    } else if (type === "blocked" && waiting) {
+      clearTimeout(timeout);
+      waiting = null;
+      play();
+      notify(reason);
+    } else if (["ready", "position", "depart"].includes(type)) {
+      if (sharedCampus(campus.id)) {
+        if (event.data.profile) log.sync(event.data.profile);
+        session.ride = rideKind(event.data.ride);
+      }
+      log.record(campus.id, position);
+      $("#station").hidden = !near;
+      $("#station").textContent = campus.gate + (session.ride ? "站 · 可跨校" : "站 · 可乘车");
+      $("#switch use").setAttribute("href", "#" + (session.ride || "bus"));
+      const label = session.ride ? "跨校出发" : near ? "乘坐校车" : "跨校区班车";
+      const changed = $("#switch span").textContent !== label;
+      $("#switch span").textContent = label;
+      if (mobile && (type === "ready" || changed)) updateViewport();
+      if (type === "ready" && (phase === "loading" || phase === "opening")) {
+        clearTimeout(timeout);
+        log.arrive(campus.id);
+        if (!log.durable) notify("浏览器未允许保存，位置和游戏进度仅在本次漫游中保留");
+        timeout = setTimeout(play, reduced.matches ? 0 : Math.max(0, 700 - (performance.now() - session.started)));
+      } else if (type === "depart" && waiting) {
+        if (waiting === "menu") {
+          waiting = null;
+          clearTimeout(timeout);
+          choose(campuses[(campuses.indexOf(campus) + 1) % campuses.length]);
+        } else if (waiting === "home") home();
+        else start(waiting);
+      }
+    }
+  });
+  phoneShare(location).then((info) => {
+    if (!info) return;
+    const link = $("#phone a"), image = $("#phone img");
+    link.href = link.textContent = info.url;
+    if (!info.lan) {
+      $("#phoneHint").textContent = "用手机相机扫码，或在手机浏览器打开下方网址。";
+      $("#phoneNote").textContent = "手机和电脑分别保存游戏进度。";
+    }
+    $("#mobile").onclick = async () => {
+      if (!image.src && !image.hidden) {
+        try {
+          image.src = info.image || await import_qrcode.default.toDataURL(info.url, { scale: 9, margin: 4 });
+        } catch {
+          image.hidden = true;
+          $("#phoneHint").textContent = "无法生成二维码，请在手机浏览器打开下方地址。";
+        }
+      }
+      $("#phone").showModal();
+    };
+    $("#mobile").hidden = false;
+  });
+  $("#record").onclick = () => {
+    const { results, vaults } = log.profile(), total = warehouse(vaults);
+    const rows = $("#resultRows");
+    rows.replaceChildren();
+    let points = 0, completed = 0;
+    for (const { id, name } of campuses) {
+      const record = results?.[id] ?? {}, tracks = courseIds(id), stars = record[tracks[0]] ?? 0;
+      points += stars;
+      if (stars) completed++;
+      const all = tracks.reduce((sum, key) => sum + (record[key] ?? 0), 0);
+      const row = rows.insertRow();
+      row.dataset.campus = id;
+      for (const value of [
+        name,
+        "★".repeat(stars) + "☆".repeat(3 - stars),
+        all + " / " + tracks.length * 3,
+        vaults?.[id]?.wins ?? 0,
+        record.dive == null ? "—" : record.dive.toFixed(2) + " m"
+      ]) {
+        row.insertCell().textContent = value;
+      }
+    }
+    $("#seriesCount").textContent = (completed === 6 ? "已完赛" : completed + " / 6 站") + "　★ " + points + " / 18";
+    $("#vaultCount").textContent = "共享仓库　" + total.wins + " 次撤离 · " + total.total.toLocaleString("zh-CN") + " 学分";
+    $("#results").showModal();
+  };
+  $("#closeResults").onclick = () => $("#results").close();
+  $("#prev").onclick = () => cycle(-1);
+  $("#forward").onclick = () => cycle(1);
+  $("#back").onclick = play;
+  $("#cancel").onclick = () => {
+    unload();
+    choose(selected);
+  };
+  $("#switch").onclick = openMenu;
+  $("#watchOpening").onclick = () => travel("opening");
+  $("#home").onclick = () => travel("home");
+  for (const mode of ["gate", "overview", "resume", "drive"]) $("#" + mode).onclick = () => travel(mode);
+  addEventListener("keydown", (event) => {
+    if (event.metaKey || event.altKey || event.ctrlKey || waiting || $("#results").open || $("#phone").open) return;
+    if (phase === "choose") {
+      if (event.key === "Escape" && session) play();
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        cycle(event.key === "ArrowLeft" ? -1 : 1);
+        stops[campuses.indexOf(selected)].focus({ preventScroll: true });
+      }
+    } else if (event.key === "Escape" && (phase === "loading" || phase === "failed")) $("#cancel").click();
+    else if (event.code === "Digit9" && phase === "play" && !event.repeat) openMenu();
+  });
+  choose(findCampus(location.hash.slice(1)) || log.last() || campuses[0]);
+})();
+</script>
+</body>
+</html>

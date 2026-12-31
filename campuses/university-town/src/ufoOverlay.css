@@ -1,0 +1,5 @@
+#ufoNotice,#ufoContact{position:fixed;left:50%;transform:translateX(-50%);border-radius:14px;text-align:center;padding:12px 18px;color:#d9ffff;background:#061d32ed;border:1px solid #95faff60;pointer-events:none;z-index:7;font-size:15px;line-height:1.5;width:max-content;max-width:88vw;bottom:22%}
+#ufoContact{bottom:34%;color:#fff;font-weight:650}
+#ufoVeil{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:12;background:#e7feff}
+.ufoLift .hud,.ufoLift #walking{visibility:hidden}
+.ufoLift #ufoVeil{pointer-events:auto}

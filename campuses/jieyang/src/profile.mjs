@@ -1,0 +1,9 @@
+export const name='揭阳校区'
+export const english='JIEYANG CAMPUS'
+export const address='广东省揭阳市惠来县粤东新城大学路 1 号'
+export const mapUrl='https://www.gdut.edu.cn/info/1899/13806.htm'
+export const accent='#166459'
+export const homeYaw=-.22
+export const note='依据校方首期平面图、校园航拍和建筑实景绘制。楼高、岸线及地形经简化，测距仅供模型内参考。'
+export const reference='https://jyxq.gdut.edu.cn/xqjj.htm'
+export const refTitle='校区简介'

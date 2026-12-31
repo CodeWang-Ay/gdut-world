@@ -1,0 +1,105 @@
+/* Common flight instruments. Put the projected marker in screen pixels. */
+#diveAction,#diveRetry{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:#102a40;border-radius:32px;box-shadow:0 6px 18px #102a4038;text-shadow:none}
+#diveAction:hover,#diveRetry:hover{background:#fff2ca}
+#diveHud[hidden],#diveHud [hidden],#diveScore[hidden],body:is(.cleanView,.orbit,.showcase,.free-flight,.flying,.driving) #diveScore{display:none}
+#diveHud{
+  position:fixed;inset:0;pointer-events:none;color:#fff;
+  --edge:clamp(24px,3.5vw,65px);--top:max(4dvh,18px,env(safe-area-inset-top));
+  font:600 14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 5px #07182c,0 1px 15px #07182c;
+  background:linear-gradient(180deg,#081d3694,transparent 22%,transparent 69%,#081d369e),
+    linear-gradient(90deg,#081d3657,transparent 20%,transparent 80%,#081d364d)
+}
+.diveTitle,#diveQuit{display:flex;position:absolute;align-items:center;gap:12px;top:var(--top)}
+.diveTitle{left:var(--edge)}
+.diveTitle svg{width:40px;height:40px;color:var(--gold);filter:drop-shadow(0 1px 5px #102a4099)}
+.diveTitle strong{display:block;font-size:22px;letter-spacing:.06em}
+.diveTitle span{font-size:13px;color:var(--gold);letter-spacing:.14em}
+#diveQuit,#diveBoost{background:#102a40bf;border:1px solid #edf7ff69;border-radius:22px;min-height:42px;padding:0 16px}
+#diveQuit{right:var(--edge);gap:8px}
+#diveQuit:hover{background:#102a40}
+#diveHud kbd{font:700 13px/1.6 system-ui,sans-serif;min-width:23px;padding:0 5px;border:1px solid;border-bottom-width:2px;border-radius:5px}
+#diveAlt,#diveNav{position:absolute;top:46%;transform:translateY(-50%);font-size:13px}
+#diveAlt{left:var(--edge);padding:18px 0 18px 25px}
+#diveAlt i{position:absolute;width:14px;left:0;top:0;bottom:0;
+  background:repeating-linear-gradient(#ffffffb3 0 1px,transparent 1px 6.25%) left / 8px 100% no-repeat;
+  border-left:2px solid #ffffff91;filter:drop-shadow(0 1px 3px #102a40)}
+#diveAlt i:before{content:'';position:absolute;bottom:0;height:var(--alt);left:-2px;width:3px;background:var(--gold)}
+#diveAlt i:after{content:'';position:absolute;bottom:var(--alt);transform:translateY(50%);width:12px;height:10px;background:var(--gold);clip-path:polygon(0 0,100% 50%,0 100%)}
+#diveAlt div+span{display:block;margin-top:13px}
+#diveAlt b,#diveRange{font:italic 650 30px/1.15 'Avenir Next',Arial,sans-serif;letter-spacing:-.04em}
+#diveAlt #diveHeight{font-size:40px}
+#diveNav{right:var(--edge);text-align:center;min-width:124px}
+#diveNav svg{display:block;width:113px;height:auto;margin:0 auto 7px;filter:drop-shadow(0 2px 6px #102a4055)}
+#diveRange{color:var(--gold);font-size:24px}
+#divePin{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);text-align:center;color:var(--gold);font-size:13px}
+#divePin span{padding:4px 10px;background:#102a40d9;border-radius:5px}
+#divePin i{display:block;margin:6px auto 0;height:24px;width:2px;background:var(--gold)}
+#divePin i:after{content:'';position:absolute;bottom:-6px;left:50%;width:11px;height:11px;border:2px solid #102a40;border-radius:50%;transform:translateX(-50%);background:var(--gold);box-shadow:0 0 0 2px #fff}
+#diveActions{position:absolute;bottom:max(4.5dvh,22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap}
+#diveAction{min-width:146px;height:52px;gap:14px;font-size:18px;letter-spacing:.08em}
+#diveRoute{position:relative;width:min(42vw,380px);height:2px;background:#edf7ff90;margin-bottom:10px;box-shadow:0 1px 4px #102a40}
+#diveRoute i{position:absolute;left:46.45%;top:-3px;height:8px;border-radius:5px;width:8.26%;transform:translateX(-50%);background:#79e7cf}
+#diveRoute svg{position:absolute;top:1px;width:25px;height:25px;fill:#fff;stroke:none;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 3px #102a40)}
+#diveRoute.ready~#diveAction{background:#79e7cf}
+#diveRoute.ready+#diveCue{color:#79e7cf}
+.diveHelp{display:flex;gap:21px;font-size:13px}
+#diveBoost,[data-phase=plane] .diveHelp,[data-phase=landed] .diveHelp{display:none}
+#diveScore{position:fixed;top:19%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;background:#102a40ed;box-shadow:0 8px 22px #102a4033;border:1px solid #fff4;border-radius:16px;padding:16px 14px 16px 22px;white-space:nowrap;font:600 13px system-ui,sans-serif}
+#diveScore strong{display:block;color:var(--gold);font-size:18px}
+#diveScore span{display:block;margin-top:5px;color:#d3e5f3}
+#diveRetry{height:40px;padding:0 17px}
+#diveDone{width:28px;height:38px;font-size:24px}
+@media(pointer:coarse),(max-width:820px){
+  #diveHud{--edge:17px;font-size:13px}
+  .diveTitle strong{font-size:17px}
+  .diveTitle svg{width:31px;height:31px}
+  #diveAlt,#diveNav{top:23%;font-size:11px}
+  #diveAlt{padding:5px 0 5px 18px}
+  #diveAlt div+span{margin-top:6px}
+  #diveAlt #diveHeight{font-size:26px}
+  #diveAlt b,#diveRange{font-size:19px}
+  #diveNav{min-width:72px}
+  #diveNav svg{width:78px;margin-bottom:0}
+  #diveAction{min-width:115px;height:46px}
+  #diveHud:not([data-phase=plane]) #diveActions{bottom:155px}
+  #diveHud:is([data-phase=fall],[data-phase=glide]) #diveBoost{display:block;position:absolute;bottom:max(45px,env(safe-area-inset-bottom));right:30px;touch-action:none;border-radius:50%;width:74px;height:74px}
+  #diveBoost.held{background:var(--gold);color:#102a40}
+  .diveHelp{display:none}
+  #diveScore{gap:7px;padding:10px 7px 10px 12px;font-size:11px}
+  #diveScore strong{font-size:14px}
+  #diveRetry{padding:0 11px}
+}
+@media(pointer:coarse){
+  #diveHud kbd{display:none}
+}
+@media(max-height:540px){
+  #diveHud{--top:12px}
+  #diveNav,#diveAlt{top:43%}
+  #diveActions,#diveHud:not([data-phase=plane]) #diveActions{bottom:16px;gap:6px}
+  #diveNav svg{width:72px}
+}
+
+/* The atlases have their own walk HUD and joystick. */
+body[data-activity=dive] #walking>:not(#joy),
+body[data-activity=dive]:has(#diveHud[data-phase=plane]) #joy{display:none!important}
+.atlasDive{--gold:#ffda76;color:white;z-index:6}
+#diveHud button{pointer-events:auto;touch-action:none}
+#diveHud #diveRoute svg{fill:#fff;stroke:none}
+#diveScore #diveDone:hover{background:#ffffff1c;border-radius:10px}
+body:is(:not(.onFoot),[data-activity],:has(dialog[open])) #diveScore.atlasDive{display:none}
+@media(max-width:650px) and (min-height:511px){
+  #diveScore.atlasDive{top:max(252px,32dvh)}
+}
+@media(max-height:510px){
+  #diveScore.atlasDive{top:max(129px,36dvh)}
+}
+@media(max-width:450px){
+  #diveScore{flex-wrap:wrap;justify-content:center;max-width:94vw;text-align:center;padding:10px;width:max-content}
+  #diveScore [role=status]{flex-basis:100%}
+  #diveScore #diveDone{width:40px}
+}
+@media(max-height:430px) and (min-width:481px){
+  #diveHud #diveAlt,#diveHud #diveNav{top:40%}
+  #diveHud #diveBoost{bottom:22px!important}
+}

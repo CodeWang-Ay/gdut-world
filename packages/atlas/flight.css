@@ -1,0 +1,121 @@
+/* University Town's flight instruments live in flightHud.css. In the atlases
+   the existing walk toolbar changes appearance and stays interactive in flight. */
+body:not(.free-flight) #walking :is(.identity,#flightMap),
+.free-flight #walking :is(#view,#townToggle,#walkGate,#walkExit span,.sep),
+body:not([data-camera=fly]) #flightSite,
+body[data-camera=fly] :is(#flightGears,#flightAscend,#flightDescend,#flightBoost,#flightHelp span:not(#flightZoomHint,:last-child)),
+#flightVertical #flightBoost{display:none}
+.free-flight #walking{
+  --margin:clamp(22px,3vw,58px);--flight-top:clamp(24px,3.6vh,56px);
+  background:linear-gradient(#071e3459,transparent 18%,transparent 72%,#0c1f2d0a 76%,#05182591);
+  color:white;text-shadow:0 1px 5px #14223166;font-family:var(--roam-font)
+}
+.free-flight .identity{
+  position:absolute;left:var(--margin);top:var(--flight-top);display:flex;align-items:center;
+  gap:13px;height:47px;filter:drop-shadow(0 1px 4px #17291344)
+}
+.free-flight .identity svg{width:39px;height:auto;stroke:none}
+.free-flight .identity h1{font:750 21px/1.17 var(--roam-font);margin:0;letter-spacing:.115em}
+.free-flight .identity small{display:block;margin-top:4px;font:600 9px/1.3 Arial,sans-serif;letter-spacing:.19em}
+.free-flight #walking .walkActions{
+  top:var(--flight-top);right:var(--margin);min-height:0;gap:4px;padding:4px;
+  background:#101a24c7;color:white;border:1px solid #ffffff3d;border-radius:28px;backdrop-filter:blur(16px);box-shadow:none
+}
+.free-flight #walking #townOptions{display:contents}
+.free-flight #walking .walkActions button{
+  width:37px;height:37px;border-radius:50%;padding:0;background:none;color:inherit
+}
+.free-flight #walking .walkActions button:is(:hover,[aria-expanded=true]){color:var(--gold);background:#ffffff18}
+.free-flight #walking #walkExit svg{display:block;width:19px;height:19px}
+.free-flight #walking .walkActions :is(#freeFly,#soundToggle[aria-checked=false]){
+  color:#183644;background:var(--gold)
+}
+.free-flight #walking #flightGroup{background:#ffffff12;color:var(--gold);border-radius:24px}
+.free-flight #walking #fly{width:36px;padding-left:10px;border-radius:24px 0 0 24px}
+.free-flight #walking #flightMenu{width:22px;padding-right:4px;border-radius:0 24px 24px 0}
+.free-flight #walking #flightMenu svg{width:12px}
+.free-flight #compass,.free-flight .walkMenu{right:var(--margin);top:calc(var(--flight-top) + 64px)}
+.free-flight #compass{width:70px;display:block}
+.free-flight .walkMenu{max-height:calc(100dvh - var(--flight-top) - 80px)}
+#flightReadout kbd{
+  font-family:Arial,sans-serif;font-weight:600;line-height:1;display:inline-grid;place-items:center;
+  border:1.35px solid #ffffff70;border-radius:5px;background:#102b3b38
+}
+#flightSite{font-size:13px;max-width:18em;text-overflow:ellipsis;overflow:hidden}
+#flightVertical button.held{color:#102838;background:var(--gold)}
+@media(max-width:890px),(max-height:580px),(pointer:coarse){
+  #flightViews kbd{display:none}
+  .free-flight #walking{--margin:var(--roam-right);--flight-top:var(--roam-top)}
+  .free-flight .identity{display:none}
+  .free-flight #walking .walkActions{gap:1px;padding:2px}
+  .free-flight #walking .walkActions button,.free-flight #walking #fly{width:32px;height:34px}
+  .free-flight #walking #fly{padding-left:7px}
+  .free-flight .walkMenu{top:calc(var(--flight-top) + 46px)}
+  .free-flight #compass{width:50px;top:calc(var(--flight-top) + 103px)}
+  .free-flight #heading{font-size:10px;padding:3px 5px}
+  .free-flight #flightReadout{
+    left:var(--roam-left);top:calc(var(--flight-top) + 48px);bottom:auto;
+    max-width:calc(100vw - var(--roam-left) - var(--roam-right))
+  }
+  #flightVertical{gap:6px;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom))}
+  body[data-camera=free] #flightVertical #flightBoost{display:grid;place-items:center;font:650 12px system-ui}
+  #flightVertical button{user-select:none;-webkit-touch-callout:none}
+}
+@media(max-width:680px){
+  #flightSite{position:absolute;left:0;top:calc(100% + 6px);border:1px solid #ffffff45;
+    padding:8px 14px;background:#101e2be8;border-radius:24px;max-width:calc(100vw - 90px)}
+}
+@media(max-width:380px){
+  .free-flight #walking .walkActions button,.free-flight #walking #fly{width:29px}
+  .free-flight #walking #full{display:none}
+}
+@media(max-width:355px){
+  #flightReadout #flightViews button{padding:0 5px;font-size:12px}
+  #flightReadout b{font-size:12px}
+  #flightReadout>span+span{padding-left:3px}
+}
+@media(max-height:580px) and (min-width:470px){
+  .free-flight #compass{left:var(--roam-left);top:var(--flight-top);width:42px}
+  .free-flight #flightReadout{left:calc(var(--roam-left) + 62px)}
+}
+@media(max-height:485px){
+  #flightVertical.active{display:grid;grid-template-columns:repeat(2,44px);max-height:none}
+  #flightVertical button{width:44px;height:44px}
+  #flightVertical #flightBoost{grid-column:1/-1;width:100%;height:38px;border-radius:20px}
+}
+
+/* The regular camera HUD hides direct children of #walking except the compass
+   and inspection controls. The film needs only its own playback strip. */
+body.campus-film #walking #compass,body.campus-film #toast{display:none}
+body.onFoot.campus-film #viewport{cursor:default}
+body.campus-film[data-camera=film] #walking>#filmPlayer:not([hidden]){
+  display:flex!important;align-items:center;gap:4px;position:absolute;z-index:7;
+  left:var(--phone-left,var(--roam-left));right:var(--phone-right,var(--roam-right));
+  bottom:max(24px,var(--phone-bottom,env(safe-area-inset-bottom)));max-width:600px;margin:auto;
+  padding:8px;border-radius:34px;background:#081e2ede;border:1px solid #ffffff3d;backdrop-filter:blur(16px);
+  box-shadow:0 6px 26px #07182d38;color:white;transition:opacity .32s;pointer-events:auto
+}
+#filmPlayer button{border-radius:50%;width:44px;height:44px;flex:none}
+#filmPlayer button:hover{background:#ffffff20}
+#filmPlayer #filmToggle{background:var(--gold);color:#102837}
+#filmPlayer #filmToggle:hover{background:#ffeaac}
+#filmPlayer #filmToggle[aria-label="继续播放"] path{fill:currentColor;stroke-width:2}
+#filmPlayer.ended #filmToggle path{stroke-width:2}
+#filmPlayer .filmTrack{flex:1;min-width:0;margin:0 12px}
+#filmPlayer .filmCaption{display:flex;gap:10px;align-items:baseline;white-space:nowrap;font-size:14px}
+#filmSite{overflow:hidden;text-overflow:ellipsis;color:#d1e7e9;font-size:13px}
+#filmTime{margin-left:auto;font:600 12px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+#filmProgress{appearance:none;display:block;width:100%;height:4px;margin-top:7px;border:none;border-radius:4px;
+  overflow:hidden;background:#ffffff40;color:var(--gold)}
+#filmProgress::-webkit-progress-bar{background:none}
+#filmProgress::-webkit-progress-value{background:var(--gold)}
+#filmProgress::-moz-progress-bar{background:var(--gold)}
+body.campus-film #walking>#filmPlayer.idle:not(:has(:focus-visible)){opacity:0;pointer-events:none}
+#walking #filmPlayer.idle:not(:has(:focus-visible)) button{pointer-events:none}
+@media(max-width:540px){
+  #filmPlayer .filmTrack{margin:0 4px}
+  #filmPlayer .filmCaption{display:grid;grid-template-columns:1fr auto;gap:1px 4px;font-size:12px}
+  #filmSite{grid-area:2/1/3/3;font-size:12px}
+  #filmTime{font-size:10px}
+  #filmProgress{margin-top:4px;height:3px}
+}

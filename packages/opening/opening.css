@@ -1,0 +1,62 @@
+#opening{--gold:#ffda76;--pad:clamp(24px,5vw,96px);position:fixed;inset:0;overflow:hidden;z-index:7;isolation:isolate;color:#fffdf6;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+#opening:before,#mist{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#opening:before{background:linear-gradient(180deg,#031d3744,transparent 17%),linear-gradient(52deg,#041d2bdb 0%,#041c2ac4 17%,#041c2a15 51%,transparent 69%);opacity:0;transition:opacity .6s ease}
+#opening.landed:before{opacity:1}
+#mist{background:radial-gradient(ellipse at 40% 60%,#fff,#eef7ff 45%,#bbd9f2);opacity:0}
+.orbital-id,.skip,.start-row,.spawn,.target,#launch,.journey{display:flex;align-items:center}
+.orbital-id,.skip{position:absolute;top:clamp(20px,5vh,52px);height:44px;text-shadow:0 2px 9px #04203755}
+.orbital-id{left:var(--pad);font:700 14px/1 Arial,sans-serif;letter-spacing:.21em;gap:12px}
+.orbital-id svg{width:41px;height:41px;stroke-width:1.35;filter:drop-shadow(0 1px 4px #11243b52)}
+.skip{right:var(--pad);font-size:14px;letter-spacing:.05em;gap:10px;border:1px solid #fff6;border-radius:25px;padding:0 19px;background:#0a22365c;backdrop-filter:blur(16px)}
+.skip svg,.spawn svg{width:17px;height:17px}
+.skip:hover{background:#16364e}
+.journey{position:absolute;bottom:8vh;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:.17em;gap:18px;white-space:nowrap;text-shadow:0 2px 5px #123}
+.journey div{width:clamp(90px,24vw,400px);height:2px;background:#fff5}
+.journey div:after{content:"";display:block;height:2px;transform-origin:left;transform:scaleX(var(--distance,0));background:var(--gold);box-shadow:0 0 12px #ffdf72}
+.landed .journey{visibility:hidden}
+#earthPin{position:absolute;opacity:0;display:flex;align-items:center;height:0;gap:17px;font-weight:600;font-size:16px;text-shadow:0 1px 4px #10243b,0 0 5px #123;letter-spacing:.08em}
+#earthPin i{margin-left:-6px;width:12px;height:12px;background:var(--gold);border-radius:50%;border:2px solid white;box-shadow:0 0 16px 3px #ffd06f9e}
+#earthPin i:before,#earthPin i:after{content:"";position:absolute;left:-7px;top:-7px;width:12px;height:12px;border-radius:50%;border:1px solid #ffebad;animation:pulse-out 1.9s infinite}
+#earthPin i:after{animation-delay:-.95s}
+@keyframes pulse-out{to{transform:scale(4.3);opacity:0}}
+#arrived{position:absolute;left:calc(var(--pad)*1.38);bottom:13%;animation:touch-down .65s both cubic-bezier(.16,.84,.3,1);text-shadow:0 3px 20px #05243850}
+@keyframes touch-down{from{transform:translateY(22px);opacity:0}}
+.target{gap:11px;font-size:clamp(14px,1.4vw,20px);font-weight:550;letter-spacing:.095em}
+.target svg{color:var(--gold);width:1.15em;height:1.15em}
+.target span{height:1px;background:#fff9;width:31px}
+#arrived h2{display:flex;align-items:baseline;white-space:nowrap;font-weight:900;font-size:clamp(45px,6.3vw,110px);line-height:1.2;letter-spacing:-.05em;margin:14px 0 4.8vh}
+#arrived em{color:var(--gold);font:italic 750 1.06em/1.12 "Avenir Next",Arial,sans-serif;letter-spacing:-.045em;margin:0 .09em}
+#arrived h2 span{font:700 .74em/1 Arial,sans-serif;margin-right:.07em}
+.start-row{gap:27px}
+#launch{gap:32px;background:var(--gold);border-radius:50px;color:#0d3041;font-size:20px;font-weight:750;padding:17px 30px;letter-spacing:.07em;box-shadow:0 6px 22px #001c3638;transition:.2s}
+#launch svg{width:24px;height:24px;stroke-width:2.3}
+#launch:hover{background:#ffebad;transform:translateY(-2px)}
+#launch:focus:not(:focus-visible),#skipIntro:focus:not(:focus-visible){outline:none}
+.spawn{gap:10px;color:#fffbe1d9;position:relative;font-size:14px;letter-spacing:.06em;white-space:nowrap}
+.spawn .prefChoice{cursor:pointer;appearance:none;outline-offset:4px;background:transparent;color:white;letter-spacing:.04em;border:0;border-bottom:1px solid #fff7;font-family:inherit;font-size:16px;font-weight:650;padding:10px 22px 10px 2px;field-sizing:content}
+.spawn svg{position:absolute;right:0;pointer-events:none;color:white}
+@media(max-width:760px){
+  #opening.landed:before{background:linear-gradient(180deg,#0421398a,transparent 22%,transparent 37%,#021b33ce 87%)}
+  .orbital-id{font-size:11px;gap:7px}.orbital-id svg{width:32px}
+  .skip{font-size:12px;height:38px;padding:0 13px}
+  #arrived{left:var(--pad);right:var(--pad);bottom:9%}
+  #arrived h2{font-size:10.6vw;margin:10px 0 3vh}
+  .start-row{gap:16px;flex-wrap:wrap}
+  #launch{padding:14px 21px;font-size:17px;gap:16px}
+  .spawn{gap:5px;font-size:12px}.spawn .prefChoice{font-size:14px}
+  .target{font-size:13px;gap:6px;letter-spacing:.04em}
+  .target span{width:18px}
+}
+@media(max-height:530px){#arrived{bottom:7%}#arrived h2{font-size:11vh;margin:8px 0 14px}#launch{font-size:16px;padding:12px 22px}}
+@media(prefers-reduced-motion:reduce){#arrived,#earthPin i:after,#earthPin i:before{animation:none}#opening:before{transition:none}}
+#opening [hidden]{display:none!important}
+#opening.pending{background:radial-gradient(ellipse at 50% 75%,#184362,#071626 70%)}
+#openingHome{left:var(--pad);right:auto}
+#opening .skip{top:max(env(safe-area-inset-top),clamp(20px,5vh,52px))}
+#opening .target{white-space:nowrap}
+#opening .target b{font-weight:inherit}
+@media(max-width:380px){
+  #opening .target{font-size:12px;letter-spacing:0}
+  #opening .target span{width:12px}
+  #opening .journey{gap:10px;font-size:12px}
+}

@@ -1,0 +1,155 @@
+/* The six stops share the map's gold route colour. Keep the centre of the
+   3D view open and leave the canvas interactive through the text. */
+#firstWalk{
+  --ink:#102838;position:absolute;z-index:5;top:clamp(96px,11vh,142px);left:50%;
+  transform:translateX(-50%);width:min(360px,94%);padding:16px 18px 12px;
+  color:#f7fbff;background:linear-gradient(110deg,#112e40f7,#10212def);
+  border:1px solid #ffffff45;border-radius:20px;box-shadow:0 8px 26px #091d2a38;
+  text-shadow:none;backdrop-filter:blur(12px)
+}
+#firstWalk[hidden],body:is(.driving,.free-flight,.flying,.orbit,.resting,.in-admin-lift) #firstWalk,
+.hud:has(.sky-panel:not([hidden]),#toast.on,#fireworks[aria-pressed=true]) #firstWalk,
+body:has(dialog[open]) #firstWalk{display:none}
+.walkRoute,.walkSteps,#walkLine,#replayWalk{display:flex;align-items:center}
+.walkRoute{gap:12px;color:var(--gold);font:650 12px/1.4 system-ui;letter-spacing:.08em}
+#walkCount{font:600 12px/1.3 system-ui;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#walkLine{flex:1;justify-content:space-between;height:2px;background:#678294}
+#walkLine i{width:8px;height:8px;border-radius:50%;background:var(--ink);border:2px solid #91aeba}
+#walkLine .past,#walkLine .here{background:var(--gold);border-color:var(--gold)}
+#walkLine .here{outline:1px solid var(--gold);outline-offset:3px}
+#walkTitle{font-size:20px;line-height:1.3;letter-spacing:.025em;margin:10px 0 4px}
+#walkText{font:500 14px/1.55 system-ui;margin:0;color:#e4eff5}
+.walkSteps{gap:8px;margin-top:10px;font:600 13px/1 system-ui}
+.walkSteps button,#replayWalk{height:38px;border-radius:24px;touch-action:manipulation}
+#walkSkip{margin-right:auto;color:#c0d2d9;padding:0 6px}
+#walkBack{width:38px;display:grid;place-items:center;background:#ffffff14}
+#walkBack svg{width:18px;height:18px}
+#walkBack:disabled{visibility:hidden}
+#walkNext,#settings #replayWalk{color:var(--ink,#102838);background:var(--gold);padding:0 18px}
+#settings #replayWalk{gap:8px;height:44px;margin:0 0 18px;font-weight:650}
+#replayWalk svg{width:17px}
+#qualityTip,.touchHelp{font-size:13px;color:#c0d2d9;margin:10px 0;line-height:1.65}
+#qualityTip{color:var(--gold)}
+#transport #rideBoost,#flightVertical #flightBoost,.touchHelp{display:none}
+body:not(.orbit,.free-flight,.driving,.flying,.resting) .hud:not(:has(.sky-panel:not([hidden]),#toast.on,#fireworks[aria-pressed=true])) .walkTarget{
+  outline:2px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px #ffda762b
+}
+@media(hover:hover){
+  .walkSteps button:hover,#settings #replayWalk:hover{filter:brightness(1.12)}
+  #walkSkip:hover{text-decoration:underline}
+}
+@media(prefers-reduced-motion:no-preference){
+  #walkLine i{transition:background .18s,border-color .18s}
+}
+@media(max-width:1400px){
+  #task:not([hidden])~#firstWalk{top:calc(5% + 154px)}
+}
+@media(pointer:coarse),(max-width:850px){
+  .touchHelp{display:block}
+  #guide,.orbit #orbitGuide{display:none}
+  #stick{
+    display:grid;place-items:center;position:absolute;pointer-events:auto;
+    width:clamp(94px,28vw,116px);aspect-ratio:1;height:auto;
+    left:max(20px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));
+    border:1.5px solid #ffffff99;border-radius:50%;background:#132d3f55
+  }
+  #stick div{margin:0;border-radius:50%;background:#fffd;width:44%;height:44%;box-shadow:0 1px 4px #0003}
+  #stick.held{border-color:var(--gold)}
+  #stick.held div{background:var(--gold)}
+  .driving #transport #rideBoost,#flightVertical #flightBoost{display:grid;place-items:center;font:650 12px system-ui}
+  #transport #rideBoost,#flightVertical button{touch-action:none;user-select:none;-webkit-touch-callout:none}
+  #transport #rideBoost.held,#flightVertical button.held{background:var(--gold);color:#102838}
+  #flightVertical{right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));gap:6px}
+  #act{min-height:42px}
+  #act kbd{display:none}
+  #walkNext,#walkBack,#walkSkip{height:42px}
+  #walkBack{width:42px}
+}
+@media(max-width:850px),(max-height:580px){
+  .hud{--safe-top:max(10px,env(safe-area-inset-top));--left:max(10px,env(safe-area-inset-left));--right:max(10px,env(safe-area-inset-right))}
+  .hud header{top:var(--safe-top);left:var(--left);right:var(--right)}
+  .hud nav{--tap:clamp(30px,9.4vw,40px);gap:1px;padding:2px}
+  /* Let the toolbar shrink inside the header when night adds the fireworks button. */
+  .phone-ui.free-flight .hud nav{min-width:0;max-width:100%}
+  .hud nav button,.hud nav #soundToggle,.hud nav #weather,.hud nav #school,.hud #flightGroup #fly{
+    width:var(--tap);height:40px
+  }
+  .hud #flightGroup #fly{padding:0;justify-content:center}
+  .hud #flightGroup #flightMenu{width:calc(var(--tap) * .8);padding:0;justify-content:center}
+  body:not(.flying,.free-flight) .hud #photo:not([hidden]){display:grid}
+  body:not(.orbit) .hud #transport{top:calc(var(--safe-top) + 52px);right:var(--right);gap:2px;padding:3px}
+  body:not(.orbit) .hud #transport button{width:clamp(35px,10vw,42px);height:40px}
+  #firstWalk{top:calc(var(--safe-top) + 115px);width:min(348px,94%);padding:13px 15px 10px;border-radius:17px}
+  #walkTitle{margin-top:8px;font-size:18px}
+  .walkSteps{margin-top:7px}
+  .hud #task{top:calc(var(--safe-top) + 109px)}
+  #task:not([hidden])~#firstWalk{top:calc(var(--safe-top) + 176px)}
+  #flightReadout{top:calc(var(--safe-top) + 54px);left:var(--left)}
+  #compass{right:var(--right);top:calc(var(--safe-top) + 107px)}
+  body:not(.orbit,.driving,.free-flight) #compass{left:var(--left);top:calc(var(--safe-top) + 52px);width:42px}
+  body:not(.orbit,.driving,.free-flight) #heading{position:absolute;top:9px;left:46px}
+  .driving #act{right:var(--right);bottom:max(8px,env(safe-area-inset-bottom));padding:6px 16px}
+  .driving #speed{right:var(--right);bottom:max(56px,calc(env(safe-area-inset-bottom) + 48px))}
+  .spot{right:var(--right)}
+}
+@media(max-width:540px){
+  .hud nav #carTools{top:105px;right:60px;padding:2px}
+  .hud nav #carTools button{width:36px}
+  .driving .hud:has(#offroadToggle:not([hidden])) #stereo{max-width:calc(100vw - var(--left) - var(--right) - 146px)}
+  .driving #stereo{top:calc(var(--safe-top) + 106px);left:var(--left);width:min(232px,72vw)}
+  .driving #stereo:not(:has(#musicMenu[aria-expanded=true])) :is(#musicNext,#musicPrev){display:grid}
+  .driving #task{top:calc(var(--safe-top) + 176px)}
+  .driving #musicPanel{max-height:calc(100dvh - var(--safe-top) - 173px)}
+  .driving #toast{top:calc(var(--safe-top) + 186px)}
+  #speedGears:not([hidden]){right:0}
+  #flightReadout{max-width:calc(100vw - var(--left) - var(--right))}
+}
+@media(min-width:541px) and (max-width:850px),(min-width:541px) and (max-height:580px){
+  .hud nav:has(#offroadToggle:not([hidden])){--tap:min(40px,calc((100vw - var(--left) - var(--right) - 108px) / 14))}
+  #carTools button::after{right:auto;left:0}
+}
+@media(max-width:370px){
+  .hud nav{--tap:clamp(29px,9vw,34px)}
+  body:not(.orbit,.driving,.free-flight) #heading{top:38px;left:0}
+  #firstWalk{top:calc(var(--safe-top) + 124px)}
+  .driving .spot:not(:has([aria-expanded=true])){left:var(--left);bottom:156px;transform:none}
+}
+@media(max-width:359px){
+  .hud:has(#offroadToggle:not([hidden])) .musicBar :is(#musicNext,#musicPrev){width:26px}
+  .hud:has(#offroadToggle:not([hidden])) #musicMenu{padding:0 2px}
+  .hud:has(#offroadToggle:not([hidden])) #musicMenu svg{display:none}
+}
+@media(max-width:540px) and (orientation:landscape){
+  .hud nav #carTools{right:0}
+  .driving .hud:has(#offroadToggle:not([hidden])) #task{
+    top:calc(var(--safe-top) + 162px);right:50%;transform:translateX(50%)
+  }
+}
+@media(max-width:540px) and (max-height:320px) and (orientation:landscape){
+  .driving .hud:has(#offroadToggle:not([hidden])) #speed{transform:scale(.5)}
+}
+@media(max-width:540px) and (orientation:portrait){
+  body:is(.driving,.free-flight) #compass{left:auto;right:var(--right)}
+}
+@media(max-height:580px) and (orientation:landscape){
+  #firstWalk,#task:not([hidden])~#firstWalk{
+    width:min(305px,44vw);left:var(--left);transform:none;top:calc(var(--safe-top) + 54px);
+    padding:10px 13px
+  }
+  #walkTitle{font-size:16px;margin:6px 0 2px}
+  #walkText{font-size:13px;line-height:1.4}
+  .walkSteps{margin-top:4px}
+  #stick{width:clamp(82px,25dvh,106px);bottom:max(14px,env(safe-area-inset-bottom))}
+  body:not(.orbit,.driving,.free-flight) #compass,#compass{left:var(--left);top:var(--safe-top);width:42px}
+  #heading{position:absolute;top:9px;left:46px}
+  body:not(.driving,.orbit,.resting) #act{bottom:max(14px,env(safe-area-inset-bottom));max-width:49vw;white-space:normal}
+  #flightVertical.active{display:grid;grid-template-columns:repeat(2,44px);max-height:none}
+  #flightVertical button{height:44px;width:44px}
+  #flightVertical #flightBoost{grid-column:1 / -1;width:100%;height:38px;border-radius:20px}
+  .hud #task{left:auto;right:var(--right);top:calc(var(--safe-top) + 107px);transform:none;max-width:40vw}
+  .driving #stereo{top:calc(var(--safe-top) + 52px);left:var(--left);width:210px}
+  .driving #musicPanel{max-height:calc(100dvh - var(--safe-top) - 110px)}
+  .driving #speed{transform:scale(.67)}
+  .driving #speedGears:not([hidden]){right:0}
+  .driving .spot{bottom:max(10px,env(safe-area-inset-bottom))}
+}

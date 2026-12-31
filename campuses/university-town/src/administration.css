@@ -1,0 +1,35 @@
+#adminLift{width:min(510px,94vw);padding:25px;background:#f8f6ee;color:#153d3e;border:1px solid #fff;border-radius:19px}
+#adminLift .title{margin:0 0 18px}
+#adminLift h2{margin:5px 0 0;font-size:24px;letter-spacing:.04em}
+#adminLift small{font-size:12px;color:#58746e;letter-spacing:.08em}
+#adminLift .close{font-size:24px;border-radius:50%;line-height:1}
+#adminLift p{font-size:13px;color:#546761;margin:16px 0 0;text-align:center}
+#adminFloors{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#adminFloors button{display:flex;align-items:center;gap:12px;border:1px solid #d4dfd9;border-radius:9px;background:#fffefb;text-align:left;padding:12px 11px;font-size:15px;font-weight:600;min-height:68px}
+#adminFloors b{display:grid;width:40px;height:40px;place-items:center;background:#e6eee9;border-radius:50%;font:600 17px system-ui;color:#1f5555;flex:none}
+#adminFloors em{display:block;font:12px/1.45 system-ui;color:#617872;margin-top:2px}
+#adminFloors button:disabled{cursor:default;background:#174848;color:#fff;border-color:#174848}
+#adminFloors button:disabled b{background:#ffe1a1;color:#543319}
+#adminFloors button:disabled em{color:#ffe1a1}
+#adminFloors button:enabled:is(:hover,:focus-visible){background:#fbebc8;border-color:#cd9b4b}
+/* The expanded map repeats the current room below the plan. */
+.spot:has(#radar.admin-plan):has(#resizeMini[aria-expanded=true]) .caption{display:none}
+#adminRooms{margin-top:12px;font:13px/1.65 system-ui;color:#365751}
+#adminRooms summary{cursor:pointer;line-height:2.3;color:#165353;font-weight:650}
+#adminRooms .room-list{max-height:clamp(140px,88dvh - 522px,270px);overflow-y:auto;overscroll-behavior:contain;padding:9px 12px;background:#fffefb;border-radius:9px;border:1px solid #d4dfd9}
+#adminRooms .room-list>div{font-size:12px;color:#617872}
+#adminRooms section{padding:7px 0;border-top:1px solid #dde5e1;margin-top:5px}
+#adminRooms strong{color:#164847;font-size:14px}
+#adminRooms section div{display:grid;grid-template-columns:3.6em 1fr;margin-top:4px}
+#adminRooms section b{color:#86522b;font-weight:600}
+body.in-admin-lift .hud,body.in-admin-lift #game{pointer-events:none}
+body.in-admin-lift .hud *{pointer-events:none!important}
+body.in-admin-lift :is(#act,nav,#transport,#stick){display:none!important}
+@media(max-width:510px),(max-height:530px){
+  #adminLift{padding:15px}
+  #adminLift .title{margin-bottom:10px}
+  #adminFloors{gap:5px}
+  #adminFloors button{font-size:13px;padding:6px;min-height:50px;gap:5px}
+  #adminFloors b{width:29px;height:29px;font-size:14px}
+  #adminLift p{margin-top:8px}
+}

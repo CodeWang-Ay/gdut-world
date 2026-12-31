@@ -1,0 +1,80 @@
+/* The directory and its room browser share one modal and keyboard focus. */
+#labAtlasEntry{
+  display:flex;align-items:center;gap:10px;flex:none;margin-top:12px;padding:13px 15px;
+  color:white;background:#16394a;border-radius:10px;font-size:15px
+}
+#labAtlasEntry svg,#labAtlasEntry i{color:var(--gold)}
+#labAtlasEntry i{font:21px/1 system-ui}
+#labAtlasEntry span{margin-left:auto;font-size:13px;color:#dbebed}
+#labAtlasEntry:is(:hover,:focus-visible){background:#18514f}
+#labs:not(.viewLabs) :is(#labAtlas,#labAtlasBack),
+#labs.viewLabs :is(#labSearch,#labList,#labAtlasEntry,#labEmpty){display:none}
+#labs.viewLabs{width:min(720px,95vw);height:min(696px,92dvh);max-height:94dvh}
+#labs.viewLabs h2{margin-right:auto}
+#labAtlasBack{padding:7px;margin-right:8px;border-radius:50%;color:#21555a}
+#labAtlasBack:hover{background:#e2eeeb}
+#labAtlas{display:flex;flex:1;flex-direction:column;min-height:0;gap:14px}
+#labRoomQuery{
+  min-width:0;flex:none;font:inherit;font-size:16px;line-height:1.3;
+  padding:10px 12px;border:1px solid #b9cbc7;border-radius:10px;color:inherit;outline-color:#267672
+}
+#labResults:not([hidden]){display:grid;grid-template-columns:166px minmax(0,1fr);min-height:0;flex:1;gap:18px}
+#labBuildings,#labRooms{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b2c7c2 transparent}
+#labBuildings{border-right:1px solid #d9e1dc;padding-right:12px}
+#labBuildings button{
+  padding:0 10px;min-height:41px;display:flex;align-items:center;justify-content:space-between;
+  border-radius:8px;width:100%;font-size:14px;font-weight:600;outline-offset:-2px
+}
+#labBuildings small{font-size:12px;font-variant-numeric:tabular-nums;font-weight:500;color:#617675}
+#labBuildings button:hover,#labRooms button:is(:hover,:focus-visible){background:#e4efea}
+#labBuildings button[aria-pressed=true]{background:#17394a;color:white}
+#labBuildings button[aria-pressed=true] small{color:var(--gold)}
+#labDetail{display:flex;flex-direction:column;min-height:0;gap:10px}
+#labSummary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#labSummary strong{color:var(--faculty);font-size:18px}
+#labSummary div>span{display:block;color:#526762;font-size:13px;margin-top:3px}
+#labSummary .prefChoice{display:none}
+#labHallway{flex:none;font-weight:600;font-size:13px;color:#175b55;border:1px solid #acc5bd;padding:8px 12px;border-radius:8px}
+#labHallway:hover{background:#e3efea}
+#labLevels{display:flex;gap:4px;flex:none}
+#labLevels button{flex:1;max-width:24%;height:36px;border-radius:7px;background:#e5edeb;font:600 15px system-ui;outline-offset:-2px}
+#labLevels button[aria-pressed=true]{background:var(--gold);color:#173343}
+#labLevels button:disabled{opacity:.35;cursor:default}
+#labRooms{min-height:0}
+#labRooms button{
+  width:100%;display:grid;align-items:center;grid-template-columns:46px minmax(0,1fr) auto auto;
+  min-height:47px;gap:12px;text-align:left;padding:7px 8px;border-bottom:1px solid #17334317;
+  font-size:14px;outline-offset:-2px
+}
+#labRooms b{font:650 14px/2 system-ui;text-align:center;color:var(--faculty);background:#e8eeeb;border-radius:6px}
+#labRooms small{font-size:12px;color:#617675}
+#labRooms button:after{content:'→';color:#276961;font-size:17px}
+#labNoResults{margin:auto;text-align:center;color:#526762;font-size:14px}
+#labAtlas footer{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;color:#526764;
+  font-size:12px;border-top:1px solid #d9e1dc;padding-top:10px
+}
+@media(max-width:620px){
+  #labs.viewLabs{padding:15px}
+  #labResults:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #labSummary strong,#labBuildings{display:none}
+  #labSummary .prefChoice{display:flex;cursor:pointer;border:1px solid #b9cbc7;border-radius:7px;padding:6px 10px;font-family:inherit;font-weight:600;font-size:16px;background:white;color:var(--faculty)}
+  #labRooms button{padding:7px 3px;gap:7px;font-size:14px}
+  #labHallway{padding:8px}
+  #labAtlas{gap:10px}
+}
+@media(max-width:370px){
+  #labAtlasEntry{gap:6px;padding-inline:8px;font-size:14px}
+  #labAtlasEntry span{font-size:12px}
+  #labRooms small{display:none}
+  #labRooms button{grid-template-columns:42px minmax(0,1fr) auto}
+}
+@media(max-height:520px){
+  #labs.viewLabs{padding:10px 15px}
+  #labs.viewLabs .title{margin-bottom:6px}
+  #labAtlas,#labDetail{gap:6px}
+  #labRoomQuery{padding-block:6px}
+  #labAtlas footer{padding-top:4px;font-size:11px}
+  #labSummary div>span{display:none}
+  #labLevels button{height:30px}
+}

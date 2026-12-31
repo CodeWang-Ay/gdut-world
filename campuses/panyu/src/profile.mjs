@@ -1,0 +1,9 @@
+export const name='番禺校区'
+export const english='PANYU CAMPUS'
+export const address='广州市番禺区钟村街市广路'
+export const mapUrl='https://www.gdut.edu.cn/info/1899/9552.htm'
+export const accent='#176353'
+export const homeYaw=-0.68
+export const note='学院校园地图标注市广路 302 号，学校招生章程列为市广路钟三路段 11 号。本模型沿用“市广路正门”。'
+export const reference='https://sie.gdut.edu.cn/bmgk/xydt.htm'
+export const refTitle='学院校园地图'

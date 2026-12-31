@@ -1,0 +1,23 @@
+{
+  "name": "longdong-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/verify.mjs && node src/path-test.mjs",
+    "test": "node src/test.mjs --all --tour",
+    "preview": "node src/previews.mjs",
+    "test:walk": "node src/walk-test.mjs",
+    "preview:walk": "node src/walk-test.mjs --preview",
+    "test:route": "node src/route-test.mjs",
+    "preview:route": "node src/route-test.mjs --preview",
+    "test:interior": "node src/interior-test.mjs",
+    "preview:interior": "node src/interior-test.mjs --preview"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.27.7",
+    "playwright": "1.59.1",
+    "mediabunny": "1.66.8"
+  }
+}

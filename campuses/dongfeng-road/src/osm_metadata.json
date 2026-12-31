@@ -1,0 +1,658 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=113.288,23.131,113.301,23.142",
+  "campus": "https://www.openstreetmap.org/way/504346999",
+  "north": "https://www.openstreetmap.org/way/679584676",
+  "projection": {
+    "origin_lon_lat_WGS84": [
+      113.2947,
+      23.13554
+    ],
+    "x_east_m_per_deg": 102419.886792107,
+    "z_south_m_per_deg": 110745.9076856988
+  },
+  "boundary_local_xz_extents_m": [
+    -180.39,
+    -153.13,
+    180.56,
+    154.03
+  ],
+  "boundary_area_m2": 79435.69,
+  "north_boundary_local_xz_extents_m": [
+    -397.86,
+    -430.51,
+    55.04,
+    -216.5
+  ],
+  "north_boundary_area_m2": 59904.48,
+  "entrances": {
+    "5069753146": [
+      -18.11,
+      144.77
+    ],
+    "5122188035": [
+      -88.0,
+      -152.97
+    ],
+    "5154810085": [
+      -178.54,
+      -11.58
+    ],
+    "5154810089": [
+      139.19,
+      -153.13
+    ]
+  },
+  "ways": {
+    "boundary": [
+      504346999
+    ],
+    "buildings": [
+      524438378,
+      524438379,
+      526804801,
+      526804803,
+      526804804,
+      526804805,
+      526804806,
+      526804818,
+      526804822,
+      526804839,
+      526804840,
+      526804841,
+      526804844
+    ],
+    "sports": [
+      313819921,
+      524438380,
+      1313628151,
+      1313628152,
+      313819915
+    ],
+    "track_inner": [
+      313819917
+    ],
+    "roads": [
+      526808172,
+      731231056,
+      731231057,
+      731231058,
+      731231059,
+      731231060,
+      731231061,
+      731231063
+    ],
+    "footways": [
+      731231062
+    ],
+    "gate": [
+      1217797674
+    ],
+    "north_boundary": [
+      679584676
+    ],
+    "north_buildings": [
+      526804825,
+      526804826,
+      526804827,
+      526804828,
+      526804829,
+      526804830,
+      526804831,
+      526804832,
+      526804833,
+      526804834,
+      526804835,
+      526804836,
+      526804837,
+      526804838,
+      860894837,
+      860894838,
+      860897602,
+      860897603,
+      860897604,
+      860897605,
+      860897606,
+      860897607,
+      860897609,
+      860897610,
+      860897611,
+      860897612,
+      1312807660,
+      1312807661,
+      1312807662,
+      1312807663,
+      1312807664,
+      1312807665,
+      1312807666,
+      1312807667,
+      1312807668,
+      1312807669,
+      1312807670,
+      1312807671,
+      1312807672,
+      1312807673,
+      1312807674,
+      1312807675,
+      1312807676,
+      1312807677,
+      1312807678,
+      1312807679,
+      1313631698
+    ],
+    "north_roads": [
+      526808173,
+      530970364,
+      731236101,
+      731236102,
+      731236103,
+      731236104,
+      731236105,
+      731236106,
+      731236107,
+      731236108,
+      731236109,
+      731236110,
+      731236111,
+      731236112,
+      731236113,
+      731236114
+    ],
+    "bridge": [
+      699162069
+    ],
+    "stairs": [
+      699162068,
+      699162070,
+      913677422
+    ],
+    "sidewalks": [
+      699162071,
+      699162072,
+      699348655,
+      701483428,
+      701483429,
+      701483430,
+      1595643084
+    ],
+    "nearby": [
+      245762345,
+      446274933,
+      1442118337,
+      245762349,
+      437996304,
+      440039577,
+      443058109,
+      443159483,
+      240382530,
+      512341994
+    ],
+    "neighbors": [
+      605092977,
+      507568945,
+      526804802,
+      526804808,
+      526804809,
+      526804819,
+      526804820,
+      526804823,
+      526804824,
+      591495003,
+      860894828,
+      860894829,
+      860894831,
+      860894832
+    ]
+  },
+  "multipolygons": {
+    "313819915": {
+      "relation": 4215169,
+      "leisure": "track",
+      "holes": [
+        313819917
+      ]
+    }
+  },
+  "tags": {
+    "504346999": {
+      "amenity": "university",
+      "name": "广东工业大学(东风路校区)"
+    },
+    "524438378": {
+      "building": "yes",
+      "building:levels": "2",
+      "name": "旧机电厂"
+    },
+    "524438379": {
+      "building": "university",
+      "name": "七号楼"
+    },
+    "526804801": {
+      "building": "dormitory",
+      "name": "职工宿舍"
+    },
+    "526804803": {
+      "building": "university",
+      "building:levels": "12",
+      "name": "四号楼"
+    },
+    "526804804": {
+      "building": "university",
+      "name": "继续教育学院"
+    },
+    "526804805": {
+      "building": "university",
+      "name": "建筑与城市规划学院"
+    },
+    "526804806": {
+      "building": "university",
+      "name": "六号楼"
+    },
+    "526804818": {
+      "building": "yes",
+      "name": "博物馆"
+    },
+    "526804822": {
+      "building": "university",
+      "name": "艺术与设计学院（五号楼）"
+    },
+    "526804839": {
+      "amenity": "library",
+      "building": "yes"
+    },
+    "526804840": {
+      "amenity": "restaurant",
+      "building": "yes",
+      "name": "南苑食堂"
+    },
+    "526804841": {
+      "building": "yes",
+      "name": "外教宿舍"
+    },
+    "526804844": {
+      "building": "school"
+    },
+    "313819921": {
+      "leisure": "pitch",
+      "name": "足球场",
+      "sport": "soccer"
+    },
+    "524438380": {
+      "leisure": "pitch",
+      "name": "篮球场",
+      "sport": "basketball"
+    },
+    "1313628151": {
+      "leisure": "pitch",
+      "name": "网球场",
+      "sport": "tennis"
+    },
+    "1313628152": {
+      "leisure": "pitch",
+      "name": "网球场",
+      "sport": "tennis"
+    },
+    "313819915": {},
+    "313819917": {},
+    "526808172": {
+      "highway": "unclassified"
+    },
+    "731231056": {
+      "highway": "unclassified"
+    },
+    "731231057": {
+      "highway": "unclassified"
+    },
+    "731231058": {
+      "highway": "unclassified",
+      "lanes": "2"
+    },
+    "731231059": {
+      "highway": "unclassified",
+      "lanes": "2"
+    },
+    "731231060": {
+      "highway": "unclassified"
+    },
+    "731231061": {
+      "highway": "unclassified"
+    },
+    "731231063": {
+      "highway": "unclassified",
+      "lanes": "2"
+    },
+    "731231062": {
+      "highway": "footway"
+    },
+    "1217797674": {
+      "layer": "1",
+      "name": "广东工业大学正门"
+    },
+    "679584676": {
+      "landuse": "residential",
+      "name": "广东工业大学北苑生活区"
+    },
+    "526804825": {
+      "building": "yes"
+    },
+    "526804826": {
+      "building": "yes"
+    },
+    "526804827": {
+      "building": "yes"
+    },
+    "526804828": {
+      "building": "yes"
+    },
+    "526804829": {
+      "building": "yes"
+    },
+    "526804830": {
+      "building": "yes"
+    },
+    "526804831": {
+      "building": "yes"
+    },
+    "526804832": {
+      "building": "yes"
+    },
+    "526804833": {
+      "building": "yes"
+    },
+    "526804834": {
+      "building": "yes"
+    },
+    "526804835": {
+      "building": "yes"
+    },
+    "526804836": {
+      "building": "yes"
+    },
+    "526804837": {
+      "building": "yes"
+    },
+    "526804838": {
+      "building": "yes"
+    },
+    "860894837": {
+      "building": "yes"
+    },
+    "860894838": {
+      "building": "yes"
+    },
+    "860897602": {
+      "building": "yes"
+    },
+    "860897603": {
+      "building": "yes"
+    },
+    "860897604": {
+      "building": "yes"
+    },
+    "860897605": {
+      "building": "yes"
+    },
+    "860897606": {
+      "building": "yes"
+    },
+    "860897607": {
+      "building": "yes"
+    },
+    "860897609": {
+      "building": "yes",
+      "name": "85栋"
+    },
+    "860897610": {
+      "building": "yes",
+      "name": "82栋"
+    },
+    "860897611": {
+      "building": "yes"
+    },
+    "860897612": {
+      "building": "apartments"
+    },
+    "1312807660": {
+      "building": "yes"
+    },
+    "1312807661": {
+      "building": "yes"
+    },
+    "1312807662": {
+      "building": "yes"
+    },
+    "1312807663": {
+      "building": "yes"
+    },
+    "1312807664": {
+      "building": "yes"
+    },
+    "1312807665": {
+      "building": "yes"
+    },
+    "1312807666": {
+      "building": "yes"
+    },
+    "1312807667": {
+      "building": "yes"
+    },
+    "1312807668": {
+      "building": "yes"
+    },
+    "1312807669": {
+      "building": "yes"
+    },
+    "1312807670": {
+      "building": "yes"
+    },
+    "1312807671": {
+      "building": "yes"
+    },
+    "1312807672": {
+      "building": "yes"
+    },
+    "1312807673": {
+      "building": "yes"
+    },
+    "1312807674": {
+      "building": "yes"
+    },
+    "1312807675": {
+      "building": "yes"
+    },
+    "1312807676": {
+      "building": "yes"
+    },
+    "1312807677": {
+      "building": "yes"
+    },
+    "1312807678": {
+      "building": "yes"
+    },
+    "1312807679": {
+      "building": "yes"
+    },
+    "1313631698": {
+      "building": "yes",
+      "name": "83栋"
+    },
+    "526808173": {
+      "highway": "service"
+    },
+    "530970364": {
+      "highway": "service"
+    },
+    "731236101": {
+      "highway": "service"
+    },
+    "731236102": {
+      "highway": "service"
+    },
+    "731236103": {
+      "highway": "service"
+    },
+    "731236104": {
+      "highway": "service"
+    },
+    "731236105": {
+      "highway": "service"
+    },
+    "731236106": {
+      "highway": "service"
+    },
+    "731236107": {
+      "highway": "service"
+    },
+    "731236108": {
+      "highway": "service"
+    },
+    "731236109": {
+      "highway": "service"
+    },
+    "731236110": {
+      "highway": "service"
+    },
+    "731236111": {
+      "highway": "service"
+    },
+    "731236112": {
+      "highway": "service"
+    },
+    "731236113": {
+      "highway": "service"
+    },
+    "731236114": {
+      "highway": "service"
+    },
+    "699162069": {
+      "bridge": "yes",
+      "highway": "footway",
+      "layer": "1"
+    },
+    "699162068": {
+      "highway": "steps"
+    },
+    "699162070": {
+      "highway": "steps"
+    },
+    "913677422": {
+      "highway": "steps"
+    },
+    "699162071": {
+      "highway": "footway"
+    },
+    "699162072": {
+      "highway": "footway"
+    },
+    "699348655": {
+      "highway": "footway"
+    },
+    "701483428": {
+      "highway": "footway"
+    },
+    "701483429": {
+      "highway": "footway"
+    },
+    "701483430": {
+      "highway": "footway"
+    },
+    "1595643084": {
+      "highway": "footway"
+    },
+    "245762345": {
+      "highway": "trunk",
+      "name": "东风东路"
+    },
+    "446274933": {
+      "highway": "trunk",
+      "name": "东风东路"
+    },
+    "1442118337": {
+      "highway": "trunk",
+      "name": "东风东路"
+    },
+    "245762349": {
+      "bridge": "viaduct",
+      "highway": "trunk",
+      "layer": "1",
+      "name": "东风东路"
+    },
+    "437996304": {
+      "bridge": "viaduct",
+      "highway": "trunk",
+      "layer": "1",
+      "name": "东风东路"
+    },
+    "440039577": {
+      "highway": "secondary",
+      "name": "环市东路辅路"
+    },
+    "443058109": {
+      "highway": "secondary",
+      "name": "环市东路辅路"
+    },
+    "443159483": {
+      "highway": "trunk",
+      "name": "环市东路"
+    },
+    "240382530": {
+      "highway": "trunk",
+      "name": "环市东路"
+    },
+    "512341994": {
+      "highway": "living_street"
+    },
+    "605092977": {
+      "amenity": "college"
+    },
+    "507568945": {
+      "building": "commercial",
+      "name": "羊城同创汇"
+    },
+    "526804802": {
+      "building": "yes"
+    },
+    "526804808": {
+      "building": "yes",
+      "name": "高教大厦"
+    },
+    "526804809": {
+      "building": "yes"
+    },
+    "526804819": {
+      "building": "yes"
+    },
+    "526804820": {
+      "building": "yes"
+    },
+    "526804823": {
+      "building": "yes"
+    },
+    "526804824": {
+      "building": "yes"
+    },
+    "591495003": {
+      "building": "yes",
+      "name": "重庆大厦"
+    },
+    "860894828": {
+      "building": "yes"
+    },
+    "860894829": {
+      "building": "yes"
+    },
+    "860894831": {
+      "building": "residential"
+    },
+    "860894832": {
+      "building": "yes"
+    }
+  },
+  "notes": [
+    "北苑标绘仅为生活区，临环市东路校舍另列在 north_buildings。南、北区边界均不代表权属范围。",
+    "OSM 原始名称保留供对照，教学楼功能、学院归属与道路现状需结合学校资料判断。",
+    "北侧与南侧的部分校园道路中心线延伸到城市道路。近邻图形只作定位参考。"
+  ]
+}

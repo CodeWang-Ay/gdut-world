@@ -1,0 +1,291 @@
+/* Only phoneControls installs these classes, even on a narrow desktop. */
+.phone-ui {
+  --phone-top:max(12px,var(--inset-top,env(safe-area-inset-top)));
+  --phone-right:max(14px,var(--inset-right,env(safe-area-inset-right)));
+  --phone-bottom:max(14px,var(--inset-bottom,env(safe-area-inset-bottom)));
+  --phone-left:max(14px,var(--inset-left,env(safe-area-inset-left)));
+  --night-glass:#0b283caa;
+  --phone-shadow:0 3px 14px #03172829,0 1px 3px #0317281a;
+  --pad-size:clamp(96px,28vw,116px);
+  --pad-bottom:calc(var(--phone-bottom) + clamp(78px,12dvh,110px));
+  --boost-size:72px;
+  --boost-bottom:calc(var(--pad-bottom) + (var(--pad-size) - var(--boost-size)) / 2);
+  --boost-right:calc(var(--phone-right) + 12px);
+  --radar:clamp(72px,21vw,92px);
+  --map-top:calc(var(--phone-top) + 56px)
+}
+#phoneBar,#phoneViews,#phoneBoost{
+  display:none;position:fixed;z-index:6;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;font:600 14px/1.2 var(--roam-font);white-space:nowrap
+}
+#phoneBar{top:var(--phone-top);right:var(--phone-right);gap:7px}
+.phone-roam :is(#phoneBar,#phoneViews,#phoneBoost){display:flex}
+.phone-ui :is(#phoneBar button,#phoneViews button,#phoneMenu button){
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+  border-radius:32px;touch-action:manipulation;font-weight:600
+}
+.phone-ui :is(#phoneBar,#phoneViews,#phoneMenu) svg{width:20px;height:20px;stroke-width:1.85}
+#phoneBar button,#phoneViews{
+  background:var(--roam-paper);color:var(--roam-ink);box-shadow:var(--phone-shadow)
+}
+#phoneBar button{height:44px;padding:0 13px;transition:none}
+#phoneBar #phoneMore{width:44px;padding:0}
+#phoneBar #phoneMore svg{width:23px;fill:currentColor;stroke:none}
+#phoneBar #phoneFire{background:var(--roam-gold);color:#362f19}
+body.phone-roam:not(.phone-show) #phoneFire[aria-pressed=true] svg{display:none}
+#phoneBar #phoneRotate{background:var(--night-glass);border:1px solid #ffffff61;color:white}
+#phoneBar #phoneRotate[aria-pressed=true]{background:#e0fbf3;color:var(--roam-ink)}
+#phoneViews{
+  left:50%;transform:translateX(-50%);bottom:var(--phone-bottom);padding:4px;border-radius:32px
+}
+#phoneViews button{padding:0 clamp(9px,3.5vw,18px);color:inherit}
+#phoneViews button[aria-pressed=true]{background:var(--roam-jade);color:white}
+#phoneViews button:not([aria-pressed=true]):active,#phoneMenu button:active{background:#dcece5}
+#phoneBar button:active{filter:brightness(.9)}
+#phoneBar button[hidden],#phoneTravel[hidden]{display:none}
+
+/* Location and the radar form one compact corner, leaving the horizon open. */
+body.phone-roam :is(#walking,.hud){
+  background:linear-gradient(#03172580,transparent 135px,transparent calc(100% - 100px),#03172544)
+}
+body.phone-roam :is(#playTools,.walkActions,.hud header nav,#dash,#compass,.walkTips,#guide),
+body.phone-roam #transport>:not(#brake),body.phone-roam:not(.driving) #transport,
+body.phone-roam #continueWalk[aria-pressed=false],body.phone-roam #routeAlt{display:none!important}
+body.phone-roam #walkPlaces{
+  top:var(--phone-top);left:var(--phone-left);min-height:44px;padding:0;gap:5px;
+  background:none;border:none;box-shadow:none;color:white;text-shadow:0 1px 5px #061f35b0;
+  max-width:calc(100% - var(--phone-left) - var(--phone-right) - 227px)
+}
+body.phone-roam #walkPlaces svg:first-child{
+  display:block;background:none;width:22px;height:31px;padding:0;filter:drop-shadow(0 1px 3px #061f3566)
+}
+body.phone-roam #walkPlaces svg:last-child{display:block;opacity:1}
+body.phone-roam #walkPlaces small{
+  color:#fff;font-size:11px;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis
+}
+body.phone-roam #walkingAt{font-size:15px;line-height:1.4}
+body.phone-roam #location{font:inherit;color:inherit}
+body.phone-roam #walking .miniFrame,body.phone-roam.roaming .hud .spot{
+  top:var(--map-top);left:var(--phone-left);right:auto;bottom:auto;transform:none;width:var(--radar)
+}
+body.phone-roam #walking .miniFrame:has([aria-expanded=true]),
+body.phone-roam.roaming .hud .spot .miniFrame:has([aria-expanded=true]) #mini{
+  width:min(60vw,50dvh,250px);z-index:4
+}
+body.phone-roam.roaming .hud .spot .miniFrame:not(:has([aria-expanded=true])) #mini{
+  width:var(--radar);border-width:3px
+}
+body.phone-roam .miniFrame #resizeMini{top:-3px;right:-5px;width:31px;height:31px}
+body.phone-roam #resizeMini:before{content:"";position:absolute;inset:-6px}
+body.phone-roam #floorSlot{left:calc(var(--phone-left) + var(--radar) + 14px);top:var(--map-top)}
+body.phone-roam.roaming .hud #roomTools:not([hidden]){
+  top:var(--map-top);left:calc(var(--phone-left) + var(--radar) + 14px);
+  max-width:calc(100% - var(--radar) - 52px)
+}
+body.phone-roam .hud header{top:var(--phone-top);right:var(--phone-right);left:var(--phone-left)}
+body.phone-roam .hud .sky-panel,body.phone-roam .walkMenu{
+  top:54px;right:0;max-height:calc(100dvh - var(--phone-top) - var(--phone-bottom) - 54px);
+  overflow:auto;overscroll-behavior:contain;z-index:10
+}
+body.phone-roam .walkMenu{top:var(--map-top);right:var(--phone-right)}
+body.phone-roam:has(.walkMenu:not([hidden]),.sky-panel:not([hidden]),#list:not([hidden])) :is(#phoneViews,#phoneBoost,#joy,#stick,#transport,#stereo,.walkBottom,#act,#task,#speed){visibility:hidden}
+body.phone-roam #list{
+  bottom:var(--phone-bottom);max-height:calc(100dvh - var(--phone-bottom) - var(--map-top));
+  overscroll-behavior:contain
+}
+body.phone-roam #list .back{position:sticky;top:-12px;background:#fffffc;z-index:1}
+body.phone-roam #list button{min-height:42px}
+body.phone-roam #list #dismiss{min-width:42px}
+body.phone-roam #places button,body.phone-roam #rooms button{white-space:normal;text-align:left}
+body.phone-roam #firstWalk,body.phone-roam #task:not([hidden])~#firstWalk{
+  top:calc(var(--map-top) + var(--radar) + 10px);max-height:calc(100dvh - var(--pad-bottom) - var(--pad-size) - var(--map-top) - var(--radar) - 16px);
+  overflow:auto;pointer-events:auto;touch-action:pan-y
+}
+
+/* Two independent thumb zones, centred on the same baseline. */
+body.phone-roam #walking #joy,body.phone-roam .hud #stick{
+  display:grid;place-items:center;place-content:normal;width:var(--pad-size);height:var(--pad-size);
+  bottom:var(--pad-bottom);left:calc(var(--phone-left) + 5px);border:2px solid #ffffffb3;
+  background:#102c405e;box-shadow:inset 0 0 0 5px #ffffff10,0 3px 12px #03172824;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+body.phone-roam #joy i,body.phone-roam #stick div{
+  width:44%;height:44%;margin:0;background:#fffffff2;box-shadow:0 1px 6px #03172847
+}
+body.phone-roam :is(#joy,#stick):after{
+  content:"";position:absolute;inset:4%;transform:none;pointer-events:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M44 11l6-6 6 6M44 89l6 6 6-6M11 44l-6 6 6 6M89 44l6 6-6 6'/%3E%3C/svg%3E")
+}
+body.phone-roam #phoneBoost{
+  align-items:center;justify-content:center;
+  right:var(--boost-right);bottom:var(--boost-bottom);width:var(--boost-size);height:var(--boost-size);
+  color:white;gap:1px;flex-direction:column;touch-action:none;border-radius:50%;
+  background:var(--night-glass);border:2px solid #ffffffcd;box-shadow:var(--phone-shadow);font-size:14px
+}
+#phoneBoost svg{width:30px;height:30px;stroke-width:2.5}
+body.phone-roam #phoneBoost[aria-pressed=true]{
+  color:var(--roam-ink);background:var(--roam-gold);border-color:white
+}
+body.phone-roam:not(.driving) #walking .walkBottom,body.phone-roam.roaming:not(.driving) .hud #act{
+  left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--pad-bottom) + var(--pad-size) + 8px)
+}
+body.phone-roam .credit{bottom:2px;right:var(--phone-right)}
+body.phone-roam #toast{pointer-events:none}
+body.phone-roam .hud #toast{width:max-content;max-width:85vw}
+body.phone-roam #weatherList kbd,body.phone-roam #stereo kbd{display:none}
+body.phone-ui.opening :is(#phoneBar,#phoneViews,#phoneBoost){display:none}
+
+/* Driving puts the brake beside the accelerator and groups the readouts
+   above them. Light switches and recovery are available in More. */
+body.phone-roam.driving :is(.hud,#walking) #transport:not([hidden]){
+  display:flex;top:auto;right:calc(var(--boost-right) + var(--boost-size) + 10px);
+  bottom:var(--boost-bottom);transform:none;padding:0;background:none;box-shadow:none;border:none
+}
+body.phone-roam.driving #transport #brake{
+  width:52px;height:52px;background:var(--night-glass);color:white;border:1.5px solid #fffb;border-radius:50%;touch-action:none
+}
+body.phone-roam.driving #transport #brake:is(:active,.held,[aria-pressed=true]){background:#ff9382;color:#311316}
+body.phone-roam.driving :is(.hud,#walking) #speed{
+  width:max-content;height:42px;transform:none;top:var(--map-top);bottom:auto;left:auto;
+  display:flex;align-items:center;gap:6px;background:var(--night-glass);border-radius:24px;
+  padding:0 13px;right:var(--phone-right);pointer-events:auto
+}
+body.phone-roam #speed :is(strong,b,small,span){position:static;margin:0;transform:none}
+body.phone-roam #speed strong{font-size:23px}
+body.phone-roam #speed small{max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.phone-roam #speed>svg,body.phone-roam #speed kbd,body.phone-roam #act kbd{display:none}
+body.phone-roam.driving #speed #speedGears:not([hidden]){
+  width:max-content;top:calc(100% + 6px);bottom:auto;right:0;transform:none
+}
+body.phone-roam #speed #speedGears button{width:42px;height:40px}
+body.phone-roam.driving #walking #boatCourse{
+  top:calc(var(--map-top) + 50px);left:auto;right:var(--phone-right);transform:none
+}
+@media (orientation:landscape) and (min-width:610px){
+  body.phone-roam.driving #walking #boatCourse{
+    top:var(--phone-top);left:50%;right:auto;transform:translateX(-50%)
+  }
+}
+@media(max-width:375px){
+  body.phone-roam.driving #walking #boatCourse{font-size:12px;padding:0 8px;gap:6px}
+  #boatCourse span{padding-left:6px}
+}
+@media(max-width:350px){
+  body.phone-roam.driving #walking #boatCourse{top:calc(var(--map-top) + var(--radar) + 10px)}
+}
+body.phone-roam:has(.walkMenu:not([hidden]),.sky-panel:not([hidden]),#list:not([hidden])) #boatCourse{visibility:hidden}
+body.phone-roam.driving :is(.hud,#walking) #act{
+  bottom:calc(var(--boost-bottom) + var(--boost-size) + 10px);right:var(--boost-right);
+  left:auto;min-height:42px;min-width:72px;transform:none;justify-content:center;border-radius:24px
+}
+body.phone-roam.driving :is(.hud,#walking) #stereo{
+  /* Keep the player below both the map and the two rows of driving controls. */
+  top:calc(var(--map-top) + 104px);left:var(--phone-left);width:min(264px,100vw - 36px);max-width:none
+}
+body.phone-roam.driving .hud #toast{top:calc(var(--map-top) + 154px)}
+body.phone-roam.driving :is(.hud,#walking) #stereo:not(:has(#musicMenu[aria-expanded=true])){width:136px}
+body.phone-roam.driving #stereo .musicBar{padding:3px}
+body.phone-roam.driving #stereo #musicMenu span,
+body.phone-roam.driving #stereo:has(#musicMenu[aria-expanded=false]) :is(#musicPrev,#musicNext){display:none}
+body.phone-roam.driving #stereo #musicMenu{padding:0 18px 0 5px}
+body.phone-roam.driving #stereo #musicMenu svg{display:block}
+body.phone-roam.driving #stereo #musicMenu strong{font-size:12px}
+body.phone-roam.driving :is(.hud,#walking) #stereo:has(#musicMenu[aria-expanded=true]){
+  top:var(--map-top);left:var(--phone-left);width:264px
+}
+body.phone-roam.driving #stereo:has(#musicMenu[aria-expanded=true]) :is(#musicPrev,#musicNext){display:grid}
+body.phone-roam.driving :is(.hud,#walking) #musicPanel{max-height:calc(100dvh - var(--map-top) - var(--phone-bottom) - 60px)}
+body.phone-roam.driving:has(#musicMenu[aria-expanded=true]) :is(#phoneBoost,#phoneViews,#transport,#act,.miniFrame,#speed){visibility:hidden}
+
+/* A single sheet reuses the real game actions, including contextual routes. */
+#phoneMenu{
+  inset:var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left);
+  margin:auto auto 0;width:min(420px,100vw - var(--phone-left) - var(--phone-right));
+  max-width:none;max-height:calc(100dvh - var(--phone-top) - var(--phone-bottom));
+  background:#fafcf8;border:none;box-shadow:0 12px 50px #03172838;color:var(--roam-ink);
+  border-radius:24px;padding:14px;overflow:hidden;overscroll-behavior:contain;font:14px var(--roam-font)
+}
+#phoneMenu[open]{display:flex;flex-direction:column}
+#phoneMenu::backdrop{background:#071f2b80;backdrop-filter:blur(4px)}
+.phoneHeading,#phoneTravel{display:flex;align-items:center;gap:9px;flex:none}
+.phoneHeading{justify-content:space-between;padding:0 0 8px 8px}
+#phoneTitle{font-size:20px;letter-spacing:.03em}
+#phoneMenu #phoneClose{width:42px;background:#e9efea}
+#phoneActions{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:2px 0 6px
+}
+#phoneMenu #phoneActions button{
+  flex-direction:column;min-height:62px;padding:8px 2px;white-space:normal;font-size:12px;
+  gap:6px;line-height:1.25;border-radius:14px;touch-action:pan-y
+}
+#phoneActions button:nth-child(-n+4){background:#e5f1eb;color:#115b52}
+#phoneActions button svg{width:22px;height:22px}
+#phoneMenu #phoneActions button:active{background:var(--roam-jade);color:white}
+#phoneTravel{border-top:1px solid #143f411c;padding-top:12px;margin-top:5px}
+#phoneTravel button{background:#e9efea;flex:1;min-height:46px}
+#phoneTravel #phoneSwitch{background:var(--roam-jade);color:white;flex:1.35}
+
+@media(max-width:385px){
+  .phone-ui{--boost-size:66px}
+  #phoneBar button{padding:0 10px}
+  body.phone-roam #walkPlaces{max-width:calc(100vw - 243px)}
+  body.phone-roam #walkPlaces svg:first-child{display:none}
+  body.phone-roam #walkingAt{font-size:14px}
+  #phoneViews button{padding:0 10px;font-size:13px}
+}
+@media(max-width:350px){
+  #phoneBar #phoneRotate span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body.phone-roam #walkPlaces{max-width:calc(100vw - 200px)}
+  #phoneViews button{padding:0 8px}
+}
+@media(orientation:landscape){
+  #phoneBar #phoneRotate[aria-pressed=false]{display:none}
+  .phone-ui{
+    --pad-bottom:calc(var(--phone-bottom) + 12px);--pad-size:clamp(84px,26dvh,106px);
+    --boost-size:clamp(62px,18dvh,72px);--radar:clamp(60px,20dvh,84px)
+  }
+  #phoneViews button{padding:0 clamp(8px,2vw,17px)}
+  body.phone-roam #walkPlaces{max-width:40vw}
+  body.phone-roam:not(.driving) #walking .walkBottom,body.phone-roam.roaming:not(.driving) .hud #act{
+    bottom:calc(var(--phone-bottom) + 62px);max-width:48vw
+  }
+  body.phone-roam #firstWalk,body.phone-roam #task:not([hidden])~#firstWalk{
+    top:var(--map-top);left:50%;transform:translateX(-50%);width:min(340px,53vw);
+    max-height:calc(100dvh - var(--map-top) - var(--phone-bottom) - 60px)
+  }
+  body.phone-roam.driving :is(.hud,#walking) #stereo{
+    left:calc(var(--phone-left) + var(--radar) + 12px);top:var(--map-top)
+  }
+  body.phone-roam.driving :is(.hud,#walking) #act{
+    right:calc(var(--boost-right) + 76px);bottom:calc(var(--boost-bottom) + 66px)
+  }
+  body.phone-roam.driving .hud #toast{top:calc(var(--map-top) + 52px);font-size:12px}
+  body.phone-roam.driving #transport:not([hidden]) #brake{width:46px;height:46px}
+  #phoneMenu{margin:auto;width:min(620px,100vw - var(--phone-left) - var(--phone-right));padding:10px 14px}
+  #phoneActions{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #phoneMenu #phoneActions button{min-height:55px;padding:5px 2px}
+  .phoneHeading{padding-bottom:3px}
+  #phoneTravel{padding-top:7px;margin-top:1px}
+}
+@media(orientation:landscape) and (max-width:660px){
+  body.phone-roam.driving .hud #toast{
+    left:calc(var(--phone-left) + var(--radar) + 12px);transform:none;
+    max-width:calc(100vw - var(--phone-left) - var(--phone-right) - var(--radar) - 206px)
+  }
+  #phoneViews button{padding:0 8px;font-size:13px}
+  body.phone-roam.driving #phoneViews svg{display:none}
+  body.phone-roam #phoneViews{bottom:calc(var(--phone-bottom) - 4px)}
+}
+@media(orientation:landscape) and (max-height:345px){
+  .phone-ui{--phone-bottom:max(8px,var(--inset-bottom,env(safe-area-inset-bottom)));--pad-bottom:var(--phone-bottom)}
+}
+
+/* The show leaves only one low row, so no controls cover the sky. */
+body.phone-roam.phone-show :is(#walking,.hud,.credit,#phoneViews,#phoneBoost),
+body.phone-ui.cleanView :is(#phoneBar,#phoneViews,#phoneBoost){display:none}
+body.phone-roam.phone-show #phoneBar{
+  top:auto;bottom:var(--phone-bottom);right:50%;transform:translateX(50%);opacity:.76
+}
+body.phone-show #phoneBar :is(#phoneFire,#phoneMore,#phoneRotate){background:var(--night-glass);color:white;border:1px solid #fff6}
+body.phone-show #phoneBar:active{opacity:1}

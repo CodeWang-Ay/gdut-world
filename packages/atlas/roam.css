@@ -1,0 +1,129 @@
+/* Shared by the five atlases and the University Town HUD. */
+:root{
+  --roam-ink:#173f41;--roam-jade:#12665e;--roam-slate:#53716f;--roam-gold:#ffdf88;
+  --roam-paper:rgba(255,255,252,.94);--roam-shadow:0 3px 5px #12414506,0 9px 30px #21474418,0 1px 3px #21474414;
+  --roam-font:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --roam-left:max(28px,env(safe-area-inset-left));--roam-right:max(28px,env(safe-area-inset-right));--roam-top:max(26px,env(safe-area-inset-top))
+}
+.roamGlass{
+  background:var(--roam-paper);color:var(--roam-ink);box-shadow:var(--roam-shadow);
+  border:1px solid #ffffffbc;border-radius:16px;font:14px var(--roam-font);text-shadow:none
+}
+.roamGlass button,.roamGlass:is(button),#closeActivities{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap
+}
+.roamGlass button{border-radius:10px}
+.roamGlass svg,#closeActivities svg{width:20px;height:20px;stroke-width:1.7}
+.roamGlass button:hover,#closeActivities:hover{background:#e5f0ec}
+:is(.roamGlass,.roamGlass button,#challengeMenu button):focus-visible{outline:3px solid #e79e51;outline-offset:2px}
+#walkPlaces,.walkActions{position:absolute;top:var(--roam-top);min-height:49px}
+#walkPlaces{left:var(--roam-left);padding:7px 15px 7px 9px;gap:11px;max-width:min(38vw,340px)}
+#walkPlaces:hover{background:white}
+#walkPlaces svg:first-child{color:white;background:var(--roam-jade);width:34px;height:34px;padding:5px;border-radius:11px}
+#walkPlaces>span{display:grid;min-width:0;text-align:left}
+#walkPlaces small{font:500 10px/1.42 var(--roam-font);margin:0;color:var(--roam-slate);letter-spacing:.09em}
+#walkingAt{font:600 15px/1.42 var(--roam-font);overflow:hidden;text-overflow:ellipsis}
+#walkPlaces svg:last-child{width:15px;opacity:.8}
+.walkActions{right:var(--roam-right);display:flex;gap:3px;align-items:center;padding:5px;font-size:13px;font-weight:550}
+.walkActions button{padding:0 12px;height:37px}
+#walkShot{padding:0 10px}
+#walkExit{color:white;background:var(--roam-jade);border-radius:11px}
+#walkExit:hover{background:#164846}
+#playTools{position:absolute;left:var(--roam-left);top:calc(var(--roam-top) + 72px);padding:5px;display:grid;pointer-events:auto;width:119px}
+#floorSlot:not([hidden])~#playTools{top:152px}
+#playTools button{display:flex;width:100%;justify-content:flex-start;padding:0 8px;gap:8px;min-height:37px;font-size:13px;font-weight:550}
+#playTools kbd,#playTools small{
+  margin:0 0 0 auto;font:11px/1.5 system-ui;letter-spacing:normal;color:var(--roam-slate);
+  padding:0 4px;background:#1346350d;border-radius:4px;min-width:0;height:auto;border:0;box-shadow:none
+}
+#playTools small{font-size:10px;padding:0 2px}
+#playTools #morePlay{display:none}
+#extraPlay{border-top:1px solid #153f411a;margin-top:3px;padding-top:3px}
+#playTools button[aria-pressed=true]{background:var(--roam-jade);color:white}
+#playTools [aria-pressed=true] kbd{color:#bef2db}
+#playTools #activities{background:var(--roam-gold);color:#44350c}
+#playTools #activities:hover{background:#ffd15c}
+@media(max-width:890px){
+  :root{--roam-left:max(15px,env(safe-area-inset-left));--roam-right:max(15px,env(safe-area-inset-right));--roam-top:max(15px,env(safe-area-inset-top))}
+  #playTools{top:calc(var(--roam-top) + 63px)}
+  #floorSlot:not([hidden])~#playTools{top:132px}
+}
+@media(max-width:690px),(max-height:510px){
+  :root{--roam-left:max(12px,env(safe-area-inset-left));--roam-right:max(12px,env(safe-area-inset-right));--roam-top:max(14px,env(safe-area-inset-top))}
+  #walkPlaces{padding:6px 9px;gap:6px;max-width:46vw;min-height:45px}
+  #walkPlaces svg:first-child{width:27px;height:27px;border-radius:9px}
+  #walkingAt{font-size:12px}#walkPlaces small{font-size:9px}
+  .walkActions{padding:4px;gap:0;min-height:45px}
+  .walkActions button{padding:0 9px;height:35px;font-size:12px;gap:4px}
+  .walkActions svg{width:16px}#walkGate span,#walkExit svg,.walkActions .sep{display:none}
+  #walkShot{padding:0 8px}
+}
+@media(max-width:370px){
+  #walkPlaces svg:last-child{display:none}
+  #walkPlaces{gap:4px;max-width:42vw}
+}
+@media(max-width:690px),(pointer:coarse),(max-height:570px){
+ #playTools{top:calc(var(--roam-top) + 63px);width:78px;padding:3px}
+ #playTools button{gap:6px;padding:0 6px;min-height:39px;font-size:12px}
+ #playTools button svg{width:18px}
+ #playTools #morePlay{display:flex}
+ #playTools kbd,#playTools small,#morePlay[aria-expanded=false]+#extraPlay{display:none}
+ #extraPlay{position:absolute;left:82px;top:0;border:0;padding:4px;background:var(--roam-paper);box-shadow:var(--roam-shadow);border-radius:14px;margin:0;width:77px}
+ #morePlay[aria-expanded=true]{background:#dcece5}
+}
+#playTools:has(#morePlay[aria-expanded=true]){z-index:6}
+@media(max-height:510px){
+ #playTools,#floorSlot:not([hidden])~#playTools{left:50%;transform:translateX(-50%);top:var(--roam-top);width:auto;display:flex}
+ #playTools button{width:auto;min-width:40px;font-size:0;gap:0;justify-content:center}
+ #walkPlaces{max-width:calc(50% - 110px)}
+ #playTools #extraPlay{top:48px;display:flex;padding:3px;width:max-content;left:50%;transform:translateX(-50%)}
+ #playTools #morePlay[aria-expanded=false]+#extraPlay{display:none}
+}
+@media(max-width:560px) and (max-height:510px){
+ #playTools,#floorSlot:not([hidden])~#playTools{top:calc(var(--roam-top) + 56px)}
+ #walkPlaces{max-width:43vw}
+}
+#ae86Music{display:none;align-items:center;gap:6px;margin-top:12px;font-size:13px}
+:is(#garage,#showroom):has([data-model=ae86][aria-pressed=true]) #ae86Music{display:flex}
+#ae86Music div{min-width:0;flex:1}
+#ae86Music small{display:block;margin-top:2px;opacity:.8;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ae86Music button{padding:9px 8px;border-radius:8px;font:550 12px var(--roam-font);white-space:nowrap;background:#e7eee8}
+#ae86Music #ae86Choose{background:var(--roam-jade);color:white}
+#custom #ae86Music button{background:#ffffff0a;border:1px solid #ffffff21}
+#custom #ae86Music #ae86Choose{color:var(--gold);border-color:#ffda7666;background:#ffda7612}
+#ae86Music button:hover{filter:brightness(1.12)}
+#challengeMenu{
+  --ink:var(--roam-ink);--jade:var(--roam-jade);--slate:var(--roam-slate);--line:#c4d4cc;
+  --sans:var(--roam-font);--shadow:var(--roam-shadow);font:14px var(--sans)
+}
+#challengeMenu button{align-items:center}
+#challengeMenu small{font:500 13px/1.4 var(--sans);letter-spacing:normal}
+#challengeMenu{color:var(--ink);width:min(470px,94vw);max-height:92dvh;border:0;padding:22px;background:#f8faf5;border-radius:23px;box-shadow:0 20px 90px #001d2955;overscroll-behavior:contain}
+#challengeMenu::backdrop{background:#071f2bb3;backdrop-filter:blur(6px)}
+.challengeHead{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px 3px}
+#challengeMenu .challengeHead small{font-size:12px;color:var(--jade);font-weight:600;letter-spacing:.12em}
+#challengeTitle{font:700 24px/1.45 var(--sans);margin:2px 0}
+#closeActivities{width:40px;height:40px;border:1px solid var(--line);border-radius:50%}
+#challengeMenu [data-mode]{display:flex;justify-content:flex-start;gap:15px;width:100%;background:white;border:1px solid #dfe8de;border-radius:16px;text-align:left;margin-top:10px;overflow:hidden;white-space:normal}
+#challengeMenu [data-mode]:hover{border-color:#4e837c;box-shadow:var(--shadow)}
+#challengeMenu [data-mode] svg{width:29%;height:auto;stroke:none;border-radius:0}
+#challengeMenu [data-mode] strong{font-size:17px;color:#153f41}
+#challengeMenu [data-mode] small{display:block;margin-top:6px;color:var(--slate);font-size:13px}
+#challengeMenu [data-mode]:after{content:"";width:8px;height:8px;flex-shrink:0;margin:0 20px 0 auto;transform:rotate(45deg);border:solid #5c7f76;border-width:2px 2px 0 0}
+@media(max-width:450px),(max-height:510px){
+ #challengeMenu{padding:15px}
+ #challengeMenu [data-mode]{gap:10px}
+ #challengeMenu [data-mode] strong{font-size:14px}
+ #challengeMenu [data-mode] small{font-size:11px}
+ #challengeMenu [data-mode]:after{margin-right:13px}
+}
+@media(max-height:510px){
+ #challengeMenu{width:min(590px,94vw)}
+ #challengeMenu[open]{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+ .challengeHead{grid-column:1/-1;margin:0 0 1px}.challengeHead small{display:none}
+ #challengeMenu [data-mode]{margin:0;flex-direction:column;align-items:stretch;padding-bottom:12px;text-align:center}
+ #challengeMenu [data-mode] svg{width:100%;height:72px;background:#dbeae4}
+ #challengeMenu #activityRaid svg{background:#ffe9c4}
+ #challengeMenu #activityDive svg{background:#d8ebfa}
+ #challengeMenu [data-mode]:after{display:none}
+}

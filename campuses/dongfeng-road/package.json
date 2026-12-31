@@ -1,0 +1,18 @@
+{
+  "name": "dongfeng-road-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/verify.mjs && node src/path-test.mjs",
+    "test": "node src/test.mjs",
+    "preview": "node src/test.mjs --preview",
+    "preview:gate": "node src/gate-preview.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.27.7",
+    "playwright": "1.59.1",
+    "mediabunny": "1.66.8"
+  }
+}

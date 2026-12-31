@@ -1,0 +1,33 @@
+/* The five atlas views normally anchor their messages near the bottom. */
+#toast.emblemGot{
+  position:absolute;top:19%;bottom:auto;left:50%;transform:translateX(-50%);z-index:6;
+  display:flex;align-items:center;gap:12px;width:max-content;max-width:92vw;
+  padding:10px 19px;border-radius:28px;pointer-events:none;
+  background:#071c29f2;color:var(--gold,#ffda76);border:1px solid #ffda7680;
+  box-shadow:0 6px 25px #0003;text-shadow:0 1px 5px #14223166;
+  font:650 14px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;
+  white-space:normal;text-align:center;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;
+  opacity:0;transition:opacity .2s
+}
+#toast.emblemGot.on{opacity:1}
+@starting-style{#toast.emblemGot.on{opacity:0}}
+#toast.emblemGot::before{
+  content:"";flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--seal) center/cover;filter:grayscale(1) sepia(1) brightness(.96);
+  box-shadow:0 0 0 2px #ffda76
+}
+@media(pointer:coarse),(max-width:820px){
+  #toast.emblemGot{top:27%;font-size:13px}
+}
+@media(max-width:540px){
+  .driving #toast.emblemGot{top:calc(var(--safe-top,12px) + 186px)}
+}
+body.phone-roam #toast.emblemGot{
+  top:max(27%,calc(var(--map-top) + var(--radar) + 8px));
+  max-width:min(85vw,100vw - var(--phone-left) - var(--phone-right));padding:9px 14px
+}
+body.phone-roam.driving #toast.emblemGot{top:calc(var(--map-top) + var(--radar) + 58px)}
+@media(orientation:landscape){
+  body.phone-roam #toast.emblemGot{top:max(27%,var(--map-top));max-width:65vw;font-size:12px}
+  body.phone-roam.driving #toast.emblemGot{top:calc(var(--map-top) + 52px)}
+}

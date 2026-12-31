@@ -1,0 +1,16 @@
+<button id="walkPlaces" class="roamGlass" title="选择漫游地点 (M)" data-icon="walk">
+  <span><small></small><b id="walkingAt"></b></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+</button>
+<div role="group" class="roamGlass" id="playTools" aria-label="漫游操作">
+<button id="cameraMode" data-icon="eye" title="切换视角 (C)">视角<kbd>C</kbd></button>
+<button data-action="bike" data-icon="bike" title="骑单车 (B)"><span>单车</span><kbd>B</kbd></button>
+<button data-action="car" data-icon="car" title="开车 (F)"><span>开车</span><kbd>F</kbd></button>
+<button id="morePlay" title="更多漫游操作" data-icon="more" aria-expanded="false" aria-controls="extraPlay">更多</button>
+<div id="extraPlay">
+<button id="activities" aria-controls="challengeMenu" data-icon="trophy" title="校园挑战 (J)" aria-label="校园挑战" aria-haspopup="dialog">挑战<kbd>J</kbd></button>
+<button data-action="garage" data-icon="garage" title="打开车库 (K)">车库<kbd>K</kbd></button>
+<button data-action="night" data-icon="moon" title="切换昼夜 (N)"><span>夜晚</span><kbd>N</kbd></button>
+<button data-action="fireworks" data-icon="fire" title="燃放或停止烟花 (Y)"><span>烟花</span><kbd>Y</kbd></button>
+<button data-action="eggs" data-icon="medal" title="隐藏校徽与彩蛋">彩蛋<small id="medalCount"></small></button>
+</div></div>

@@ -1,0 +1,40 @@
+{
+  "name": "gdut-online",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "workspaces": ["campuses/*"],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:public": "node tools/build-public.mjs",
+    "test:public": "node tests/public-release.mjs",
+    "test:public-loading": "node tests/public-loading.mjs",
+    "dev": "npm run build && node tools/serve.mjs",
+    "preview": "node tools/serve.mjs",
+    "check": "npm run check --workspaces --if-present",
+    "test": "node --test tests/*.test.mjs && npm run check",
+    "test:standalone": "node tests/standalone.mjs",
+    "test:game": "node tests/longdong-game.mjs && node tests/six-game.mjs",
+    "test:controls": "node tests/campus-controls.mjs",
+    "test:hud": "node tests/atlas-hud.mjs",
+    "test:gears": "node tests/car-gears.mjs",
+    "test:headlights": "node tests/atlas-headlights.mjs",
+    "test:inspection": "node tests/atlas-inspection.mjs",
+    "test:mobile": "node tests/mobile-ui.mjs",
+    "test:opening": "node tests/opening.mjs",
+    "test:film": "node --test tests/atlas-film-path.test.mjs && node tests/atlas-film.mjs",
+    "test:flight": "node tests/atlas-flight.mjs && node tests/atlas-flight-obstacles.mjs",
+    "test:eggs": "node tests/atlas-eggs.mjs",
+    "test:emblems": "node --test tests/emblem-pickup.test.mjs campuses/university-town/tests/emblemHunt.test.js && node tests/atlas-ride-emblems.mjs",
+    "test:emblem-feedback": "node tests/emblem-feedback.mjs",
+    "test:activities": "node tests/activities.mjs",
+    "test:travel": "node tests/travel.mjs",
+    "test:journey": "node tests/journey-motion.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "playwright": "1.59.1",
+    "qrcode": "1.5.4",
+    "rollup": "4.71.1"
+  }
+}

@@ -1,0 +1,54 @@
+#transport #openRaid{color:#80ffcf}
+#raidDialog,#raidHud{--mint:#73ffd2;--gold:#ffd668;color:#f4f8f9;font:600 14px/1.55 system-ui;color-scheme:dark}
+#raidDialog{width:min(475px,94vw);padding:0;background:#10202b;border:1px solid #ffffff24;overscroll-behavior:contain}
+#raidDialog::backdrop{background:#03141f9c;backdrop-filter:blur(4px)}
+.raidCover{padding:24px 26px 19px;background:linear-gradient(110deg,#133447 25%,#13574e 95%);position:relative;overflow:hidden}
+.raidCover:after{content:'»';position:absolute;right:12px;top:-75px;font:900 207px system-ui;color:#91ffd51c;pointer-events:none}
+.raidCover small{letter-spacing:.14em;color:var(--mint)}
+#raidDialog h2{margin:5px 0;font:900 34px/1.25 system-ui;color:white}
+#raidDialog p{font:500 14px/1.65 system-ui;color:#c7dce7;margin:6px 0}
+.raidContents{padding:16px 24px 23px}
+.raidLine{display:flex;align-items:center;gap:9px;justify-content:space-between}
+#raidDialog button,#raidHud button{border-radius:9px;padding:8px 12px;background:#ffffff12;font:650 14px system-ui;color:#ecf5fa}
+#raidDialog button:hover,#raidHud button:hover{background:#ffffff26}
+#raidDialog #raidStart{flex:1;color:#0c2b2b;background:var(--mint);font-size:16px;padding:12px}
+#raidStats,#raidVault{margin:13px 0;color:var(--mint);font-size:13px}
+#raidVault{padding:10px 0;border-block:1px solid #ffffff20}
+#raidVault summary{cursor:pointer;color:#c7dce7}
+#raidDetails .raidLine{padding:5px 0;border-bottom:1px solid #ffffff10}
+#raidDetails button{font-size:12px;padding:5px}
+#raidDialog strong{color:var(--gold)}
+#raidHud:not([hidden]){position:fixed;inset:0;z-index:5;pointer-events:none}
+.raidPanel,#raidRadar,#raidFind{position:absolute;top:20px;border:1px solid #ffffff29;background:#071c29ea;box-shadow:0 5px 20px #06122135;border-radius:15px}
+.raidPanel,#raidFind{left:50%;transform:translateX(-50%);padding:12px 15px;min-width:300px;text-align:center}
+#raidRadar{width:clamp(145px,19vw,216px);left:20px}
+#raidTime{font:800 23px ui-monospace,monospace;color:var(--gold)}
+#raidHud button{font-size:13px;padding:7px 9px}
+#raidHud #raidTarget{color:var(--mint);background:none;padding:4px;width:100%}
+#raidArrow{display:inline-block;font-size:18px;margin-right:9px}
+#raidAlert{font-size:12px;color:#ffdc93}
+#raidHud.hot .raidPanel{border-color:#ff6856;background:#371720ed}
+#raidHud.hot #raidAlert{color:#ffb7a9}
+.raidMeter{height:4px;background:#ffffff24;margin:9px 0 2px}
+#raidEnergy{display:block;height:100%;background:var(--mint)}
+#raidProgress{width:100%;height:9px;accent-color:var(--gold)}
+#raidFind{top:35%;min-width:0;font-size:17px}
+body.raiding :is(.hud header,.spot,#navKey,#compass,#transport button:not(#bike,#lens,#rideBoost),#roomTools,#hoopsMoves,#firstWalk){display:none!important}
+@media(max-width:720px),(max-height:520px){
+  #raidRadar{width:23vw;left:6px;top:8px}
+  .raidPanel{left:auto;right:6px;top:8px;transform:none;padding:6px 8px;min-width:0;width:min(286px,73vw)}
+  #raidTime{font-size:18px}
+  #raidHud button,#raidAlert{font-size:11px;padding:4px}
+  #raidFind{white-space:nowrap;font-size:13px}
+  .raidCover,.raidContents{padding:12px 16px}
+}
+#raidEntry:not([hidden]){display:flex;align-items:center;gap:15px;margin-bottom:14px;color:var(--mint)}
+#raidEntry .prefChoice{flex:1;min-width:0;background:#213844;border:1px solid #ffffff30;border-radius:8px;padding:9px;font:inherit;color:white}
+.raidRoutes{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+#raidDetails .raidRoutes button{padding:7px 9px}
+.raidRoutes button[aria-pressed=true]{color:var(--mint)!important;outline:1px solid}
+.raidRoutes button:disabled{opacity:.4}
+#raidInstance{position:fixed;inset:0;margin:0;padding:0;border:0;border-radius:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#10202b;color:white;overflow:hidden}
+#raidInstance iframe,#raidInstance>div{position:absolute;inset:0;border:0;width:100%;height:100%}
+#raidInstance>div{display:grid;place-content:center;text-align:center;gap:22px;background:#10202b}
+#raidInstance button{padding:10px 24px;border-radius:10px;background:#73ffd2;color:#10202b}

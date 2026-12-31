@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8">
+<title>广工漫游 · 导出校园模型</title>
+<style>
+body{font:16px/1.65 sans-serif;background:#f5f7fa;color:#173543;max-width:32rem;padding:10vw;margin:auto}
+select{display:block;font:inherit;padding:.5rem;margin:1.2rem 0;max-width:100%;color:inherit}
+button{font:inherit;background:#173543;color:white;padding:.5rem 1.25rem;border-radius:.6rem;border:none;cursor:pointer}
+</style>
+<h1>广工漫游 · 校园模型</h1>
+<p>导出带有内嵌贴图的静态 GLB 文件，尺寸单位为米。开关灯、淋浴水流、行走和点餐等交互在游戏中体验。</p>
+<select aria-label="选择要导出的模型">
+<option value="532">东八 532 四人宿舍</option>
+<option value="East8">东八宿舍楼，包含 532</option>
+<option value="First-Canteen">东区第一饭堂</option>
+<option value="Library">图书馆</option>
+</select>
+<button>导出 GLB</button>
+<output></output>
+<script type="module">
+import {exportLibrary,exportEast} from './export.js'
+const button=document.querySelector('button'), status=document.querySelector('output')
+button.onclick=async()=>{
+  button.disabled=true
+  status.textContent='正在生成模型…'
+  try{
+    const model=document.querySelector('select').value
+    const data=model==='Library'?await exportLibrary():await exportEast(model)
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(new Blob([data],{type:'model/gltf-binary'}))
+    link.download='GDUT-'+model+'.glb'
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    status.textContent='已生成 '+(data.byteLength/1048576).toFixed(1)+' MiB'
+  }catch(e){status.textContent='导出失败，'+e.message}
+  finally{button.disabled=false}
+}
+</script></html>

@@ -1,0 +1,18 @@
+{
+  "name": "panyu-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/verify.mjs",
+    "test": "node src/test.mjs",
+    "preview": "node src/test.mjs --preview",
+    "pack:campus": "python3 src/package.py"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.27.7",
+    "playwright": "1.59.1",
+    "mediabunny": "1.66.8"
+  }
+}

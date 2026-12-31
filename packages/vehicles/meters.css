@@ -1,0 +1,57 @@
+.driving #speed{bottom:34px;width:164px;height:146px;padding:0;background:radial-gradient(ellipse,#0d151eab 18%,#0c121c77 57%,transparent 72%);border:0;border-radius:50%;backdrop-filter:none;text-shadow:0 2px 8px #081625}
+#speed>svg{position:absolute;inset:0;width:100%;height:133px;stroke:#ffffff55;stroke-width:4.5;filter:drop-shadow(0 2px 3px #0c172b80)}
+#speedArc{stroke:var(--gold)}
+#speed.braking #speedArc,#speed.braking b{stroke:#ff6451;color:#ff9382}
+#speed strong,#speed b,#speed span,#speed small{position:absolute;left:50%;transform:translateX(-50%)}
+#speed strong{top:37px;font:italic 800 49px/1 Arial;letter-spacing:-.055em}
+#speed span{top:90px;font:bold 10px Arial;letter-spacing:.15em}
+#speed b{top:18px;color:var(--gold);font:italic bold 16px Arial}
+#speed small{top:109px;font:600 10px system-ui;letter-spacing:.035em}
+#speedGears:not([hidden]){
+ position:absolute;bottom:100%;right:0;width:100%;display:flex;padding:3px;gap:2px;
+ border:1px solid #ffffff45;border-radius:24px;background:#101a24dc;backdrop-filter:blur(10px)
+}
+#speedGears button{
+ flex:1;display:flex;align-items:center;justify-content:center;gap:4px;height:30px;
+ font:bold 13px Arial;border-radius:18px;color:#eff7ff;touch-action:manipulation
+}
+#speedGears kbd{font:600 10px Arial;min-width:14px;height:16px;border:1px solid currentColor;background:none;padding:0;opacity:.72}
+#speedGears button:hover{background:#fff2}
+#speedGears button[aria-pressed=true]{background:#5ce5e6;color:#0b2d3b}
+#speed[data-vehicle=bike] #speedGears button[aria-pressed=true]{background:#85e8cf}
+#speedGears :is(#bikeBell,#carHorn){color:var(--gold)}
+#speedGears :is(#bikeBell:active,#carHorn.held){background:var(--gold);color:#102838}
+#bikeBell svg,#carHorn svg{width:18px;height:18px}
+#speedGears #carHorn{touch-action:none;-webkit-touch-callout:none}
+@media(min-width:851px) and (min-height:581px){
+ #speedGears:has(#carHorn:not([hidden])){width:204px}
+}
+.driving #act{bottom:12px;right:calc(var(--margin) + 40px);padding:5px 11px;gap:7px;font-size:13px}
+.driving #act kbd{min-width:20px;height:20px;font-size:11px}
+@media(max-width:850px),(max-height:580px){
+ .driving #speed{transform:scale(.76);transform-origin:bottom right;bottom:33px;right:8px}
+ #speedGears:not([hidden]){transform:scale(1.25);transform-origin:bottom right}
+ #speedGears:has(#carHorn:not([hidden])){width:188px}
+ #speedGears:has(#carHorn:not([hidden])) button{height:44px}
+ #carHorn svg{width:22px;height:22px}
+ #speedGears button{height:38px;font-size:15px}
+ #speedGears kbd{display:none}
+ .driving #act{right:28px}
+}
+#speed[data-vehicle=m4]:not(.braking) #speedArc{stroke:#83d6ff}
+#speed[data-vehicle=su7]:not(.braking) #speedArc{stroke:#5ce5e6}
+#speed[data-vehicle=e300]:not(.braking) #speedArc{stroke:#c6c2ff}
+#speed[data-vehicle=fsae]:not(.braking) #speedArc{stroke:#dedfff}
+#speed[data-vehicle=bike]:not(.braking) #speedArc{stroke:#85e8cf}
+#speed[data-vehicle=boat]:not(.braking) #speedArc{stroke:#71e6f3}
+#speed>svg path:first-child{stroke-dasharray:.6 1.4}
+#speed small{top:110px}
+#speed.braking #gear{background:#6c191e;border-radius:4px;padding:0 5px}
+#resizeMini{position:absolute;right:0;top:0;display:grid;place-items:center;width:29px;height:29px;background:#152935;border:1px solid #ffffffa6;border-radius:50%;box-shadow:0 2px 7px #0b172c55}
+#resizeMini svg{width:17px;height:17px;stroke-width:2.4}
+#resizeMini:is(:hover,:focus-visible),#resizeMini[aria-expanded=true]{background:var(--gold);color:#122837}
+#resizeMini[aria-expanded=true] path:last-child{display:none}
+#resizeMini[aria-expanded=true]{top:8%;right:8%}
+#compass svg{width:100%;height:auto;background:#101e2bd6;border-radius:50%;border:1px solid #ffffff63;stroke:none;font:800 11px Arial;box-shadow:0 3px 12px #071a2633}
+#needle{transform-origin:40px 40px}
+#heading{display:inline-block;margin-top:4px;background:#101e2bd6;padding:4px 8px;border-radius:16px;font:600 12px/1.2 system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}

@@ -1,0 +1,162 @@
+@import "../../../packages/atlas/roam.css";
+@import "../../../packages/atlas/phone.css";
+@import "../../../packages/atlas/phone-overview.css";
+
+/* The camera, garage and ride controls in #transport are also used in
+   standalone modes. Only replace them while the shared toolbar is active. */
+body:not(.roaming) :is(#playTools,#walkPlaces,#walkGate),.hud nav #townToggle{display:none}
+#townOptions{display:contents}
+.roaming .hud :is(.identity,.spot .caption,#map,#fireworks),
+.roaming .hud #transport :is(#lens,#bike,#car,#openGarage){display:none}
+.roaming .hud header{
+  left:var(--roam-left);right:var(--roam-right);top:var(--roam-top);justify-content:flex-end
+}
+:is(.roaming,.orbit) .hud :is(nav,#transport,#atlasViews,#atlasLabs,#atlasPan,#atlasSelect+.prefChoice,#regionPlaces){
+  background:var(--roam-paper);color:var(--roam-ink);box-shadow:var(--roam-shadow);
+  border:1px solid #ffffffbc;border-radius:16px;text-shadow:none
+}
+:is(.roaming,.orbit) .hud nav{padding:5px;gap:3px}
+:is(.roaming,.orbit) .hud nav button,
+:is(.roaming,.orbit) .hud #transport button{
+  border-radius:10px;color:var(--roam-ink);font-weight:550
+}
+/* The native shortcuts use pale line art on dark panels in other modes. */
+:is(.roaming,.orbit) #transport :is(#openRaid,#openRace,#openGarage,#popupSwitch){color:var(--roam-jade)}
+:is(.roaming,.orbit) .hud :is(nav,#transport) button:hover,
+.orbit #atlasTools button:hover{color:var(--roam-ink);background:#e5f0ec}
+:is(.roaming,.orbit) .hud nav :is(#flightGroup,#carTools){color:var(--roam-jade);background:#e5f0ec;border-radius:10px}
+:is(.roaming,.orbit) .hud nav :is(#flightMenu,#fly){color:inherit}
+.roaming .hud nav #walkGate,.roaming .hud nav #school{
+  width:auto;display:flex;align-items:center;gap:7px;font-size:13px;padding:0 12px;height:37px
+}
+.roaming .hud nav :is(#walkGate,#school) span{display:inline}
+.roaming .hud nav #walkGate{position:relative;margin-left:7px}
+.roaming .hud nav #walkGate:before{
+  position:absolute;left:-5px;content:"";height:20px;width:1px;background:#dce3df
+}
+.roaming .hud nav #walkGate:after{display:none}
+.roaming .hud nav #school,.orbit #atlasTools button[aria-pressed=true],
+:is(.roaming,.orbit) .hud nav button[aria-expanded=true],.roaming .hud #transport .navigating{
+  color:white;background:var(--roam-jade)
+}
+.roaming .hud nav #school:hover{background:#164846}
+.roaming .hud #transport{right:var(--roam-right);z-index:2}
+.roaming .hud #guide{
+  bottom:33px;left:var(--roam-left);right:auto;transform:none;gap:14px;
+  min-height:44px;padding:9px 14px;background:#102828ca;border-radius:14px
+}
+.roaming .hud #compass{top:calc(var(--roam-top) + 66px);right:var(--roam-right);width:54px}
+.roaming .hud .spot{
+  left:auto;right:var(--roam-right);bottom:32px;transform:none
+}
+.roaming .hud .miniFrame:not(:has([aria-expanded=true])) #mini{
+  width:153px;border:4px solid #fffffff5;box-shadow:0 5px 28px #16372d38
+}
+.roaming .hud #resizeMini{background:var(--roam-jade);color:white}
+.roaming .hud #stereo,.roaming .hud #roomTools{left:calc(var(--roam-left) + 134px)}
+.roaming .hud #task{top:calc(var(--roam-top) + 68px)}
+.roaming.driving .hud #task{top:calc(var(--roam-top) + 126px)}
+.roaming.driving #speed{right:calc(var(--roam-right) + 180px)}
+.roaming.driving #act{right:calc(var(--roam-right) + 218px)}
+.roaming .hud:has(.sky-panel:not([hidden])) :is(.spot,#transport),
+.roaming .hud:has(#resizeMini[aria-expanded=true]) #transport{visibility:hidden}
+
+/* Keep the atlas's region navigation and return action clear of map labels. */
+.orbit .hud .identity h1{font:800 27px/1.2 "Songti SC","STSong","SimSun",serif;letter-spacing:.09em}
+.orbit .hud .identity small{font:600 10px/1.4 ui-monospace,monospace}
+.orbit #atlasViews button[aria-pressed=false],.orbit #atlasLabs svg{color:var(--roam-ink)}
+.orbit .hud #atlasTools .prefChoice{background:var(--roam-paper);color:var(--roam-ink);border-radius:16px}
+.orbit .hud #atlasTools .prefChoice:not([data-view=school]){background:var(--roam-jade);color:white}
+.orbit .hud #atlasTools button{border-radius:11px}
+.orbit .hud #act{background:var(--roam-jade);color:white;border-radius:15px}
+.orbit .hud #act kbd{background:#ffffff24}
+.orbit .hud #transport{flex-wrap:nowrap;width:max-content}
+
+@media(max-width:890px),(max-height:580px),(pointer:coarse){
+  .roaming .hud nav #townToggle:after{display:none}
+  .roaming .hud nav #townToggle{display:grid;width:36px;height:36px}
+  .roaming .hud nav #townOptions{
+    position:absolute;right:0;top:calc(100% + 8px);background:#fffffc;padding:4px;
+    display:flex;flex-wrap:wrap;max-width:calc(100vw - 24px);gap:2px;box-shadow:var(--roam-shadow);border-radius:14px
+  }
+  .roaming .hud nav #townToggle[aria-expanded=false]+#townOptions{display:none}
+  .roaming .hud nav #carTools{position:static;padding:0}
+  .roaming .hud header:has(#townToggle[aria-expanded=true],.sky-panel:not([hidden])){z-index:8}
+  .roaming .hud:has(#townToggle[aria-expanded=true]) .spot{visibility:hidden}
+  .roaming .hud #transport :is(#openRace,#openRaid),.roaming .hud #compass{display:none}
+  .roaming .hud .spot,.roaming.driving .hud .spot:has(#resizeMini[aria-expanded=true]){
+    right:var(--roam-right);top:calc(var(--roam-top) + 63px);bottom:auto;left:auto
+  }
+  .roaming .hud .miniFrame:not(:has([aria-expanded=true])) #mini{width:98px;border-width:3px}
+  .roaming .hud #transport:not([hidden]){
+    top:auto;bottom:max(28px,env(safe-area-inset-bottom));right:var(--roam-right);
+    flex-direction:row;transform:none;max-width:none;padding:4px;gap:2px
+  }
+  .roaming .hud #transport button[data-tip]:after{top:auto;bottom:calc(100% + 8px)}
+  .roaming .hud #transport button{flex:none;width:38px;height:38px}
+  .roaming.driving .hud #transport:not([hidden]){bottom:max(226px,calc(env(safe-area-inset-bottom) + 220px))}
+  .roaming.driving .hud #speed{right:var(--roam-right)}
+  .roaming.driving .hud #act{right:calc(var(--roam-right) + 18px)}
+  .roaming .hud #stereo,.roaming .hud #roomTools:not([hidden]){
+    left:calc(var(--roam-left) + 86px);top:calc(var(--roam-top) + 63px)
+  }
+  .roaming .hud #stereo{width:min(230px,calc(100vw - 220px))}
+  .roaming .hud #roomTools:not([hidden]){flex-wrap:wrap;max-width:calc(100vw - 220px)}
+  .roaming .hud #roomTools button{padding:0 7px}
+  .roaming .hud:has(#morePlay[aria-expanded=true]) :is(#roomTools,#stereo){visibility:hidden}
+  .roaming .hud #task:not([hidden]){top:calc(var(--roam-top) + 168px);max-width:calc(100vw - 200px)}
+  .roaming .hud #guide{display:none}
+  .all-campus.orbit .hud #transport{bottom:16px;right:50%;transform:translateX(50%)}
+  .all-campus.orbit .hud #act{bottom:76px}
+  .all-campus.orbit .hud .spot{display:none}
+}
+@media(min-width:691px) and (max-width:890px) and (min-height:571px) and (pointer:fine){
+  .roaming .hud #stereo,.roaming .hud #roomTools:not([hidden]){left:calc(var(--roam-left) + 132px)}
+}
+@media(max-width:690px),(max-height:510px){
+  .roaming .hud nav{gap:0;padding:4px}
+  .roaming .hud nav #walkGate,.roaming .hud nav #photo{width:34px;height:35px;padding:0}
+  .roaming .hud nav #walkGate{margin:0}
+  .roaming .hud nav #walkGate:before,.roaming .hud nav #walkGate span,.roaming .hud nav #school svg{display:none}
+  .roaming .hud nav #school{font-size:12px;height:35px;padding:0 9px}
+  .roaming .hud nav svg{width:17px;height:17px}
+  .roaming #walkPlaces{max-width:calc(100% - 211px)}
+  .roaming .hud #stereo:not(:has(#musicMenu[aria-expanded=true])) :is(#musicNext,#musicPrev){display:none}
+  .roaming.driving .hud #stereo:has(#musicMenu[aria-expanded=true]){
+    width:min(264px,100vw - 24px);max-width:none;left:var(--roam-left)
+  }
+  .roaming .hud:has(#musicMenu[aria-expanded=true]) :is(#playTools,.spot){visibility:hidden}
+  .roaming .hud #musicMenu span{white-space:nowrap}
+}
+@media(max-width:540px) and (min-height:511px){
+  .roaming.driving .hud #transport:not([hidden]){
+    display:grid;grid-template-columns:repeat(2,38px);gap:2px;
+    bottom:max(220px,calc(env(safe-area-inset-bottom) + 214px))
+  }
+  .roaming.driving .hud #transport #rideBoost{width:38px;grid-column:auto}
+}
+@media(max-width:365px){
+  .roaming #walkPlaces{padding:5px}
+  .roaming #walkPlaces svg{display:none}
+  .roaming .hud #stereo{width:calc(100vw - 216px)}
+}
+@media(max-height:510px){
+  .roaming #walkPlaces{max-width:calc(50% - 107px)}
+  .roaming .hud .miniFrame:not(:has([aria-expanded=true])) #mini{width:76px}
+  .roaming .hud #stereo,.roaming .hud #roomTools:not([hidden]){left:var(--roam-left)}
+  .roaming.driving .hud #transport:not([hidden]){bottom:14px;right:calc(var(--roam-right) + 140px)}
+  .roaming .hud #task:not([hidden]){top:calc(var(--roam-top) + 60px);max-width:34vw;right:50%;transform:translateX(50%)}
+  .all-campus.orbit .hud #transport{right:12px;transform:none}
+  .all-campus.orbit .hud #act{left:12px;transform:none;bottom:16px}
+}
+@media(max-height:309px) and (orientation:landscape){
+  .roaming.driving .hud .miniFrame:not(:has([aria-expanded=true])) #mini{width:60px}
+}
+@media(max-height:365px) and (orientation:landscape){
+  .roaming.driving .hud #speedGears:not([hidden]){right:130px}
+}
+@media(max-width:610px) and (max-height:510px){
+  .roaming #playTools{top:calc(var(--roam-top) + 56px)}
+  .roaming #walkPlaces{max-width:calc(100% - 211px)}
+  .roaming .hud #stereo{top:calc(var(--roam-top) + 108px)}
+}

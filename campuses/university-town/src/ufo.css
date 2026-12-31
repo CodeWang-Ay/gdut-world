@@ -1,0 +1,25 @@
+@import "./ufoOverlay.css";
+#settings #eggs{grid-template-columns:repeat(3,minmax(0,1fr));--ball:min(245px,23vw,36dvh)}
+#settings #diveStart svg{max-width:94%}
+#settings #ufoStart{display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 34%,#164669,#101c38 54%,#090f22);color:#edfcff;outline-offset:-5px}
+#ufoStart svg{width:min(92%,340px,44dvh);height:auto;stroke:none;filter:drop-shadow(0 0 20px #39dfff33)}
+#ufoStart strong{font-size:clamp(22px,4.5dvh,36px);letter-spacing:.06em}
+#ufoHint{color:#b2ccdf;font-size:14px;margin-top:4px}
+#ufoStart b{background:#86f5f8;color:#0d2340;border-radius:32px;padding:12px 24px;margin:clamp(10px,3dvh,30px) 0}
+#ufoStart:hover b{background:#d1ffff}
+#ufoRecords{color:#94eaf4;font-size:13px;letter-spacing:.1em}
+#ufoBadges{max-width:92%;font-size:12px;margin-top:6px;line-height:1.6;color:#adc6e0}
+#settings #eggs:has(#eggSky:not([hidden])) #ufoStart{display:none}
+@media(max-aspect-ratio:4/5),(max-width:680px) and (min-height:520px){
+ #settings #eggs{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(210px,1fr));--ball:min(32vw,21dvh);overflow-y:auto}
+ #settings #diveStart,#settings #ufoStart{display:grid;grid-template-columns:43% 57%;grid-auto-rows:max-content;align-content:center;justify-items:center}
+ #settings :is(#diveStart,#ufoStart) svg{grid-row:1/6;width:95%}
+ #settings :is(#diveStart,#ufoStart) strong{font-size:21px}
+ #settings :is(#diveStart,#ufoStart) b{margin:10px 0;padding:8px 14px}
+ #settings #ufoBadges{margin-top:2px}
+}
+@media(max-height:475px){
+ #settings #eggs{overflow-y:auto;grid-template-rows:minmax(280px,1fr)}
+ #ufoStart svg{height:28dvh}
+ #ufoStart b{margin:8px 0;padding:8px 14px}
+}

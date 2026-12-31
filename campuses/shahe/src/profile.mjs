@@ -1,0 +1,9 @@
+export const name='沙河校区'
+export const english='SHAHE CAMPUS'
+export const address='广州市天河区先烈东路 131 号'
+export const mapUrl='https://www.gdut.edu.cn/info/1899/8882.htm'
+export const accent='#205775'
+export const homeYaw=-0.45
+export const note='校区内设大学科技园沙河园区。老平面图中的教学主楼已改造，部分楼宇的用途沿用旧图标注。'
+export const reference='https://zcgs.gdut.edu.cn/info/1066/5686.htm'
+export const refTitle='科技园介绍'

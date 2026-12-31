@@ -1,0 +1,99 @@
+/* One thumb-height strip across the lower edge. Leave the model and the
+   tappable landmarks clear between it and the campus name. */
+.phone-ui:is(.orbit,:not(.onFoot):has(#walking)){
+  --map-center:calc((100% + var(--phone-left) - var(--phone-right)) / 2);
+  --map-width:min(346px,100vw - var(--phone-left) - var(--phone-right));
+  --map-bottom:var(--phone-bottom)
+}
+.phone-ui:is(.orbit,:not(.onFoot):has(#walking)) #phoneBar{display:flex}
+.phone-ui:is(.orbit,:not(.onFoot):has(#walking)) #phoneFire{display:none}
+.phone-ui.orbit #atlasTools,.phone-ui:not(.onFoot) #top{
+  /* A transform here would also shift the fixed region dropdown. */
+  position:absolute;top:auto;right:auto;bottom:var(--map-bottom);
+  left:calc(var(--map-center) - var(--map-width) / 2);
+  width:var(--map-width);height:52px;gap:3px;
+  padding:4px;border-radius:27px;background:var(--roam-paper);
+  color:var(--roam-ink);box-shadow:var(--roam-shadow);text-shadow:none
+}
+
+/* The five atlas maps keep their complete destination list in #catalog. */
+.phone-ui:not(.onFoot):has(#walking){--map-bottom:calc(var(--phone-bottom) + 16px)}
+.phone-ui:not(.onFoot):has(#walking)>header{
+  top:var(--phone-top);left:calc(var(--phone-left) + 49px);
+  height:44px;display:flex;flex-direction:column;justify-content:center
+}
+.phone-ui:not(.onFoot)>header :is(.seal,small),.phone-ui:not(.onFoot) #help,
+.phone-ui:not(.onFoot) #top :is(.pair,#currentLocation,.seg svg),
+.phone-ui:not(.onFoot) #side .tools,.phone-ui:not(.onFoot)>footer>:not(#catalog){display:none}
+.phone-ui:not(.onFoot)>header h1{font-size:20px;line-height:1.2;margin:1px 0 0}
+.phone-ui:not(.onFoot)>header .kicker{font:550 11px var(--roam-font);letter-spacing:.07em}
+.phone-ui:not(.onFoot) #side{top:var(--phone-top);left:var(--phone-left);bottom:auto;right:auto;transform:none}
+.phone-ui:not(.onFoot) #north{width:42px;height:42px}
+.phone-ui:not(.onFoot) #top{display:flex;flex-wrap:nowrap;padding-left:84px;pointer-events:auto}
+.phone-ui:not(.onFoot) #top .seg{flex:1;border:0;background:none;box-shadow:none;padding:0;gap:2px}
+.phone-ui:not(.onFoot) #top button{height:44px;min-height:0;padding:0;font-size:13px;border-radius:23px;flex:1}
+.phone-ui:not(.onFoot) #top [aria-pressed=true]{background:#dbede8;color:var(--roam-jade)}
+.phone-ui:not(.onFoot) #top #walk{order:3;flex:0 0 100px;box-shadow:none}
+.phone-ui:not(.onFoot)>footer{display:contents}
+.phone-ui:not(.onFoot) #catalog{
+  position:absolute;bottom:calc(var(--map-bottom) + 4px);left:calc(var(--map-center) - var(--map-width) / 2 + 4px);
+  width:78px;min-width:0;height:44px;flex-direction:row;justify-content:center;
+  border-radius:24px;gap:6px;font-size:13px
+}
+.phone-ui:not(.onFoot) #catalog:after{content:"地点"}
+.phone-ui:not(.onFoot) #measure{left:var(--phone-left);bottom:calc(var(--phone-bottom) - 4px);font-size:9px}
+.phone-ui:not(.onFoot):has(#walking) .credit{right:var(--phone-right);bottom:calc(var(--phone-bottom) - 3px);font-size:9px}
+.phone-ui:not(.onFoot) #focus{
+  position:absolute;top:50px;left:-49px;margin:0;max-width:none;width:min(220px,60vw);
+  max-height:calc(100dvh - var(--phone-top) - var(--map-bottom) - 114px);overflow:auto;padding:6px 12px 10px
+}
+.phone-ui:not(.onFoot) #focus h2{font-size:15px;margin:0}
+.phone-ui:not(.onFoot) #focus p{font-size:12px}
+.phone-ui:not(.onFoot):has(#list:not([hidden])) #focus{display:none}
+.phone-ui:not(.onFoot) :is(#dismiss,#back){width:36px;height:36px}
+.phone-ui:not(.onFoot):has(#walking) #list{
+  bottom:calc(var(--map-bottom) + 60px);left:var(--map-center);z-index:5;
+  width:min(470px,100vw - var(--phone-left) - var(--phone-right));
+  max-height:calc(100dvh - var(--phone-top) - var(--map-bottom) - 112px);overscroll-behavior:contain
+}
+.phone-ui:not(.onFoot) .readout{top:calc(var(--phone-top) + 52px);bottom:auto}
+
+/* University Town uses its region picker and context action instead. */
+.phone-ui.orbit .hud header{top:var(--phone-top);left:var(--phone-left);right:var(--phone-right);justify-content:flex-start}
+.phone-ui.orbit .hud .identity{display:flex;height:44px;gap:9px}
+.phone-ui.orbit .hud .identity h1{font-size:20px;letter-spacing:.02em}
+.phone-ui.orbit .hud .identity small{font-size:8px;letter-spacing:.04em}
+.phone-ui.orbit .hud .identity svg{display:block!important;width:32px}
+.phone-ui.orbit .hud :is(nav,#transport,#compass,#atlasViews,#orbitGuide,.spot){display:none}
+.phone-ui.orbit .hud #atlasTools{padding-right:106px;font-size:13px}
+.phone-ui.orbit .hud #atlasTools :is(.prefChoice,#atlasPan,#atlasLabs){
+  height:44px;padding:0 8px;border-radius:23px;box-shadow:none;border:none;
+  background:transparent;color:var(--roam-ink);white-space:nowrap
+}
+.phone-ui.orbit .hud #atlasTools :is(.prefChoice:not([data-view=school]),#atlasPan[aria-pressed=true]){
+  background:#dbede8;color:var(--roam-jade)
+}
+.phone-ui.orbit .hud #atlasTools .prefChoice{display:flex;min-width:0;max-width:none;flex:1;justify-content:center;gap:5px}
+.phone-ui.orbit .hud #atlasPan{justify-content:center;gap:4px}
+.phone-ui.orbit .hud #atlasLabs svg{display:none}
+body.phone-ui.orbit .hud #act{
+  z-index:5;bottom:calc(var(--phone-bottom) + 4px);
+  left:calc(var(--map-center) + var(--map-width) / 2 - 104px);
+  transform:none;justify-content:center;width:100px;height:44px;padding:0;
+  border-radius:23px;font-size:14px;box-shadow:none
+}
+.phone-ui.orbit .hud #act kbd{display:none}
+.phone-ui.orbit .hud #regionPlaces:not([hidden]){
+  top:auto;bottom:calc(100% + 6px);max-width:var(--map-width);flex-wrap:nowrap;overflow-x:auto
+}
+.phone-ui.orbit #districtMap{top:calc(var(--phone-top) + 52px);right:var(--phone-right)}
+.phone-ui.orbit .hud .sky-panel{right:0;max-height:calc(100dvh - var(--phone-top) - var(--phone-bottom) - 58px)}
+.phone-ui.orbit .hud:has(.sky-panel:not([hidden])) :is(#atlasTools,#act,#mapPicker){visibility:hidden}
+.phone-ui.orbit.picking .hud .identity{visibility:hidden}
+.phone-ui.orbit.picking .hud #atlasTools{
+  top:var(--phone-top);left:var(--phone-left);bottom:auto;padding:4px;width:min(182px,47vw)
+}
+.phone-ui.orbit.picking .hud #mapPicker{bottom:var(--phone-bottom);left:var(--map-center)}
+@media(max-width:380px){
+  .phone-ui.orbit .hud #atlasTools #atlasPan svg{display:none}
+}

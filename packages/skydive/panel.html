@@ -1,0 +1,37 @@
+<section class="atlasDive" id="diveHud" aria-label="降落目标精准空降" hidden>
+  <div class="diveTitle">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="6"/><path d="M18 1v9m0 16v9M1 18h9m16 0h9"/></svg>
+    <div><strong>降落目标</strong><span id="divePhase" aria-live="polite"></span></div>
+  </div>
+  <button id="diveQuit" aria-keyshortcuts="Escape">退出 <kbd>Esc</kbd></button>
+  <div id="diveAlt">
+    <i></i><span>高度</span><div><b id="diveHeight"></b> m</div>
+    <span id="diveSpeedName">航速</span><div><b id="diveSpeed"></b> m/s</div>
+  </div>
+  <div id="diveNav">
+    <svg viewBox="-56 -56 112 112" aria-hidden="true">
+      <circle r="51" fill="#102a40" fill-opacity=".67" stroke-opacity=".8"/>
+      <path d="M0-51v9m0 84v9M-51 0h9m84 0h9" stroke-width="2"/>
+      <circle r="32" stroke-dasharray="1 5" opacity=".66"/>
+      <circle r="17" stroke="#ffda76" opacity=".7"/>
+      <g id="diveBearing" fill="#ffda76" stroke="#102a40" stroke-width="1.2"><path d="M0-53l6 11-6-2-6 2Z"/></g>
+      <circle id="diveDot" r="6" fill="#ffda76" stroke="#102a40"/>
+      <path d="M-5 6 0-6 5 6 0 4Z" fill="white" stroke="#102a40" stroke-width="1"/>
+    </svg>
+    <span>距靶心</span> <b id="diveRange"></b> m
+  </div>
+  <div id="divePin" aria-hidden="true"><span>降落目标</span><i></i></div>
+  <div id="diveActions">
+    <div id="diveRoute"><i></i>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 14q5 2 0 4l-8 1-7 11h-3l3-11-8-1-3 4H0l1-6-1-6h2l3 4 8-1-3-11h3l7 11Z"/></svg>
+    </div>
+    <span id="diveCue"></span>
+    <button id="diveAction"><kbd></kbd><strong></strong></button>
+    <div class="diveHelp"><span>WASD 调整方向</span><span>拖动转向</span><span>Shift 加速下降</span></div>
+  </div>
+  <button id="diveBoost">加速</button>
+</section>
+<aside class="atlasDive" id="diveScore" hidden aria-label="空降成绩">
+  <div role="status"><strong></strong><span></span></div>
+  <button id="diveRetry">再跳一次</button><button id="diveDone" aria-label="关闭成绩">×</button>
+</aside>

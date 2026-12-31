@@ -1,0 +1,40 @@
+@import '../../../packages/skydive/play.css';
+
+/* The two eggs share the same full-screen stage. */
+#eggs{grid-template-columns:1fr 1fr;--ball:min(270px,33vw,38dvh);align-items:stretch;justify-items:stretch}
+.eggBasket,#diveStart{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.eggBasket{background:radial-gradient(ellipse,#342c24,#171f28 68%)}
+.eggBasket .eggCourt{width:90%;transform:none}
+.eggBasket #eggHint{position:relative;top:auto;margin-top:12px}
+#settings #diveStart{color:#edf7ff;background:radial-gradient(ellipse at 50% 28%,#296b97 0%,#163e5c 49%,#102a40 85%);outline-offset:-5px}
+#diveStart:before,#diveStart:after{content:'';position:absolute;width:95%;border:1px dashed #edf7ff50;aspect-ratio:1;border-radius:50%;transform:scaleY(.21);bottom:28%}
+#diveStart:after{width:75%;bottom:34%;opacity:.5}
+#diveStart>*{position:relative;z-index:1}
+#diveStart svg{width:min(340px,39vw,46dvh);height:auto;stroke:none;filter:drop-shadow(0 12px 13px #102a4066)}
+#diveStart strong{font-size:clamp(22px,4.5dvh,36px);letter-spacing:.09em}
+#diveStart>span{margin-top:3px;color:#d3e5f3;letter-spacing:.09em;font-size:14px}
+#diveStart b{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:#102a40;border-radius:32px;box-shadow:0 6px 18px #102a4038;text-shadow:none}
+#diveStart b{padding:0 23px;height:46px;margin-top:clamp(12px,3dvh,32px)}
+#diveStart b span{font-size:21px}
+#diveStart:hover b{background:#fff2ca}
+@media(prefers-reduced-motion:no-preference){
+  #diveStart svg{transition:transform .35s ease-out}
+  #diveStart:hover svg{transform:translateY(-8px) rotate(5deg)}
+}
+#eggs:has(#eggSky:not([hidden])) #diveStart{display:none}
+@media(max-aspect-ratio:4/5){
+  #eggs{grid-template-columns:1fr;grid-template-rows:42% 58%;--ball:min(47vw,25dvh)}
+  #diveStart svg{width:min(52vw,26dvh)}
+  #diveStart b{height:40px;margin-top:12px}
+  #diveStart:before,#diveStart:after{display:none}
+}
+@media(max-height:470px){
+  #diveStart svg{width:40dvh}
+  #diveStart b{height:36px;margin-top:10px}
+  #diveStart>span{font-size:12px}
+}
+
+/* Flight instruments are outside .hud so their projections stay in CSS pixels. */
+body.skydiving .hud>:not(#stick){display:none!important}
+body.skydiving .hud{background:transparent}
+body.skydiving:has(#diveHud[data-phase=plane]) #stick{display:none}

@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>地球online-广工 · 大学城校区</title>
+<!-- MP4 export uses Mediabunny 1.66.8, © Vanilagy and contributors.
+     Mozilla Public License 2.0 https://mozilla.org/MPL/2.0/
+     Source https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz -->
+<link rel="icon" type="image/svg+xml" sizes="any" href="/src/gdut-icon.svg?inline">
+<link rel="preload" as="image" crossorigin href="/src/earth/land_ocean_ice_2048.jpg">
+<link rel="preload" as="image" crossorigin href="/src/earth/cloud_combined_2048.jpg">
+<link rel="preload" as="image" crossorigin href="/src/earth/land_ocean_ice_lights_2048.jpg">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/garage.css">
+<link rel="stylesheet" href="/src/administration.css">
+<link rel="stylesheet" href="/src/walkthrough.css">
+<link rel="stylesheet" href="/src/race.css">
+<link rel="stylesheet" href="/src/skydive.css">
+<link rel="stylesheet" href="/src/ufo.css">
+<link rel="stylesheet" href="/src/emblems.css">
+<link rel="stylesheet" href="/src/raid.css">
+<link rel="stylesheet" href="/src/choices.css">
+<link rel="stylesheet" href="/src/roam.css">
+</head>
+<body class="opening">
+<canvas id="game" tabindex="0" aria-label="广工大学城校园漫游，拖动转向，WASD 或方向键行走"></canvas>
+<div id="loading"><b>地球online-广工</b><span>正在载入地球轨道…</span></div>
+<section id="opening" aria-label="地球online-广工">
+  <div id="mist"></div>
+  <div id="earthPin" aria-hidden="true"><i></i><span>广州</span></div>
+  <div class="orbital-id">
+    <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="15.4"/><ellipse cx="23" cy="23" rx="7.1" ry="15.4"/><path d="M8 23h30M11 14q12 7 24 0M11 32q12-7 24 0"/><ellipse cx="23" cy="23" rx="24" ry="6" transform="rotate(-35 23 23)"/><circle cx="39" cy="10" r="3" fill="#ffda76" stroke="none"/></svg>
+    EARTH ONLINE
+  </div>
+  <button class="skip" id="openingHome" hidden><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>返回选校</button>
+  <button class="skip" id="skipIntro">跳过片头 <svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7ZM19 5v14"/></svg></button>
+  <button class="skip" id="replay" hidden>重播片头 <svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+  <div class="journey"><span id="journey">地球轨道</span><div></div><span>广工</span></div>
+  <div id="arrived" hidden>
+    <div class="target"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><b id="arrivalCity">广州</b><span></span><b id="arrivalCampus">广东工业大学 · 大学城校区</b></div>
+    <h2>地球<em>online</em><span>-</span>广工</h2>
+    <div class="start-row">
+      <button id="launch">进入游戏 <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <label class="spawn">出发点
+        <select id="spawn" aria-label="选择出发点">
+          <option value="southGate">南门</option>
+          <option value="532">东八 · 532</option>
+          <option value="drone">无人机 · 湖上栈桥</option>
+          <option value="promo">航拍 · 广工宣传片</option>
+          <option value="scenic">航拍 · 舒缓航拍</option>
+          <option value="landmark">航拍 · 地标航拍</option>
+          <option value="computer-entrance">工一 · 计算机学院大门</option>
+          <option value="information-entrance">工一 · 信息工程学院大门</option>
+          <option value="mechanical-entrance">工二 · 机电工程学院大门</option>
+          <option value="mechanical-lab-entrance">实验一 · 机电工程学院实验室入口</option>
+          <option value="engineering-3-entrance">工三 · 工学三号馆大门</option>
+          <option value="engineering-3-lobby">工三 · 内厅</option>
+          <option value="materials-entrance">工三 · 材料与能源学院荣誉墙</option>
+          <option value="chemical-entrance">工四 · 轻工化工学院荣誉墙</option>
+          <option value="physics-entrance">实验四号楼 · 物理与光电工程学院</option>
+          <option value="ic-entrance">理学馆 · 集成电路创新研究院</option>
+          <option value="civil-entrance">实验二 · 土木与交通工程学院大门</option>
+          <option value="automation-entrance">综合楼 · 自动化学院大门</option>
+          <option value="complex-lift">综合楼 · 一楼电梯厅</option>
+          <option value="complex-ping">综合楼 · 四楼乒乓球桌</option>
+          <option value="620">综合楼 · 六楼 620</option>
+          <option value="dean">综合楼 · 六楼院长办公室</option>
+          <option value="admin-sign">行政楼 · 临湖题字</option>
+          <option value="admin-entry">行政楼 · 一楼临湖入口</option>
+          <option value="admin-north-walk">行政楼 · 一楼临水弧形平台</option>
+          <option value="admin-bays">行政楼 · 二楼临湖房间</option>
+          <option value="admin-inside">行政楼 · 二楼电梯厅</option>
+          <option value="admin-reimburse">行政楼 · 四楼财务报销大厅</option>
+          <option value="admin-president">行政楼 · 六楼校长办公室</option>
+          <option value="admin-702">行政楼 · 702 会议室</option>
+          <option value="admin-707">行政楼 · 707 接待室</option>
+          <option value="admin-monitor">行政楼 · 八楼监控室</option>
+          <option value="admin-stairs">行政楼 · 西侧消防楼梯</option>
+          <option value="admin-garden">行政楼 · 五楼露台花园</option>
+          <option value="admin-loggia">行政楼 · 五楼北侧挑空露台</option>
+          <option value="admin-west-passage">行政楼 · 五楼花桥端过道</option>
+          <option value="admin-wc">行政楼 · 四楼卫生间</option>
+          <option value="admin-atrium">行政楼 · 中庭回廊</option>
+          <option value="bridge">湖上栈桥 · 划船</option>
+          <option value="libraryDock">图书馆码头 · 划船</option>
+          <option value="westLake">西湖 · 湖湾码头 · 划船</option>
+          <option value="westLakeFourth">西湖 · 四饭码头 · 划船</option>
+          <option value="lake-facades">综合楼与行政楼 · 湖畔喷泉</option>
+          <option value="lake-bridges">综合楼与行政楼 · 跨湖天桥侧视</option>
+          <option value="lake-2">综合楼至行政楼 · 二楼天桥</option>
+          <option value="lake-3">综合楼至行政楼 · 三楼天桥</option>
+          <option value="lake-4">综合楼至行政楼 · 四楼天桥</option>
+          <option value="dorm">东八东侧通道</option>
+          <option value="east9">东九 · 二楼天桥</option>
+          <option value="east10">东十 · 二楼天桥</option>
+          <option value="east11">东十一 · 二楼天桥</option>
+          <option value="east9-522">东九 · 西翼 522 门前</option>
+          <option value="north-link">东十二 → 东十三 · 二楼天桥</option>
+          <option value="east12">东十二 · 一楼走廊</option>
+          <option value="east13">东十三 · 一楼走廊</option>
+          <option value="east14">东十四 · 一楼走廊</option>
+          <option value="east-gallery">东四至东八 · 沿街看连廊</option>
+          <option value="east-link">东四至东八 · 三楼东侧天桥</option>
+          <option value="west-link">东四至东八 · 三楼西侧天桥</option>
+          <option value="bike-parking">东八 · 自行车停放区</option>
+          <option value="street-parking">东八 · 停车位</option>
+          <option value="东七">东七 · 与东八共用东门</option>
+          <option value="东六">东六 · 与东七共用东门</option>
+          <option value="东五">东五 · 与东四共用东门</option>
+          <option value="东四">东四 · 与东五共用东门</option>
+          <option value="east-map">东区楼栋导览</option>
+          <option value="grade-west">东苑三路 · 二饭方向上坡</option>
+          <option value="grade-east">超市路口 · 东八西侧上坡</option>
+          <option value="market">东区商业中心</option>
+          <option value="canteen-plan">一饭与东区超市 · 俯视</option>
+          <option value="kfc">一饭 · 弧形外立面</option>
+          <option value="kfc-inside">一饭 · 肯德基窗边</option>
+          <option value="canteen1">一饭一楼 · 大厅</option>
+          <option value="canteen-hall">一饭二楼 · 就餐区</option>
+          <option value="canteen2">一饭二楼 · 小炒皇</option>
+          <option value="west-map">西区宿舍与饭堂</option>
+          <option value="sanfan">三饭 · 一楼餐厅</option>
+          <option value="sanfan-2f">三饭 · 二楼餐厅</option>
+          <option value="sifan-street">四饭 · 路口街景</option>
+          <option value="sifan">四饭 · 一楼餐厅</option>
+          <option value="sifan-2f">四饭 · 二楼餐厅</option>
+          <option value="west-3f-view">西一至西九 · 三楼天桥鸟瞰</option>
+          <option value="west-3f">西七 → 西一 · 三楼天桥</option>
+          <option value="west9-332">西九 · 332 四人寝门前</option>
+          <option value="west10-18">西十至西十八 · 宿舍区鸟瞰</option>
+          <option value="west-photo">西区宿舍 · 北侧沿河近景</option>
+          <option value="west-canal-view">西十至西十六 · 沿河天桥俯视</option>
+          <option value="west-canal">西十三至西十六 · 东侧二楼天桥</option>
+          <option value="west-short">西十三 ↔ 西十四 · 西侧二楼天桥</option>
+          <option value="west-bridge-view">西十至西十二 · 天桥鸟瞰</option>
+          <option value="west-bridge">西十 → 西十一 → 西十二 · 二楼天桥</option>
+          <option value="west10">西十 · 一楼中梯</option>
+          <option value="west11">西十一 · 一楼中梯</option>
+          <option value="west12">西十二 · 一楼中梯</option>
+          <option value="west14">西十四 · 临街外立面</option>
+          <option value="west11-532">西十一 · 532 四人寝门前</option>
+          <option value="pinkGrove">教六 · 粉花林</option>
+          <option value="tech-view">科技楼 · 连廊与天井鸟瞰</option>
+          <option value="tech-pass">科技楼 · 穿楼通道南口</option>
+          <option value="tech-road">科技楼 · 楼后道路俯视</option>
+          <option value="tech">科技楼 · 棕榈树下</option>
+          <option value="tech-bridge">教四 ↔ 科技楼 · 二楼天桥</option>
+          <option value="valley-stone-back">工大创谷 · 题名石背面</option>
+          <option value="blossom-deck">教六 · 三楼赏花观景台</option>
+          <option value="campus-raid">广工跑刀 · 逃离早八</option>
+          <option value="noon-rush">世界的十字路口 · 12:00 下课潮</option>
+          <option value="world-crossing">世界的十字路口 · 俯视</option>
+          <option value="crossing-bridge">世界的十字路口 · 望向教六天桥</option>
+          <option value="crossing-deck">教六 · 路口天桥桥面</option>
+          <option value="world-crossing-walk">世界的十字路口 · 街景</option>
+          <option value="teaching-map">教学区楼栋导览</option>
+          <option value="teaching-twins">教一、教二 · 五层中庭</option>
+          <option value="teach1">教一 501 · 五楼普通教室</option>
+          <option value="teach2">教二 101 · 一楼阶梯教室</option>
+          <option value="classroom">教四 101 · 阶梯自习室</option>
+          <option value="lib">图书馆</option>
+          <option value="library-steps-view">图书馆 · 临湖双梯鸟瞰</option>
+          <option value="library-steps">图书馆 · 临湖台阶</option>
+          <option value="library-grove-view">图书馆 · 西南林间斜阶鸟瞰</option>
+          <option value="library-grove">图书馆 · 西南林间斜阶</option>
+          <option value="academic-spine">实验区中央天桥</option>
+          <option value="academic-south">工一与理学院 · 南侧大阶梯</option>
+          <option value="science-balcony">理学院 · 三楼阳台</option>
+          <option value="qgrade">求是路 · 下坡直行到工一</option>
+          <option value="eng-bridge">工一至工四 · 双层天桥</option>
+          <option value="south">南门广场</option>
+          <option value="park">大学城南二路公园</option>
+          <option value="gates">校门导览</option>
+          <option value="ring-map">外环路导览</option>
+          <option value="ring-race">广工竞速俱乐部 · 七条赛道与好友赛</option>
+          <option value="ring-drive">外环路 · 驾车环校</option>
+          <option value="ring-su7">小米 SU7 Max · 外环试驾</option>
+          <option value="ring-fsae">广工 FSAE 电动方程式 · 答题或集齐校徽解锁</option>
+          <option value="ring-bike">外环路 · 骑行环校</option>
+          <option value="third-balcony">行政楼 · 三楼阳台</option>
+          <option value="complex-balcony">综合楼 · 三楼阳台</option>
+          <option value="south-post">南门 · 保安亭</option>
+          <option value="south-shelter">南门 · 人行雨棚</option>
+          <option value="south-stone">南门 · 校名石</option>
+          <option value="nanting">南1门（南亭门）</option>
+          <option value="villageApproach">南亭村大街 · 外环西路口</option>
+          <option value="track-gallery">北田径场二楼</option>
+          <option value="atlas">全校鸟瞰</option>
+        </select>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+  </div>
+</section>
+<div class="hud" inert>
+  <header>
+    <div class="identity">
+      <svg viewBox="0 0 54 50" width="52" fill="none" aria-hidden="true">
+        <circle cx="36" cy="12" r="9" fill="#ffcd5f"/>
+        <path d="M3 18 21 9l29 10M7 22v18m7-21v18m7-21v18m8-15v18m8-15v18m8-16v18M3 44l18-7 29 8" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round"/>
+      </svg>
+      <div><h1>地球online-广工</h1><small>EARTH ONLINE · GDUT</small></div>
+    </div>
+    <nav aria-label="校区视图">
+      <button id="townToggle" aria-label="校区工具" aria-controls="townOptions" aria-expanded="false" data-tip="校区工具">
+        <svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+      </button>
+      <div id="townOptions">
+      <div id="carTools" role="group" aria-label="驾驶辅助">
+        <button id="offroadToggle" type="button" aria-label="越野模式" aria-keyshortcuts="Z" aria-pressed="false" data-tip="开启越野模式 · Z" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 18 5-8 3 4 5-9 7 13ZM12.8 9l2.3 2 2.4-1.7M2 21h20"/></svg><span>越野</span>
+        </button>
+        <button id="recoverCar" type="button" aria-label="车辆脱困，返回公路" aria-keyshortcuts="0" data-tip="车辆脱困，返回公路 · 0" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.4 9.4 0 1 1 0 6M3 4v5h5M7 13l2-4h6l2 4v3H7zm0 0h10M8 16v1m8-1v1"/></svg><span>脱困</span>
+        </button>
+      </div>
+      <button data-tip="全校鸟瞰 · V" aria-keyshortcuts="V" aria-label="打开全校鸟瞰" id="view"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg></button>
+      <button id="freeFly" aria-label="无人机自由飞行" aria-pressed="false" data-tip="无人机自由飞行 · X"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="5.5" r="3.5"/><circle cx="18.5" cy="5.5" r="3.5"/><circle cx="5.5" cy="18.5" r="3.5"/><circle cx="18.5" cy="18.5" r="3.5"/><path d="M6 6l12 12M6 18 18 6"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
+      <button data-tip="地点导航 · M" aria-label="地点导航" id="map"><svg viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></svg></button>
+      <div id="flightGroup">
+        <button id="fly" aria-label="一键航拍大学城校区" data-tip="全校航拍 · H"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke-width="1.3"/></svg><span>航拍</span></button>
+        <button id="flightMenu" aria-controls="flightList" aria-expanded="false" aria-label="航拍选景"><svg viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>
+      </div>
+      <button id="weather" aria-controls="weatherList" aria-expanded="false" aria-label="天气与昼夜"><svg viewBox="0 0 24 24"><use href="#sunIcon"/></svg><span>天晴</span><svg class="caret" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>
+      <button id="fireworks" hidden aria-label="放烟花" aria-keyshortcuts="Y" data-tip="放烟花 · Y">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g id="fireworkIcon"><path d="M12 6V2m3.5 5.5 3-3M17 11h5M7 11H2m6.5-3.5-3-3M12 10c-4 2-6 6-6 10m6-10c4 2 6 6 6 10m-6-6v8"/><path d="m3 15-.4.4M21 15l.4.4M9 3l-.1-.3M15 3l.1-.3"/></g></svg>
+      </button>
+      <button id="soundToggle" role="switch" aria-checked="true" aria-label="游戏声音" aria-keyshortcuts="U" data-tip="全部静音 · U">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg>
+      </button>
+      <button data-tip="全屏" aria-label="全屏" id="full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+      <button id="settingsBtn" aria-label="设置中心" data-tip="设置与车库 · K"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.7 2.5 2.2 1.3 2.6-.6 2 3.5-1.8 1.9v2.8l1.8 1.9-2 3.5-2.6-.6-2.2 1.3L14 22h-4l-.7-2.5-2.2-1.3-2.6.6-2-3.5 1.8-1.9v-2.8L2.5 8.7l2-3.5 2.6.6 2.2-1.3Z"/></svg></button>
+      </div>
+      <button id="walkGate" data-icon="reset"><span></span></button>
+      <button data-tip="拍照保存 · P" aria-label="拍照保存" id="photo"><svg viewBox="0 0 24 24"><path d="M3.8 6.8h3.4l2.1-3.2h5.4l2.1 3.2h3.4q1.8 0 1.8 2v9.4q0 2-1.8 2H3.8Q2 20.2 2 18.2V8.8q0-2 1.8-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <button id="school" data-icon="overview" data-tip="全校鸟瞰 · G" aria-keyshortcuts="G" aria-label="全校鸟瞰"><span>全校鸟瞰</span></button>
+    </nav>
+    <section id="flightList" class="sky-panel" aria-label="航拍选景" hidden>
+      <div class="sky-heading">大学城校区航拍<small>GDUT</small></div>
+      <div class="flight-tours" role="group" aria-label="选择影片">
+        <button data-tour="long" aria-pressed="true" aria-controls="chapters">一镜到底</button>
+        <button data-tour="short" aria-pressed="false" aria-controls="chapters">航拍短片</button>
+        <button data-tour="promo" aria-pressed="false" aria-controls="chapters">广工宣传片</button>
+        <button data-tour="scenic" aria-pressed="false" aria-controls="chapters">舒缓航拍</button>
+        <button data-tour="landmark" aria-pressed="false" aria-controls="chapters">地标航拍</button>
+      </div>
+      <button id="playAll"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg>从头巡游</span><time></time></button>
+      <div id="chapters"></div>
+    </section>
+    <section id="weatherList" class="sky-panel" aria-label="天气与昼夜" hidden>
+      <div class="sky-heading">天气<kbd>T</kbd></div>
+      <div class="weather-options" role="group" aria-label="天气">
+        <button data-weather="clear"><svg viewBox="0 0 24 24"><g id="sunIcon"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg>天晴</button>
+        <button data-weather="rain"><svg viewBox="0 0 24 24"><g id="rainIcon"><path d="M6 15a4.5 4.5 0 0 1-.6-9A6.5 6.5 0 0 1 18 8a3.6 3.6 0 0 1 .6 7M10 13l-2 4m7-4-2 4m-4 3-1 2m7-2-1 2"/></g></svg>下雨</button>
+        <button data-weather="snow"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="snowIcon"><path d="M12 1v22M8.8 3.5 12 6.6l3.2-3.1M8.8 20.5l3.2-3.1 3.2 3.1M2.5 6.5l19 11m-19 0 19-11M3 10l4.4-1.2-1.2-4.4M21 14l-4.4 1.2 1.2 4.4M3 14l4.4 1.2-1.2 4.4M21 10l-4.4-1.2 1.2-4.4"/></g></svg>小雪</button>
+        <button data-weather="heavySnow"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="heavySnowIcon"><path d="M5 14a4.2 4.2 0 0 1 .7-8.3A6.4 6.4 0 0 1 18 7a3.6 3.6 0 0 1 1 7"/><path d="M12 12v9m-4-6.8 8 4.6m-8 0 8-4.6"/><path stroke-width="2.6" d="M4 18.5h0m2.5 3.5h0M20 18.5h0M17.5 22h0"/></g></svg>大雪</button>
+        <button data-weather="sunset"><svg viewBox="0 0 24 24"><g id="sunsetIcon"><path d="M2 15h20M5 18h14m-11 3h8M6 15a6 6 0 0 1 12 0M12 2v3M4 6l2 2m14-2-2 2M1 11l2 .5m20-.5-2 .5"/></g></svg>晚霞</button>
+      </div>
+      <div class="sky-heading">昼夜<kbd>N</kbd></div>
+      <div class="weather-options" role="group" aria-label="昼夜">
+        <button id="day"><svg viewBox="0 0 24 24"><use href="#sunIcon"/></svg>白天</button>
+        <button id="night"><svg viewBox="0 0 24 24"><g id="moonIcon"><path d="M20.9 14.1A9.5 9.5 0 0 1 9.9 3.1a9.4 9.4 0 1 0 11 11Z"/><path d="M17.5 2.8v5.4M14.8 5.5h5.4"/></g></svg>夜晚</button>
+      </div>
+      <button id="noonRush" aria-pressed="false">12:00 下课潮 · 前往世界的十字路口</button>
+      <button id="nightShow" hidden aria-keyshortcuts="Y"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#fireworkIcon"/></svg><span>放烟花</span><kbd>Y</kbd></button>
+    </section>
+  </header>
+  <section id="flightDeck" aria-label="航拍控制" hidden>
+    <div class="flight-info"><div><span id="playingTour"></span><time></time></div><strong id="nowPlaying"></strong></div>
+    <div class="player">
+      <button id="prevShot" aria-label="上一景" title="上一景 · ←"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg></button>
+      <button id="pauseFlight" aria-label="暂停航拍" title="暂停或继续 · 空格"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+      <button id="nextShot" aria-label="下一景" title="下一景 · →"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+    </div>
+    <div class="flight-actions">
+      <button id="flightRate" title="切换播放速度" aria-label="播放速度 1 倍，点击切换">1×</button>
+      <button id="exportFlight" aria-label="导出视频" aria-haspopup="dialog" aria-controls="videoExport" title="导出 MP4 视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>导出视频</span></button>
+      <button id="exitFlight" title="退出航拍 · Esc">退出航拍</button>
+    </div>
+    <div class="scrubber"><input type="range" id="flightTime" aria-label="航拍进度" min="0" step=".1" value="0"><div class="flight-stops" aria-hidden="true"></div></div>
+  </section>
+  <div id="mapPicker">
+    <button id="byName">按名称</button><strong>点击地标导航</strong><button id="leavePicker">取消</button>
+  </div>
+  <div id="campusPins"><div id="labHint" aria-hidden="true" hidden></div></div>
+  <div id="atlasTools" role="group" aria-label="鸟瞰分区与操作">
+    <div id="atlasViews"></div>
+    <select id="atlasSelect" aria-label="选择鸟瞰分区"></select>
+    <button id="atlasPan" aria-pressed="false" title="切换拖动方式">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></svg>平移
+    </button>
+    <button id="atlasLabs" aria-haspopup="dialog" aria-controls="labs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg>学院与地点</button>
+    <div id="regionPlaces" role="group" aria-label="板块内的鸟瞰视角" hidden></div>
+  </div>
+  <button id="districtMap" hidden>东区楼栋导览</button>
+  <div id="transport">
+    <button id="rideBoost" aria-label="按住加速" title="按住加速">加速</button>
+    <button id="openRaid" aria-label="广工跑刀 · 逃离早八" data-tip="广工跑刀 · 逃离早八"><svg viewBox="0 0 24 24"><path d="M9 6V3h6v3M4 20V10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10zM8 20v-7h8v7M10 10h4"/></svg></button>
+    <button id="openRace" aria-label="广工竞速俱乐部" data-tip="广工竞速俱乐部 · 排行榜"><svg viewBox="0 0 24 24"><path d="M4 21V4Q8 2 13 4T21 4V15Q17 17 12 15T4 15"/><path fill="currentColor" stroke="none" d="M4 4h4v5H4m4 0h4v6H8m4-11h4v6h-4m4 0h5v5h-5"/></svg></button>
+    <button id="openGarage" data-tip="我的车库 · K" aria-label="我的车库"><svg viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13M6 21V10h12v11M6 14h12M6 18h12"/></svg></button>
+    <button id="bike" aria-label="骑单车" data-tip="骑单车 · B"><svg viewBox="0 0 26 24"><circle cx="5" cy="16" r="4"/><circle cx="21" cy="16" r="4"/><path d="m5 16 4-8 5 8H5m9 0 4-8H9L8 5m-2 0h5m10 11-4-12h4"/></svg><span>骑单车</span><kbd>B</kbd></button>
+    <button id="car" aria-label="驾驶奥迪 A5" data-tip="驾驶奥迪 A5 Sportback · F"><svg viewBox="0 0 24 24"><path d="M3 11 6 5h12l3 6v7H3ZM3 11h18M6 18v2m12-2v2M6 14h2m8 0h2"/></svg><span id="carName">开奥迪 A5</span><kbd>F</kbd></button>
+    <button id="inspect" data-tip="360° 展示 · O　右键拖动环绕" aria-label="360度展示"><svg viewBox="0 0 24 24"><path d="M8 7C4 7.7 1 9.6 1 12s4.9 5 11 5 11-2.2 11-5-3-4.3-7-5M8 14l4 3-4 3"/><circle cx="12" cy="8" r="2.6"/></svg><span>展示</span><kbd>O</kbd></button>
+    <button id="lens" data-tip="切换视角 · C" aria-label="切换视角" hidden><svg viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><kbd>C</kbd></button>
+    <button id="popupSwitch" type="button" aria-label="跳灯" aria-keyshortcuts="L" aria-pressed="false" data-tip="翻起并亮灯 · L" hidden>跳灯</button>
+    <button id="headlights" type="button" aria-label="车灯" aria-keyshortcuts="L" aria-pressed="false" data-tip="打开车灯 · L" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C25 5 25 19 12 19Q9 12 12 5ZM7 6 2 8m5 3-5 2m5 3-5 2"/></svg>
+    </button>
+    <button id="highBeam" type="button" aria-label="远光灯" aria-keyshortcuts="I" aria-pressed="false" data-tip="打开远光 · I" hidden>远光</button>
+    <button id="brake" aria-label="刹车" data-tip="按住刹车 · 空格" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 5q-6 7 0 14M20 5q6 7 0 14M12 9v4m0 2v.1"/></svg></button>
+    <button id="route" aria-label="选目的地" data-tip="选目的地 · R"><svg viewBox="0 0 24 24"><path d="M4 20 10 6l10-2-3 15-6-6Z"/></svg><span>带路</span><kbd>R</kbd></button>
+  </div>
+  <div id="compass" aria-label="镜头朝向">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="34" stroke="#ffffff85" stroke-width="3" stroke-dasharray="1 7.9"/>
+      <path fill="currentColor" d="M37 3h6l-3 5z"/>
+      <g id="needle">
+        <path fill="#ff705f" d="M40 18l7 22-7-3-7 3z"/>
+        <path fill="#eff4f6" d="M40 62l7-22-7 3-7-3z"/>
+        <text x="40" y="16" text-anchor="middle" fill="#ffdf88">N</text>
+      </g>
+    </svg>
+    <span id="heading"></span>
+  </div>
+  <div id="task" hidden></div>
+  <section id="stereo" aria-label="车载音乐" hidden>
+    <div class="musicBar">
+      <button id="musicPlay" aria-label="播放音乐" title="播放或暂停 · J">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="playIcon" d="M7 4v16l13-8Z"/><path class="pauseIcon" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+      <button id="musicMenu" aria-expanded="false" aria-controls="musicPanel" title="歌单和音量">
+        <span>车载音乐 <kbd>J</kbd></span><strong id="musicTitle" aria-live="polite"></strong>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <button id="musicPrev" aria-label="上一首" title="上一首 · ["><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg></button>
+      <button id="musicNext" aria-label="下一首" title="下一首 · ]"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+    </div>
+    <div id="musicPanel" hidden>
+      <label class="musicRow"><time id="musicTime">0:00</time><input id="musicSeek" type="range" min="0" max="1" step=".1" value="0" aria-label="音乐进度" disabled><time id="musicEnd">0:00</time></label>
+      <label class="musicRow">音量<input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="音乐音量"><output for="musicVolume">40%</output></label>
+      <div id="musicList" role="group" aria-label="车载歌单"></div>
+      <button id="musicAdd" title="多选会替换当前的本地歌单，文件仅在本机播放"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>选择本地音乐</button>
+      <input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.ogg,.flac,.wav" multiple hidden>
+    </div>
+  </section>
+  <div id="speed" hidden>
+    <strong>0</strong><span>KM/H</span><b id="gear">P</b><small id="speedModel"></small>
+    <svg viewBox="0 0 160 130"><path pathLength="100" d="M22 115A68 68 0 1 1 138 115"/><path id="speedArc" pathLength="100" d="M22 115A68 68 0 1 1 138 115"/></svg>
+    <div id="speedGears" role="group" aria-label="前进挡，单位为公里每小时" hidden>
+      <button id="carHorn" type="button" aria-label="汽车喇叭，按住持续鸣笛" title="按住鸣笛 · Q" aria-keyshortcuts="Q" hidden>
+        <kbd>Q</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h5l7-5v12l-7-4H3zM8 11v3m-5 0a2.6 2.6 0 1 0 3 0M18 9q3 3 0 6m3-9q5 6 0 12"/></svg>
+      </button>
+      <button id="bikeBell" type="button" aria-label="按车铃" title="按车铃 · Q" aria-keyshortcuts="Q" hidden>
+        <kbd>Q</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14l-1.5-3V9a5.5 5.5 0 0 0-11 0v4L5 16Zm5 3a2.2 2.2 0 0 0 4 0M4.5 3.5Q2 6 2 9m17.5-5.5Q22 6 22 9"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="spot">
+    <div class="miniFrame">
+      <button id="mini" aria-label="打开地点导航"><canvas width="320" height="320" id="radar"></canvas></button>
+      <button id="resizeMini" aria-expanded="false" aria-controls="mini" aria-label="放大小地图" title="放大小地图">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      </button>
+    </div>
+    <div class="caption"><div class="campus"><svg viewBox="0 0 24 24"><path d="M12 22s8-8.6 8-13A8 8 0 0 0 4 9c0 4.4 8 13 8 13Z"/><circle cx="12" cy="9" r="2.8"/></svg><span id="area">东区生活区 · 5F</span></div><h2><span id="location">东八 · 532</span></h2></div>
+  </div>
+  <div id="guide">
+    <span><i>
+      <button data-move="KeyW" aria-label="前进" title="前进（W 或 ↑）">W</button>
+      <button data-move="KeyA" aria-label="左移" title="左移（A 或 ←）">A</button>
+      <button data-move="KeyS" aria-label="后退" title="后退（S 或 ↓）">S</button>
+      <button data-move="KeyD" aria-label="右移" title="右移（D 或 →）">D</button>
+    </i><em id="movementLabel">按住移动</em></span>
+    <button id="run" aria-pressed="false" title="点击切换奔跑"><kbd>Shift</kbd><em id="shiftLabel">奔跑</em></button>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="7"/><path d="M12 5v5"/></svg>拖动视角</span>
+    <button id="use"><kbd>E</kbd>交互</button>
+    <button id="navKey"><kbd>M</kbd>地点</button>
+  </div>
+  <div id="orbitGuide"><span>拖动旋转　滚轮缩放</span></div>
+  <div id="roomTools" role="group" aria-label="寝室" hidden>
+    <button id="roomLight" aria-label="寝室灯" aria-keyshortcuts="L" title="开关寝室灯 · L">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17v-1c0-2-4-3.3-4-7a7 7 0 0 1 14 0c0 3.7-4 5-4 7v1zM10 20h4m-3 2h2"/></svg>
+      <span>关灯</span><kbd>L</kbd>
+    </button>
+    <button id="bedAction" aria-keyshortcuts="Z" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5v14m0-4h20v4m0-4v-2c0-2-1-4-4-4h-7v6"/><circle cx="6.5" cy="10.5" r="2"/></svg>
+      <span>上床睡觉</span><kbd>Z</kbd>
+    </button>
+    <button id="bedView" aria-keyshortcuts="C" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      切换视角<kbd>C</kbd>
+    </button>
+  </div>
+  <button id="act" hidden><kbd>E</kbd><span></span></button>
+  <div id="hoopsMoves" role="group" aria-label="持球动作" hidden>
+    <button id="windmill" data-move-kind="dunk" aria-keyshortcuts="1" aria-label="罚球线大风车扣篮" title="罚球线起跳 · 大风车扣篮">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="5" r="3"/><path d="M11 3a8 8 0 1 0 7 13m-5-5h9m-8 0 1.5 7h4l1.5-7M4 16l-2 3m6-1-2 4"/></svg>
+      大风车<kbd>1</kbd>
+    </button>
+    <button id="crossover" data-move-kind="cross" aria-keyshortcuts="2" title="变向运球晃倒球友，保留球权">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="3"/><path d="M10 19l10-8H5l9-8m-6 0h6v6"/></svg>
+      晃倒<kbd>2</kbd>
+    </button>
+    <button id="betweenLegs" data-move-kind="between" aria-keyshortcuts="3" aria-label="体前变向过人，胯下换手扣篮" title="体前变向过人 · 胯下换手扣篮">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m12 8-2 5-6 7m6-7 8-3 2 5M3 13l2-5h7l5-2"/><circle cx="13" cy="18" r="3"/></svg>
+      胯下<kbd>3</kbd>
+    </button>
+    <button id="reverseDunk" data-move-kind="reverse" aria-keyshortcuts="4" aria-label="犹豫步过人，双手背扣" title="犹豫步过人 · 双手背扣">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16A9 9 0 0 1 19 6m-5 0h5V1M2 12h10m-9 0 1.5 8h5L11 12"/><circle cx="18" cy="15" r="3"/></svg>
+      背扣<kbd>4</kbd>
+    </button>
+    <button id="spinDunk" data-move-kind="spin" aria-keyshortcuts="5" aria-label="背后换手过人，360 度转身扣篮" title="背后换手过人 · 360° 转身扣篮">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="4"/><path d="M5 8c-2 1-3 2-3 4 0 3 4 5 10 5s10-2 10-5c0-2-1-3-3-4m-9 6 3 3-3 3"/></svg>
+      360°<kbd>5</kbd>
+    </button>
+  </div>
+  <div id="stick" role="group" aria-label="移动摇杆"><div></div></div>
+  <div id="flightVertical" role="group" aria-label="无人机镜头和升降">
+    <button id="flightSteady" hidden aria-pressed="false" title="锁定水平，消除飞行倾斜">增稳</button>
+    <button id="flightZoom" hidden title="切换镜头倍率，滚轮或双指可连续变焦">1×</button>
+    <button id="flightAscend" aria-label="上升" title="上升">↑</button>
+    <button id="flightDescend" aria-label="下降" title="下降">↓</button>
+    <button id="flightBoost" aria-label="按住加速飞行" title="按住加速飞行">加速</button>
+  </div>
+  <span id="crossingPin" class="entrance" hidden></span>
+  <div id="flightReadout" hidden>
+    <div id="flightViews" role="group" aria-label="无人机视角" aria-keyshortcuts="C" title="切换飞行视角 · C">
+      <button id="flightFollow" aria-pressed="true" aria-label="跟拍"><span id="flightMode">跟拍</span></button>
+      <button id="flightLens" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V5h4m12 0h4v4m0 6v4h-4M6 19H2v-4"/><circle cx="12" cy="12" r="4"/></svg>
+        第一视角
+      </button>
+      <kbd aria-hidden="true">C</kbd>
+    </div>
+    <div id="flightGears" role="group" aria-label="无人机速度挡位"></div>
+    <span>高度 <b id="flightHeight">0.0</b> m</span>
+    <span>速度 <b id="flightSpeed">0.0</b> m/s</span>
+  </div>
+  <div id="flightHelp" hidden>
+    <span>WASD 移动</span><span>拖动转向</span><span id="flightZoomHint">滚轮调距</span>
+    <span>空格 / Q 升降</span><span>Shift 加速</span><span>X 着陆</span>
+  </div>
+  <div id="showControls" hidden>
+    <span id="showName"></span>
+    <button id="spin"></button>
+    <button id="showPopups" aria-pressed="false" aria-keyshortcuts="L" title="开关跳灯 · L" hidden>跳灯</button>
+    <button id="capture" title="保存照片 · P">拍照</button>
+    <button id="endShow" title="退出展示 · Esc">退出</button>
+  </div>
+  <aside id="firstWalk" aria-label="校园初游" hidden>
+    <div class="walkInfo" aria-live="polite" aria-atomic="true">
+      <div class="walkRoute">校园初游 <span id="walkLine" aria-hidden="true"></span><span id="walkCount"></span></div>
+      <h2 id="walkTitle"></h2>
+      <p id="walkText"></p>
+    </div>
+    <div class="walkSteps">
+      <button id="walkSkip">跳过引导</button>
+      <button id="walkBack" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button id="walkNext">下一步</button>
+    </div>
+  </aside>
+  <output id="toast"></output>
+</div>
+<dialog id="landmarkPreview" aria-labelledby="previewName" aria-describedby="previewQuestion">
+  <button id="previewBack" aria-keyshortcuts="Escape">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回地图
+  </button>
+  <button id="previewSpin" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="M6 4l13 8-13 8Z"/></svg>
+    <span>暂停环绕</span>
+  </button>
+  <div id="previewPrompt" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    <div><h2 id="previewName"></h2><p id="previewQuestion">要在这里落地吗？</p></div>
+    <button id="previewLand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>在此落地
+    </button>
+  </div>
+</dialog>
+<section id="diveHud" aria-label="北田径场精准空降" hidden>
+  <div class="diveTitle">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="6"/><path d="M18 1v9m0 16v9M1 18h9m16 0h9"/></svg>
+    <div><strong>北田径场</strong><span id="divePhase" aria-live="polite"></span></div>
+  </div>
+  <button id="diveQuit" aria-keyshortcuts="Escape">退出 <kbd>Esc</kbd></button>
+  <div id="diveAlt">
+    <i></i><span>高度</span><div><b id="diveHeight"></b> m</div>
+    <span id="diveSpeedName">航速</span><div><b id="diveSpeed"></b> m/s</div>
+  </div>
+  <div id="diveNav">
+    <svg viewBox="-56 -56 112 112" aria-hidden="true">
+      <circle r="51" fill="#102a40" fill-opacity=".67" stroke-opacity=".8"/>
+      <path d="M0-51v9m0 84v9M-51 0h9m84 0h9" stroke-width="2"/>
+      <circle r="32" stroke-dasharray="1 5" opacity=".66"/>
+      <circle r="17" stroke="#ffda76" opacity=".7"/>
+      <g id="diveBearing" fill="#ffda76" stroke="#102a40" stroke-width="1.2"><path d="M0-53l6 11-6-2-6 2Z"/></g>
+      <circle id="diveDot" r="6" fill="#ffda76" stroke="#102a40"/>
+      <path d="M-5 6 0-6 5 6 0 4Z" fill="white" stroke="#102a40" stroke-width="1"/>
+    </svg>
+    <span>距靶心</span> <b id="diveRange"></b> m
+  </div>
+  <div id="divePin" aria-hidden="true"><span>北田径场</span><i></i></div>
+  <div id="diveActions">
+    <div id="diveRoute"><i></i>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 14q5 2 0 4l-8 1-7 11h-3l3-11-8-1-3 4H0l1-6-1-6h2l3 4 8-1-3-11h3l7 11Z"/></svg>
+    </div>
+    <span id="diveCue"></span>
+    <button id="diveAction"><kbd></kbd><strong></strong></button>
+    <div class="diveHelp"><span>WASD 调整方向</span><span>拖动转向</span><span>Shift 加速下降</span></div>
+  </div>
+  <button id="diveBoost">加速</button>
+</section>
+<aside id="diveScore" hidden aria-label="空降成绩">
+  <div role="status"><strong></strong><span></span></div>
+  <button id="diveRetry">再跳一次</button><button id="diveDone" aria-label="关闭成绩">×</button>
+</aside>
+<section id="raidHud" hidden aria-label="跑刀状态">
+  <canvas id="raidRadar" width="320" height="260" aria-label="北朝上，黄箱、红色巡逻、绿色撤离"></canvas>
+  <div class="raidPanel">
+    <div class="raidLine"><b id="raidTime"></b><button id="raidBag"></button><button id="raidPause">暂停</button></div>
+    <div class="raidMeter"><i id="raidEnergy"></i></div>
+    <button id="raidTarget"><span id="raidArrow">↑</span><span id="raidRoute"></span> ⇄</button>
+    <div id="raidAlert"></div>
+    <progress id="raidProgress" max="1" hidden></progress>
+  </div>
+  <output id="raidFind" hidden></output>
+</section>
+<dialog id="raidDialog" aria-labelledby="raidTitle">
+  <div class="raidCover">
+    <small>GDUT　 /　 校园搜撤　 01</small>
+    <h2 id="raidTitle">逃离早八</h2>
+    <p id="raidSubtitle"></p>
+  </div>
+  <div class="raidContents">
+    <label id="raidEntry">出发位置<select id="raidSpawn">
+      <option value="random">随机室内</option>
+      <option value="dorm">宿舍 · 东八 532</option>
+      <option value="classroom">教室 · 教六 101</option>
+      <option value="library">图书馆 · 二楼北自习区</option>
+      <option value="lab">实验室 · 实四 201</option>
+      <option value="road">随机街道</option>
+    </select></label>
+    <div id="raidDetails"></div>
+    <div id="raidStats"></div>
+    <details id="raidVault"><summary>我的仓库</summary><div></div></details>
+    <div class="raidLine"><button id="raidBack">返回漫游</button><button id="raidStart">空包出发</button></div>
+  </div>
+</dialog>
+<div id="raceHud" hidden>
+  <div><strong id="raceClock"></strong><span id="raceProgress"></span></div>
+  <div class="raceReadout"><b id="raceTurn"></b><span id="raceSplit"></span></div>
+  <button id="raceRestart">重跑</button>
+  <button id="raceQuit">退赛</button>
+</div>
+<dialog id="race" aria-labelledby="raceTitle">
+  <div class="raceHead">
+    <svg viewBox="0 0 36 30" aria-hidden="true"><path d="M3 28L9 3h24l-4 16H5"/><path fill="currentColor" stroke="none" d="M9 3h6l-2 8H7zm12 0h6l-2 8h-6zm-8 8h6l-2 8h-6zm12 0h6l-2 8h-6z"/></svg>
+    <h2 id="raceTitle">广工竞速俱乐部</h2>
+    <span id="raceStars"></span>
+    <button id="raceClose" aria-label="关闭竞速俱乐部">×</button>
+  </div>
+  <div class="raceLayout">
+    <div id="raceTracks" role="group" aria-label="选择赛道"></div>
+    <div class="raceBody">
+    <section class="raceHero">
+      <svg id="raceMap" viewBox="0 0 300 180" aria-label="赛道预览，金色圆点为起点" role="img"></svg>
+      <div><small id="raceType"></small>
+        <h3 id="raceTrack"></h3>
+        <span id="raceSpecs"></span>
+        <p id="raceRoute"></p>
+      </div>
+    </section>
+    <section id="raceResult" hidden>
+      <strong id="raceScore"></strong><span id="raceRecord"></span>
+      <div id="raceSectors"></div>
+      <p id="uploadState" role="status"></p>
+      <button id="racePoster">保存成绩海报</button>
+      <button id="raceShare">分享成绩</button>
+      <button id="retryFinish" hidden>重新提交</button>
+    </section>
+    <div class="raceRow">
+      <label>参赛昵称<input id="raceName" maxlength="12" autocomplete="off"></label>
+      <label id="raceCarField">参赛车辆<select id="raceCar"></select></label>
+      <label id="raceBikeField" hidden>单车点名倒计时<select id="raceDeadline">
+        <option value="90">90 秒 · 从容不迫</option><option value="60" selected>60 秒 · 极限早八</option><option value="45">45 秒 · 老师点名了</option>
+      </select></label>
+    </div>
+    <div class="raceRow racePersonal">
+      <span id="raceBest"></span>
+      <label><input id="raceGhost" type="checkbox"><span id="ghostLabel">挑战最佳幽灵</span></label>
+    </div>
+    <div id="raceTargets"></div>
+    <button id="raceGo">开始计时赛</button>
+    <p id="raceRules"></p>
+    <p id="raceFeedback" role="status"></p>
+    <input id="raceCopy" readonly hidden aria-label="分享内容">
+    <div class="raceRow raceBar">
+      <button id="publicRace" aria-pressed="true">全校排行榜</button>
+      <button id="friendRace" aria-pressed="false">好友挑战赛</button>
+      <button id="raceRefresh">刷新</button>
+    </div>
+    <section id="createRace" hidden>
+      <div class="raceRow">
+        <label>比赛名称<input id="raceRoomName" maxlength="24" placeholder="例如 东八 532 杯"></label>
+        <label>挑战时限<select id="raceHours"><option value="1">1 小时</option><option value="24" selected>24 小时</option><option value="72">3 天</option><option value="168">7 天</option></select></label>
+      </div>
+      <p>创建后锁定当前赛道。好友在截止前各自参赛，每人取最快成绩。</p>
+      <button id="raceCreate">创建好友赛</button>
+      <button id="raceRecent" hidden>返回上场好友赛</button>
+    </section>
+    <section id="roomDetails" hidden>
+      <strong id="roomLabel"></strong><p id="roomDeadline"></p>
+      <button id="inviteRace">复制邀请链接</button>
+      <button id="newRace">新建比赛</button>
+    </section>
+    <div id="raceFilters" class="raceRow">
+      <select id="racePeriod" aria-label="排名周期"><option value="all">总榜</option><option value="week">本周榜</option></select>
+      <select id="raceModel" aria-label="车型榜"><option value="">全部车型</option></select>
+    </div>
+    <p id="raceNetwork" role="status"></p>
+    <div id="raceRows"></div>
+    <div class="raceRow" id="racePages" hidden><button id="racePrev">上一页</button><span id="racePage"></span><button id="raceNext">下一页</button></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="fsaeQuiz" aria-labelledby="quizTitle">
+  <form method="dialog"><button aria-label="关闭答题">×</button></form>
+  <b>广工 FSAE　·　答对即解锁</b>
+  <h2 id="quizTitle">千山鸟飞绝，________？</h2>
+  <p>按广工校园梗接下句，选一个答案。</p>
+  <div id="quizChoices"></div>
+  <div id="quizFeedback" role="status"></div>
+</dialog>
+<dialog id="settings" aria-label="设置中心">
+  <div class="setbar">
+    <button id="leaveSet"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>返回校园</button>
+    <div class="setTabs"><button data-tab="garage">我的车库</button><button data-tab="prefs">游戏设置</button><button data-tab="departure">宿舍与出发</button><button data-tab="keys">操作指南</button><button data-tab="eggs">趣味彩蛋</button></div>
+    <small>GDUT　/　地球 ONLINE</small>
+  </div>
+  <section id="garage">
+    <div class="gallery">
+      <canvas id="studio" aria-label="拖动环绕载具，滚轮或双指缩放"></canvas>
+      <div class="garageTitle"><small id="garageIndex"></small><h2 id="modelName"></h2><div id="modelSeries"></div></div>
+      <button id="expandStudio" aria-label="全屏展示" title="全屏展示"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+      <div id="cabinTools" hidden>
+        <div class="tourBar">
+          <div class="tourGroup" role="group" aria-label="内饰视角">
+            <button data-tour="seated" title="拖动环视，滚轮或双指缩放，双击回正"><svg viewBox="0 0 24 24"><path d="M9 5c-4.2.5-7 2.1-7 4.2S6.5 14 12 14s10-2.2 10-4.8c0-2-2.8-3.7-7-4.2M8 10l4 4-4 4"/></svg>沉浸环视</button>
+            <button data-tour="free" title="WASD 移动，Q 下降，E 上升，右键拖动平移"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>自由探索</button>
+          </div>
+          <div class="tourGroup" role="group" aria-label="切换座位">
+            <button data-seat="driver">主驾</button>
+            <button data-seat="passenger">副驾</button>
+            <button data-seat="rear">后排</button>
+          </div>
+        </div>
+        <div id="cabinMotion" hidden>
+          <div class="tourGroup travelPad" role="group" aria-label="移动视点">
+            <button data-travel="KeyW" aria-label="向前" title="前进 · W"><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+            <button data-travel="KeyA" aria-label="向左" title="左移 · A"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button data-travel="KeyS" aria-label="向后" title="后退 · S"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+            <button data-travel="KeyD" aria-label="向右" title="右移 · D"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <div class="tourGroup liftPad" role="group" aria-label="调整视点高度">
+            <button data-travel="KeyE" title="升高 · E">升高</button>
+            <button data-travel="KeyQ" title="降低 · Q">降低</button>
+          </div>
+        </div>
+      </div>
+      <div class="angles"><button id="turntable">自动环绕</button><button id="studioPopups" aria-pressed="false" title="翻起或收起跳灯" hidden>跳灯</button><button data-angle="front">车头</button><button data-angle="nose" hidden>车鼻</button><button data-angle="side">侧面</button><button data-angle="rear">车尾</button><button data-angle="cab">内饰</button><button data-angle="home">复位</button></div>
+    </div>
+    <aside id="custom">
+      <div class="setRow" id="garageReturn">
+        <output id="returnStatus" role="status"></output>
+        <button type="button" id="recallVehicle" aria-describedby="returnStatus" disabled>回收车辆</button>
+      </div>
+      <div id="finishBox">
+        <div class="setRow"><b>车身颜色</b><span id="finishName"></span></div>
+        <div id="chips"></div>
+        <div id="popupLights" class="setRow modelOption" role="group" aria-label="跳灯" hidden><b>跳灯</b><div id="lightModes"></div></div>
+        <div id="ae86Music" role="group" aria-label="AE86 车载音乐"></div>
+        <div id="cabinTrim" class="setRow modelOption" role="group" aria-label="内饰配色" hidden><b>内饰</b><div id="trimModes"></div></div>
+        <div class="setRow modelOption" role="group" aria-label="前翼选装" hidden><b>前翼</b><div id="frontWingModes"></div></div>
+      </div>
+      <div class="setRow"><b id="plateTitle">自定义车牌</b><button id="randomPlate">随机生成</button><button id="teamView" data-angle="team" hidden>冠军名单</button></div>
+      <div class="plateWell"><output id="platePreview"></output></div>
+      <div class="plateFields"><select id="province" aria-label="省份"></select><select id="city" aria-label="城市字母"></select><input id="plateNumber" aria-label="号码" autocomplete="off" spellcheck="false"></div>
+      <div id="plateType"><button>蓝牌</button><button>新能源绿牌</button></div>
+      <output id="garageNote" role="status"></output>
+      <div class="setRow"><button id="restoreModel">恢复默认</button><button id="saveModel">保存外观</button></div>
+      <button id="driveNow">保存并出发　→</button>
+    </aside>
+    <div class="fleet"><div id="models"></div><span>拖动环绕　·　滚轮缩放</span></div>
+  </section>
+  <section id="prefs" hidden>
+    <h2>游戏设置</h2>
+    <label>画面精度<select id="quality"><option value="0.7">流畅</option><option value="1" selected>标准</option><option value="1.25">高清</option></select></label>
+    <p id="qualityTip"></p>
+    <label>视角灵敏度<input type="range" id="sensitivity" min=".4" max="2" step=".1" value="1"></label>
+    <label>游戏声音<input type="checkbox" id="soundEnabled" checked></label>
+    <label>车辆音量<input type="range" id="engineVolume" min="0" max="100" step="5" value="65"></label>
+    <label>无人机音量<input type="range" id="droneVolume" min="0" max="100" step="5" value="45"></label>
+    <label>界面大小<select id="hudScale"><option value=".85">紧凑</option><option value="1" selected>标准</option><option value="1.1">放大</option></select></label>
+    <label>小地图<input type="checkbox" id="showMini" checked></label>
+    <label>地图缩放<select id="miniZoom"><option value=".75">更广</option><option value="1" selected>标准</option><option value="1.5">近景</option></select></label>
+    <label>操作提示<select id="hints"><option value="auto">5 秒后隐藏</option><option value="always">常显</option><option value="off">关闭</option></select></label>
+    <label>天气<select id="climate"><option value="clear">晴天</option><option value="rain">雨天</option><option value="snow">小雪</option><option value="heavySnow">大雪</option><option value="sunset">晚霞</option></select></label>
+    <label>时间<select id="timeOfDay"><option value="day">白天</option><option value="night">夜晚</option></select></label>
+    <output id="prefNote"></output>
+  </section>
+  <section id="keys" hidden>
+    <h2>操作指南</h2>
+    <button id="replayWalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>重播新手引导</button>
+    <p class="touchHelp">左手推摇杆移动，右手拖动转向。推满摇杆奔跑，点金色按钮交互。鸟瞰时双指缩放，点「平移」再拖动可移动地图。</p>
+    <p class="touchHelp">驾车时按住刹车减速，按住喇叭持续鸣笛。无人机用箭头升降，按住「加速」提速，双指调整镜头。</p>
+  </section>
+  <section id="departure" hidden aria-label="宿舍与出发">
+    <h2>我的宿舍</h2>
+    <div class="homeFields">
+      <label>楼栋<select id="homeBuilding"></select></label>
+      <label>楼层<select id="homeFloor"></select></label>
+      <label>房间号<select id="homeRoom"></select></label>
+    </div>
+    <p id="homeHint"></p>
+    <button id="goHome">回到我的宿舍</button>
+    <h2>默认出发点</h2>
+    <label>进入校园时<select id="startMode">
+      <option value="home">从我的宿舍出发</option>
+      <option value="preset">从指定地点出发</option>
+      <option value="pin" disabled>从收藏的位置出发</option>
+      <option value="resume">继续上次的步行位置</option>
+    </select></label>
+    <label id="presetField" hidden>指定地点<select id="startPreset"></select></label>
+    <p id="startHint"></p>
+    <button id="pinStart">将当前位置设为出发点</button>
+    <button id="resetStart">恢复默认</button>
+    <p id="startStatus" role="status">更改会自动保存在本机，开场时仍可临时选择其他地点。</p>
+  </section>
+  <section id="eggs" hidden aria-label="趣味彩蛋">
+    <button id="raceEgg" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 36 30" aria-hidden="true"><path d="M3 28L9 3h24l-4 16H5"/><path fill="currentColor" stroke="none" d="M9 3h6l-2 8H7zm12 0h6l-2 8h-6zm-8 8h6l-2 8h-6zm12 0h6l-2 8h-6z"/></svg>
+      <strong>广工竞速俱乐部</strong><span>汽车竞速 · 地标自由赛 · 单车挑战「生死早八」</span><b>选赛道 →</b>
+    </button>
+    <section id="emblemHunt" aria-labelledby="emblemTitle" tabindex="-1">
+      <div class="emblemIntro">
+        <span class="goldSeal" aria-hidden="true"></span>
+        <div>
+          <h2 id="emblemTitle">隐藏校徽 <output id="emblemCount"></output></h2>
+          <p id="emblemGoal"></p>
+          <small id="emblemSave"></small>
+          <button id="quizStart" type="button" aria-haspopup="dialog">或答一题解锁 →</button>
+        </div>
+      </div>
+      <div class="emblemBook">
+        <div id="campusMedals" aria-label="六校区校徽进度"></div>
+        <div id="emblemSlots" role="group" aria-label="选择一枚校徽查看线索"></div>
+        <p aria-live="polite" aria-atomic="true"><b id="emblemLabel"></b><span id="emblemHint"></span></p>
+        <small>步行、骑单车或开车时，在同一楼层靠近校徽就会自动收集。</small>
+      </div>
+      <button id="emblemGarage" type="button" aria-controls="garage">
+        <svg viewBox="0 0 332 104" aria-hidden="true" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="silverNose" x2=".2" y2="1">
+              <stop stop-color="#f8feff"/><stop offset=".48" stop-color="#bbc7d6"/><stop offset=".65" stop-color="#f4fbff"/><stop offset="1" stop-color="#8495a7"/>
+            </linearGradient>
+            <g id="emblemTyre" fill="#0d1420">
+              <circle r="25" stroke="#475767"/><circle r="21" stroke="#e4c184" stroke-width="2" stroke-dasharray="19 9 4 34"/>
+              <circle r="15" stroke="#63717d" stroke-width="2.5"/><circle r="11" stroke="#bac6cc" stroke-width="1.8" stroke-dasharray="2 4.9"/>
+              <circle r="4" fill="#728697"/>
+            </g>
+          </defs>
+          <ellipse fill="#05121e" cx="166" cy="97" rx="158" ry="5"/>
+          <path d="M189 60l13-50q3-8 6 0l14 48m-14-48 45 56M102 56l16-26m34 23-6-18" stroke="#738598" stroke-width="4"/>
+          <path d="M250 66 270 29m17 43-9-44" stroke="#0d1420" stroke-width="8"/>
+          <path fill="#101722" d="M2 59Q56 21 133 22q2 25 17 25h84l36 13 37 20-74 12H18V72Z"/>
+          <path fill="url(#silverNose)" d="M2 59Q51 22 133 22l2 21Q79 27 2 59"/>
+          <path fill="#48cbe1" d="M2 59Q92 18 163 59l-1 4Q99 25 2 62M139 72q31 18 95-21l-8 10q-48 30-87 16"/>
+          <path fill="#193548" stroke="#708595" d="M146 90q40-2 68-31t44-12l-6 39Z"/>
+          <path fill="#151f2a" stroke="#748697" d="M15 77l69-8v17l-69 5Zm229-67 85-4-10 45-61 2Z"/>
+          <path d="M246 10l82-3-3 12-72 16Z" fill="url(#silverNose)"/>
+          <path d="M253 35q36-7 53-27h22l-5 18-69 12ZM16 84l29-9 12-1-41 13Z" fill="#44c3e0"/>
+          <path d="M15 92h63m48-1h114" stroke="#7c95a5" stroke-width="3"/>
+          <g fill="#fff" font-weight="bold" font-family="Arial,sans-serif">
+            <text x="284" y="47" font-size="16">E59</text>
+            <text x="216" y="75" font-size="11" font-style="italic">NTN</text>
+            <text x="69" y="38" font-size="6" fill="#a22e36" transform="rotate(-9 69 38)">广东工业大学</text>
+          </g>
+          <use href="#emblemTyre" x="112" y="73"/><use href="#emblemTyre" x="282" y="73"/>
+        </svg>
+        <span id="emblemDrive"></span>
+      </button>
+    </section>
+    <div class="eggBasket">
+    <svg class="eggCourt" viewBox="-600 -300 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <g id="eggCourtEnd">
+        <path d="M-600-255h82a275 275 0 0 1 0 510h-82M-600-96h225V96h-225"/>
+        <path d="M-375-71a71 71 0 0 1 0 142M-546-49a49 49 0 0 1 0 98M-555-25v50"/>
+        <path d="M-375-71a71 71 0 0 0 0 142" stroke-dasharray="8 10"/>
+        <circle cx="-543" r="9"/>
+      </g>
+      <use href="#eggCourtEnd" transform="scale(-1 1)"/>
+      <path d="M0-300v99M0 229v71"/>
+    </svg>
+    <button type="button" id="eggBall" aria-labelledby="eggHint" aria-keyshortcuts="Space Enter">
+      <svg viewBox="-120 -120 240 240" aria-hidden="true">
+        <defs>
+          <radialGradient id="eggLeather" cx="31%" cy="23%" r="79%">
+            <stop stop-color="#ffcf78"/><stop offset=".29" stop-color="#ff9c36"/>
+            <stop offset=".56" stop-color="#ed7224"/><stop offset=".8" stop-color="#aa3713"/>
+            <stop offset=".96" stop-color="#5d231b"/><stop offset="1" stop-color="#ca5824"/>
+          </radialGradient>
+          <pattern id="eggGrain" width="4" height="7" patternUnits="userSpaceOnUse">
+            <path d="M1 1h.1m1.9 3.5h.1" stroke="#fff3d5" stroke-width="2.6" opacity=".25"/>
+            <path d="M1 1.6h.1M3 5.1h.1" stroke="#5f200c" stroke-width="2.8" opacity=".35"/>
+          </pattern>
+          <clipPath id="eggEdge"><circle r="98"/></clipPath>
+          <path id="eggSeams" d="M-100 0Q-16-26 100 0M0-100Q-48 0 0 100M-63-79C-86-33-86 25-63 79M60-82C-9-45-4 51 60 82"/>
+        </defs>
+        <g class="eggLeather" clip-path="url(#eggEdge)">
+          <circle r="98" fill="url(#eggLeather)"/>
+          <circle r="98" fill="url(#eggGrain)"/>
+          <g transform="rotate(27)" stroke-width="5">
+            <use href="#eggSeams" stroke="#ffd380" opacity=".45" y="1.5"/>
+            <use href="#eggSeams" stroke="#301918"/>
+          </g>
+        </g>
+        <circle r="114" stroke="#fff3d5" opacity=".18" stroke-width="1"/>
+        <circle id="eggProgress" r="114" stroke="#ffb33e" stroke-width="4" transform="rotate(-90)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </svg>
+    </button>
+    <output id="eggHint">长按篮球 2.5 秒</output>
+    </div>
+    <button id="diveStart" type="button" aria-label="高空跳伞 · 北田径场精准降落，开始挑战">
+      <svg viewBox="0 0 300 250" aria-hidden="true">
+        <defs>
+          <linearGradient id="sailRed" x2=".3" y2="1"><stop stop-color="#ff9882"/><stop offset=".45" stop-color="#f43846"/><stop offset="1" stop-color="#9a1236"/></linearGradient>
+          <linearGradient id="sailWhite" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bad7ea"/></linearGradient>
+        </defs>
+        <g transform="rotate(-11 150 135)">
+          <g stroke="#e1effe" opacity=".85" stroke-width="1.3">
+            <path d="M22 110l113 59L64 80l71 89-26-104m166 45-113 59 71-89-71 89 26-104"/>
+            <path d="M22 110l113 59 6 28m134-87-113 59-6 28" stroke-width="3"/>
+          </g>
+          <path fill="#991d41" d="M22 110C38 4 255 14 275 110Q149 80 22 110"/>
+          <path fill="url(#sailRed)" d="M18 115Q27 42 79 40Q102 22 132 27Q148 21 165 27Q195 22 218 40Q271 42 279 115Q258 100 237 102Q212 82 188 88Q150 76 109 88Q85 82 60 102Q39 100 18 115"/>
+          <path fill="url(#sailWhite)" d="M79 40Q54 60 45 104L60 102Q71 93 92 89Q96 48 115 27Q95 27 79 40M218 40Q244 60 252 104L237 102Q224 92 205 89Q201 48 182 27Q202 27 218 40"/>
+          <path d="M132 27Q112 48 109 88M165 27Q184 48 188 88" stroke="#990833" opacity=".24"/>
+          <text x="149" y="67" fill="white" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="22">GDUT</text>
+          <circle cx="149" cy="180" r="8" fill="#fff5db"/>
+          <path d="M142 198l-4 23m14-23 6 22" stroke="#112d46" stroke-width="9"/>
+          <path d="M146 192l-12-8-3-14m20 22 11-10 4-14" stroke="#fff" stroke-width="6"/>
+          <rect x="139" y="187" width="19" height="20" rx="5" fill="#ffda76"/>
+        </g>
+      </svg>
+      <strong>高空跳伞</strong>
+      <span>北田径场 · 精准降落</span>
+      <b>开始挑战 <span aria-hidden="true">→</span></b>
+    </button>
+    <img id="eggArt" src="./src/eggChick.png" alt="" hidden>
+    <button id="ufoStart" type="button" aria-label="图书馆 UFO · 前往晴夜广场触发">
+      <svg viewBox="0 0 320 235" aria-hidden="true">
+        <defs>
+          <linearGradient id="ufoRay" x2="0" y2="1"><stop stop-color="#99ffff" stop-opacity=".85"/><stop offset="1" stop-color="#47aefc" stop-opacity="0"/></linearGradient>
+          <linearGradient id="ufoMetal" x2=".3" y2="1"><stop stop-color="#f1fcff"/><stop offset=".43" stop-color="#7395ac"/><stop offset=".6" stop-color="#1e344e"/><stop offset="1" stop-color="#487795"/></linearGradient>
+          <radialGradient id="ufoGlass" cx=".35" cy=".25" r=".8"><stop stop-color="#abffff"/><stop offset=".45" stop-color="#2983a7"/><stop offset="1" stop-color="#0b203b"/></radialGradient>
+        </defs>
+        <path fill="url(#ufoRay)" d="M138 126h44l63 105H74Z"/>
+        <ellipse cx="160" cy="214" rx="69" ry="8" fill="#7beeff" opacity=".13"/>
+        <g transform="rotate(-7 160 101)">
+          <ellipse cx="160" cy="103" rx="129" ry="40" fill="url(#ufoMetal)"/>
+          <ellipse cx="160" cy="88" rx="61" ry="45" fill="url(#ufoGlass)"/>
+          <ellipse cx="160" cy="104" rx="129" ry="28" fill="url(#ufoMetal)"/>
+          <path d="M32 106q126 53 256 0" stroke="#8bffff" stroke-width="5" stroke-dasharray="9 12"/>
+          <ellipse cx="160" cy="139" rx="41" ry="8" fill="#061b35" stroke="#5aeaff" stroke-width="3"/>
+          <ellipse cx="160" cy="141" rx="28" ry="5" fill="#daffff"/>
+        </g>
+      </svg>
+      <strong>图书馆 UFO</strong><span id="ufoHint">晴夜 · 图书馆广场</span>
+      <b>前往目击　→</b><span id="ufoRecords"></span><span id="ufoBadges"></span>
+    </button>
+    <canvas id="eggSky" aria-label="彩蛋烟花" tabindex="-1" hidden></canvas>
+    <button id="stopEgg" type="button" aria-label="结束彩蛋" title="结束彩蛋" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </section>
+</dialog>
+<dialog id="videoExport" aria-labelledby="exportTitle">
+  <div class="title">
+    <div><div class="kicker" id="exportTour"></div><h2 id="exportTitle">导出视频</h2></div>
+    <button class="close" aria-label="关闭导出窗口"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <form id="videoSettings" novalidate>
+    <fieldset><legend>导出范围</legend>
+      <div class="video-choice">
+        <label><input type="radio" name="range" value="all" checked>完整影片</label>
+        <label><input type="radio" name="range" value="chapter">当前章节</label>
+        <label><input type="radio" name="range" value="custom">自定义</label>
+      </div>
+    </fieldset>
+    <div id="exportSpan"></div>
+    <div id="exportTimes" hidden>
+      <label>开始<input name="start" aria-label="开始时间" placeholder="00:00" autocomplete="off"></label>
+      <label>结束<input name="end" aria-label="结束时间" placeholder="00:00" autocomplete="off"></label>
+    </div>
+    <fieldset><legend>画面比例</legend>
+      <div class="video-choice">
+        <label><input type="radio" name="shape" value="wide" checked><i></i>横屏 16:9</label>
+        <label><input type="radio" name="shape" value="tall"><i></i>竖屏 9:16</label>
+      </div>
+    </fieldset>
+    <div class="video-quality">
+      <fieldset><legend>分辨率</legend>
+        <div class="video-choice">
+          <label><input type="radio" name="size" value="1080" checked>1080P</label>
+          <label><input type="radio" name="size" value="1440">2K</label>
+          <label><input type="radio" name="size" value="2160">4K</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>帧率</legend>
+        <div class="video-choice">
+          <label><input type="radio" name="fps" value="30">30 帧</label>
+          <label><input type="radio" name="fps" value="60" checked>60 帧</label>
+        </div>
+      </fieldset>
+    </div>
+    <label class="video-names"><input type="checkbox" name="names" checked>显示建筑名称</label>
+    <div class="video-summary"><span id="exportFormat"></span><strong id="exportDuration"></strong></div>
+    <p id="exportError" role="alert" hidden></p>
+    <button id="startExport" type="submit">导出 MP4</button>
+  </form>
+  <div id="videoStatus" hidden>
+    <div id="exportDetails"></div>
+    <progress id="exportProgress" aria-label="导出进度" max="1" value="0"></progress>
+    <div class="video-summary"><span id="exportEstimate"></span><strong id="exportPercent"></strong></div>
+    <a id="videoDownload" hidden>手动下载 MP4</a>
+    <button id="stopExport">取消导出</button>
+  </div>
+</dialog>
+<dialog id="labs" aria-labelledby="labsTitle">
+  <div class="title"><h2 id="labsTitle">学院与地点</h2><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <input id="labSearch" type="search" aria-label="搜索学院、楼栋或地点" placeholder="搜索学院、楼栋或地点" autocomplete="off">
+  <div id="labList"></div>
+  <p id="labEmpty" role="status" hidden>没找到匹配的学院、楼栋或地点</p>
+</dialog>
+<dialog id="adminLift" aria-labelledby="adminLiftTitle">
+  <div class="title">
+    <div><small>广东工业大学　/　行政楼</small><h2 id="adminLiftTitle">请选择楼层</h2></div>
+    <button class="close" type="button" aria-label="关闭电梯面板">×</button>
+  </div>
+  <div id="adminFloors"></div>
+  <details id="adminRooms" hidden>
+    <summary>查看各层房号与方位</summary>
+    <div class="room-list" tabindex="0" role="region" aria-label="行政楼房间目录">
+      <div>数字房号参考学校公开资料。字母编号、房间位置和陈设为游戏示意。</div>
+    </div>
+  </details>
+  <p>点击楼层或按数字键 1–8 乘梯</p>
+</dialog>
+<dialog id="places" aria-labelledby="placesTitle">
+  <div class="title"><div><div class="kicker">GDUT　/　CAMPUS</div><h2 id="placesTitle">地点导航</h2></div><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div id="routeTools">
+    <div class="routeChoices" role="group" aria-label="到达方式">
+      <button data-travel="jump">直接到达</button>
+      <button data-travel="route">沿路导航</button>
+      <button id="byMap"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>地图选点</button></div>
+    <input id="placeSearch" type="search" aria-label="搜索目的地" placeholder="搜索地点，如图书馆、一饭、南门" autocomplete="off">
+  </div>
+  <div class="area-tabs" role="group" aria-label="搜索范围">
+    <button data-area="campus">全校</button>
+    <button data-area="east">东区生活区</button>
+    <button data-area="library">图书馆</button>
+  </div>
+  <button id="eastAtlas" hidden>东区楼栋导览<span>查看地图 ↗</span></button>
+  <div id="placeCount" role="status"></div>
+  <div id="destinations"></div>
+  <button id="quickHome">回东八 532</button>
+  <div class="tip">选择地点即可到达。</div>
+</dialog>
+<dialog id="meal" aria-labelledby="stall">
+  <div class="title">
+    <div><div class="kicker">东区第一饭堂　/　取餐单</div><h2 id="stall"></h2></div>
+    <button class="close" aria-label="取消点餐"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="order">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="32" fill="#f5e9cb"/>
+      <path d="M14 32Q17 18 26 22Q39 12 48 32" fill="white" stroke="#b68961"/>
+      <path d="M24 30Q18 20 28 17L33 20L40 18Q47 20 41 30" fill="#70aa86"/>
+      <path d="M21 48h22M14 31Q16 48 32 48T50 31Z" fill="#39817e"/>
+      <path d="M30 29l20-16M36 30l17-12" stroke="#8d542c" stroke-width="3"/>
+    </svg>
+    <strong id="mealName"></strong><span id="amount"></span>
+  </div>
+  <div class="tip">游戏内模拟点餐，不会实际扣款。</div>
+  <button id="collect">确认取餐</button>
+</dialog>
+<dialog id="book">
+  <div class="title"><div class="kicker">地球online-广工　/　校园手记</div><button class="close" aria-label="合上手记"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <article></article>
+  <div class="pages"><button id="prev">← 上一页</button><span></span><button id="next">下一页 →</button></div>
+</dialog>
+<div id="flash"></div>
+<div id="ufoVeil"></div>
+<output id="ufoNotice" hidden></output>
+<output id="ufoContact" hidden></output>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

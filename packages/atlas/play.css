@@ -1,0 +1,81 @@
+#playPanel,#walking{--gold:#ffda76}
+#playPanel{overscroll-behavior:contain;user-select:none}
+#playPanel button:focus-visible{outline:2px solid #f1b740;outline-offset:3px}
+#playPanel .setbar small{font:600 9px/1.3 Arial,sans-serif;letter-spacing:.19em}
+#playPanel .setTabs button,#playPanel :is(#expandStudio,#closePlay,#randomPlate,#restoreModel){background:none}
+#playPanel .setTabs button{border-radius:0}
+#playPanel .setRow b{font-weight:700}
+#playPanel #garageIndex{display:block;margin-top:4px}
+#playPanel .plateFields .prefChoice{padding:0 10px;min-width:54px;justify-content:space-around}
+#playPanel #expandStudio{border-radius:50%}
+#playPanel #studio.immersiveInterior~#expandStudio{background:#111820da}
+#playPanel #studio.immersiveInterior+.garageTitle{display:none}
+#playPanel #keys kbd{font:600 14px system-ui}
+#playPanel #medalBook{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(18px,3vw,48px);max-width:1240px;padding:4vh var(--edge);margin:auto}
+.eggEvents,.eggAlbum{min-width:0}
+.eggTrips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+#playPanel .eggTrips button{
+  flex-direction:column;justify-content:flex-start;white-space:normal;gap:7px;padding:24px 10px 18px;
+  border:1px solid #ffffff21;border-radius:18px;color:#f6fcff;text-align:center;outline-offset:-4px
+}
+#diveStart{background:radial-gradient(ellipse at 50% 14%,#4093bf,#154976 51%,#0b2132)}
+#ufoStart{background:radial-gradient(ellipse at 50% 34%,#164669,#101c38 54%,#090f22)}
+.eggTrips svg{height:clamp(132px,15vw,196px);width:100%;stroke:none;filter:drop-shadow(0 6px 12px #09233355)}
+.eggTrips strong{font-size:clamp(20px,2.2vw,30px);letter-spacing:.04em}
+.eggTrips button>span{font-size:13px;color:#cce2f2}
+#playPanel .eggTrips b{border-radius:26px;padding:9px 19px;margin:10px 0;background:#ffda76;color:#0d2340;font-size:14px}
+#playPanel #ufoStart b{background:#86f5f8}
+#playPanel .eggTrips button:hover b,#playPanel #ufoStart:hover b{background:white}
+#ufoRecords{color:#94eaf4}
+#diveBest{color:#ffde8b}
+#diveStart>span:last-child{font-size:12px}
+#ufoBadges{font-size:12px;line-height:1.6}
+@media(max-width:970px){
+  #playPanel #medalBook{grid-template-columns:1fr;max-width:660px;padding:20px 18px}
+  .eggTrips svg{height:150px}
+}
+@media(max-width:525px){
+  #playPanel #medalBook{padding:14px 12px;gap:14px}
+  .eggTrips{gap:8px}
+  #playPanel .eggTrips button{gap:4px;padding:10px 6px}
+  .eggTrips svg{height:28vw}
+  .eggTrips strong{font-size:18px}
+  .eggTrips button>span,#diveStart>span:last-child{font-size:11px}
+  .eggTrips button>span:first-of-type{min-height:2.9em;display:grid;align-items:center}
+  #playPanel .eggTrips b{font-size:12px;padding:8px 13px;margin:3px 0}
+  #ufoBadges{word-break:keep-all}
+}
+@media(max-width:890px),(max-height:580px),(pointer:coarse){
+  body:has(#ufoNotice:not([hidden]),#ufoContact:not([hidden])) #walking :is(.walkBottom,#transport){display:none}
+  body.onFoot :is(#ufoNotice,#ufoContact){font-size:13px;max-width:90vw;padding:9px 13px;text-wrap:balance}
+}
+#playPanel:has(#eggSky:not([hidden])) :is(.eggTrips,.eggAlbum){display:none}
+#medalBook h2{margin-bottom:18px;font-size:28px}
+#medalBook p{color:#cbd4de;margin-block:12px}
+#medalProgress{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font:500 13px/1.55 system-ui;padding:13px 16px;border-radius:12px;background:linear-gradient(105deg,#123c3c,#1c5051);color:#e3f0e8}
+#medalProgress span{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#medalProgress strong{font-variant-numeric:tabular-nums}
+#medalProgress [aria-current]{color:#ffdf87;font-weight:700}
+@media(max-width:525px){#medalProgress{grid-template-columns:repeat(2,1fr);padding:10px 13px;column-gap:20px}}
+#eggChallenge{display:flex;align-items:center;gap:14px;padding:5px 10px;margin-bottom:10px;background:#153e47;color:#fff9e1;border-radius:14px}
+#eggBall{width:66px;height:66px;touch-action:none;user-select:none}
+#eggBall:hover{background:#ffffff0c}#eggBall svg{width:100%;height:100%;stroke:none;pointer-events:none}
+#eggHint{display:block;color:#cde1da;font-size:12px;padding-top:5px}
+#eggBall.holding+div #eggHint{color:#ffd97e}
+#playPanel:has(#eggSky:not([hidden])){width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;inset:0;border-radius:0;border:0;background:#081626}
+#eggSky{position:fixed;inset:0;width:100%;height:100%;outline:0;background:#081626;z-index:4}
+#stopEgg{position:fixed;top:16px;right:16px;z-index:5;background:#103036bd;border:1px solid #fff5;width:44px;height:44px;border-radius:50%}
+#clues{display:grid;gap:6px}
+#clues button{padding:11px 12px;white-space:normal;text-align:left;justify-content:flex-start;background:#ffffff0d;line-height:1.6;font-size:13px;gap:12px}
+#clues button:hover{background:#ffffff19}
+#clues button:before{content:attr(data-number);flex-shrink:0;border:1px dashed #b3c6cf;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font:650 13px system-ui}
+#clues .found:before{background:#ffda83 var(--seal) center/cover;border:1px solid #ca9143;color:transparent;filter:sepia(.65)}
+#clues button:after{content:'→';margin-left:auto}
+@media(max-width:690px),(pointer:coarse),(max-height:570px){
+ #toast{white-space:normal;text-align:center;max-width:78vw;width:max-content;bottom:30%}
+}
+@media(prefers-reduced-motion:reduce){#playPanel button{transition:none}}
+body[data-activity] #walking :is(#walkPlaces,#floorSlot,.walkActions,.walkBottom,#localMap,#morePlay,#car,#extraPlay),
+body[data-activity=race] #bike{display:none!important}
+body[data-activity] #playTools{width:auto;top:16px}
+body[data-activity] #playTools button kbd{display:none}

@@ -1,0 +1,5 @@
+node_modules/
+references/
+check/
+.DS_Store
+*.zip

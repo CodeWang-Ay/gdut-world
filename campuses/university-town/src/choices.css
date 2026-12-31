@@ -1,0 +1,42 @@
+/* Source selects keep the existing values and change handlers. */
+select.choiceSource,.preferenceOptions[hidden]{display:none!important}
+#prefs .prefChoice{width:var(--choice-width)}
+.prefChoice,.preferenceOptions [role=option]{display:flex;align-items:center;justify-content:space-between;min-height:42px;font:550 14px/1.4 system-ui,sans-serif;cursor:pointer}
+.prefChoice{padding:0 16px 0 14px;background:#1b232c;border:1px solid #ffffff24;border-radius:9px;color:#edf2f7}
+.prefChoice:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);transition:transform .16s}
+.prefChoice:hover{border-color:#ffffff60;background:#222d38}
+.prefChoice[aria-expanded=true]{border-color:var(--choice-accent,var(--gold));background:#272a2b;box-shadow:0 0 0 3px #ffda7612}
+.prefChoice[aria-expanded=true]:after{border-color:var(--choice-accent,var(--gold));transform:translateY(2px) rotate(225deg)}
+.preferenceOptions{position:fixed;z-index:20;text-shadow:none;text-align:left;pointer-events:auto;background:#202832;color:#e0e8ef;padding:5px;border:1px solid #ffffff26;border-radius:12px;box-shadow:0 12px 30px #0007;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.preferenceOptions [role=option]{padding:0 10px;border-radius:7px}
+.preferenceOptions .cursor{background:#ffffff12}
+.preferenceOptions [aria-selected=true]{color:var(--choice-accent,var(--gold));background:#ffda7614}
+.preferenceOptions [aria-selected=true]:after{content:'';width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:translate(-2px,-1px) rotate(45deg)}
+.preferenceOptions .cursor[aria-selected=true]{background:#ffda7624}
+
+.prefChoice{gap:8px;outline-offset:2px}
+.prefChoice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prefChoice:after,.preferenceOptions [aria-selected=true]:after{flex:none}
+.preferenceOptions [role=option]{gap:12px;padding-block:8px;overflow-wrap:anywhere}
+.preferenceOptions [aria-disabled=true]{color:#8996a4;cursor:not-allowed}
+
+.prefChoice:focus-visible{outline:2px solid var(--choice-accent,var(--gold))}
+.prefChoice:disabled{opacity:.5;cursor:not-allowed}
+#settings .plateFields .prefChoice{padding:0 10px;min-width:54px;justify-content:space-around}
+#race,#raidDialog{--choice-accent:#7be7cd}
+#race .prefChoice{width:100%;text-align:left}
+#race .prefChoice[aria-expanded=true],#raidDialog .prefChoice[aria-expanded=true]{
+  background:#173b46;border-color:var(--choice-accent);box-shadow:0 0 0 3px #7be7cd18
+}
+:is(#race,#raidDialog) .preferenceOptions{background:#102533}
+:is(#race,#raidDialog) .preferenceOptions [aria-selected=true]{background:#7be7cd22}
+#labs{--choice-accent:var(--faculty)}
+#labs .preferenceOptions{background:#fff;color:#193645;border-color:#b9cbc7;box-shadow:0 10px 28px #10273530}
+#labs .preferenceOptions .cursor{background:#edf4f3}
+#labs .preferenceOptions [aria-selected=true]{background:color-mix(in srgb,var(--faculty) 12%,white)}
+.spawn .prefChoice{min-width:0;max-width:min(48vw,400px);border-radius:0;box-shadow:none}
+.spawn .prefChoice:after{display:none}
+.spawn:has([aria-expanded=true]) svg{color:var(--gold);transform:rotate(180deg)}
+.spawn .prefChoice[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+@media(max-width:600px){.spawn .prefChoice{max-width:calc(100vw - 115px)}}
+@media(prefers-reduced-motion:reduce){.prefChoice:after{transition:none}}

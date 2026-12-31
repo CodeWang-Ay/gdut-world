@@ -1,0 +1,705 @@
+@import "../../../packages/opening/opening.css";
+@import "./flightHud.css";
+@import "../../../packages/player/showcase.css";
+:root{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:white;background:#234153;--gold:#ffda76;--margin:clamp(22px,3vw,58px)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;overscroll-behavior:none;user-select:none}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;pointer-events:auto;outline-offset:4px;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #f1b740}
+button[hidden]{display:none!important}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+#game,.hud,#flash,#loading{position:fixed;inset:0;width:100vw;height:100dvh}
+#game{display:block;touch-action:none;cursor:grab}
+#game:active{cursor:grabbing}
+.hud,#flash{pointer-events:none}
+.hud{background:linear-gradient(#071e3459,transparent 18%,transparent 72%,#0c1f2d0a 76%,#05182591 100%);text-shadow:0 1px 5px #14223166}
+header,.spot,.identity,nav,#guide,#guide span,.campus,#act,.title,.pages{display:flex;align-items:center}
+header{position:absolute;top:clamp(24px,3.6vh,56px);left:var(--margin);right:var(--margin);justify-content:space-between}
+.identity{gap:13px;filter:drop-shadow(0 1px 4px #17291344)}
+.identity svg{width:50px;height:auto;stroke:none}
+h1,h2{margin:0}
+h1{font-size:27px;line-height:1.17;font-weight:750;letter-spacing:.115em}
+small,.kicker{font:600 9px/1.3 Arial,sans-serif;letter-spacing:.19em}
+small{display:block;margin-top:4px}
+nav{gap:11px}
+nav button,.close{position:relative;width:45px;height:45px;display:grid;place-items:center;border-radius:50%;background:#132d3f65;border:1px solid #fff6;backdrop-filter:blur(14px);transition:.18s}
+nav button:hover,nav button[aria-pressed=true],.close:hover{background:#fff;color:#143247}
+nav #freeFly[aria-pressed=true]{background:var(--gold);color:#183644}
+nav button:after{content:attr(data-tip);position:absolute;white-space:nowrap;right:0;top:115%;font-size:12px;border-radius:5px;background:#16292ee0;color:white;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(hover:hover){nav button:hover:after{opacity:1}}
+.spot{position:absolute;left:var(--margin);bottom:clamp(22px,4vh,56px);gap:21px}
+#mini{width:clamp(104px,9.2vw,158px);aspect-ratio:1;border-radius:50%;box-shadow:0 3px 15px #0a213d3d,0 0 0 4px #101e262e;overflow:hidden;border:2px solid #fffe;background:#f8faf5;position:relative;transition:transform .2s}
+#mini:hover{transform:scale(1.045)}
+#radar{display:block;width:100%;height:100%}
+.campus{gap:6px;font-size:14px;font-weight:600;letter-spacing:.15em}
+.campus svg{width:16px;height:16px;color:var(--gold);stroke-width:2.25}
+.caption h2{font-size:clamp(23px,2.2vw,37px);letter-spacing:.075em;font-weight:650;margin-top:6px;line-height:1.35}
+#guide,#orbitGuide{position:absolute;bottom:calc(clamp(22px,4vh,56px) + 12px);right:var(--margin);gap:26px;font-weight:550;font-size:14px;letter-spacing:.03em}
+#guide span{gap:9px}
+#guide i{display:flex;gap:4px}
+kbd{font:600 13px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;display:inline-grid;place-items:center;height:26px;min-width:26px;padding:0 6px;border:1.35px solid #fffd;border-radius:5px;background:#102b3b38;box-shadow:0 1px 2px #1425361f}
+#orbitGuide{display:none}
+.orbit #guide,.orbit #stick{display:none}
+.orbit #orbitGuide{display:block}
+.orbit #act{bottom:calc(clamp(22px,4vh,56px) + 2px);padding-right:19px}
+#act,#toast{position:absolute;left:50%;transform:translateX(-50%);border-radius:28px;white-space:nowrap}
+#act{bottom:21%;gap:11px;background:var(--gold);color:#203440;box-shadow:0 3px 18px #1326354f;padding:11px 22px 11px 15px;font-size:15px;font-weight:650;text-shadow:none}
+#act kbd{background:#163445;color:#fff;border:0}
+#roomTools:not([hidden]){
+  position:absolute;top:calc(clamp(24px,3.6vh,56px) + 64px);left:var(--margin);display:flex;
+  background:#101e2bda;border:1px solid #ffffff45;border-radius:24px;padding:3px;
+  gap:4px;backdrop-filter:blur(12px);color:white;font-weight:600;font-size:13px
+}
+#roomTools button{display:flex;align-items:center;gap:7px;padding:0 12px;height:37px;border-radius:22px;touch-action:manipulation}
+#roomTools button:hover{background:#ffffff20}
+#roomTools kbd{height:19px;min-width:19px;padding:0;font-size:11px;border-color:#ffffff70}
+#roomTools svg{height:18px;width:18px}
+#roomLight[aria-pressed=true]{color:var(--gold);background:#ffffff12}
+body:is(.orbit,.showcase,.free-flight,.flying) #roomTools,
+body.resting :is(#transport,#guide,#stick,#task,.spot,#compass){display:none!important}
+body.resting #act{bottom:max(5%,env(safe-area-inset-bottom))}
+@media(max-width:850px),(max-height:580px){
+  #roomTools:not([hidden]){left:12px;top:103px}
+  body.resting #roomTools:not([hidden]){top:60px}
+  #roomTools button{gap:5px;padding:0 10px}
+}
+@media(pointer:coarse),(max-width:580px){#roomTools kbd{display:none}}
+#toast{top:15%;font-size:14px;padding:10px 19px;background:#0e2939cc;opacity:0;transition:.2s}
+#toast.on{opacity:1}
+dialog{width:min(400px,91vw);border:none;box-shadow:0 20px 65px #06152855;background:#fcfbf6;color:#173343;border-radius:18px;padding:28px;max-height:88dvh}
+dialog::backdrop{background:#10283561;backdrop-filter:blur(6px)}
+body:has(#landmarkPreview[open]) .hud{visibility:hidden}
+#landmarkPreview{--edge:clamp(14px,3.5vmin,36px);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;box-shadow:none;color:#fff;background:linear-gradient(transparent 73%,#051f283d);touch-action:none}
+#landmarkPreview::backdrop{background:transparent;backdrop-filter:none}
+#landmarkPreview button,#previewPrompt:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px}
+#previewBack,#previewSpin,#previewPrompt{position:absolute;background:#0b3939e6;backdrop-filter:blur(14px);border:1px solid #ffffff57;box-shadow:0 5px 22px #061e2840}
+#previewBack,#previewSpin{top:max(var(--edge),env(safe-area-inset-top));height:44px;border-radius:24px;font-size:15px;font-weight:600;padding:0 16px}
+#previewBack{left:max(var(--edge),env(safe-area-inset-left))}
+#previewSpin{right:max(var(--edge),env(safe-area-inset-right))}
+#landmarkPreview button svg{width:19px;height:19px;stroke-width:2.2}
+#previewSpin .pause{stroke-width:3.5}
+#previewSpin .play{fill:currentColor}
+#previewSpin:not(.paused) .play,#previewSpin.paused .pause{display:none}
+#previewPrompt{bottom:max(var(--edge),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:22px;padding:15px 16px 15px 20px;white-space:nowrap}
+#previewPrompt>svg{color:var(--gold);height:28px;width:28px;margin-right:4px}
+#previewName{font-size:22px;line-height:1.25;letter-spacing:.035em}
+#previewQuestion{margin:3px 0 0;font-size:14px;color:#e4f4ef}
+#previewLand{margin-left:28px;background:var(--gold);color:#103936;height:48px;border-radius:14px;padding:0 20px;font-size:17px;font-weight:700}
+@media(hover:hover){
+  #previewBack:hover,#previewSpin:hover{background:#125756}
+  #previewLand:hover{background:#ffe89b}
+}
+@media(prefers-reduced-motion:no-preference){
+  #previewPrompt:not([hidden]){animation:previewArrival .3s ease-out}
+  @keyframes previewArrival{from{opacity:0;transform:translate(-50%,10px)}}
+}
+@media(max-width:460px),(max-height:490px){
+  #previewPrompt{padding:10px 11px 10px 15px;border-radius:18px}
+  #previewPrompt>svg{display:none}
+  #previewName{font-size:18px}
+  #previewQuestion{font-size:13px}
+  #previewLand{height:44px;font-size:15px;margin-left:8px;padding:0 13px}
+}
+.title,.pages{justify-content:space-between}
+.title{margin-bottom:18px}
+.title h2{font-size:24px;margin-top:5px}
+.kicker{color:#4e7877;line-height:1.6;font-size:11px}
+.close{border:1px solid #1b435426;background:none;width:36px;height:36px}
+.close svg{width:18px}
+#destinations button{display:flex;gap:16px;align-items:center;letter-spacing:.03em;font-size:16px;text-align:left;padding:14px 10px;width:100%;border-top:1px solid #1733431c}
+#destinations button b{color:#73948d;font:600 12px monospace}
+#destinations button:after{content:'→';margin-left:auto}
+#destinations button:hover{background:#e6eee7}
+.tip{color:#58696f;line-height:1.7;font-size:13px;padding-top:14px}
+article{font:17px/2 'Songti SC',serif;margin:20px 6px 30px;min-height:220px}
+article h2{font-size:25px}
+.pages{border-top:1px solid #b5c2bb;padding-top:19px;font-size:14px}
+.pages span{font-size:12px}
+.pages button:disabled{opacity:.35;cursor:default}
+#loading{display:grid;place-content:center;gap:10px;text-align:center;background:#173543;z-index:5;pointer-events:none;transition:opacity .32s}
+#loading b{font-size:30px;letter-spacing:.13em}
+#loading span{opacity:.8;font-size:14px}
+#flash{background:white;opacity:0}
+#stick{display:none;touch-action:none}
+body.free-flight :is(.spot,#guide,#orbitGuide,#act,#task,#transport,#speed,#atlasTools,#districtMap){display:none!important}
+@media(max-width:990px){#guide{gap:14px;font-size:12px}.spot{gap:12px}#guide kbd{font-size:11px;height:22px;min-width:21px;padding:0 4px}#guide span{gap:6px}.campus{font-size:12px}}
+@media(pointer:coarse),(max-width:820px){
+  :root{--margin:18px}
+  #guide,#orbitGuide,.orbit #orbitGuide{display:none}
+  header{top:max(18px,env(safe-area-inset-top))}
+  .identity{gap:8px}.identity svg{width:33px}h1{font-size:18px}small{font-size:6px;margin-top:3px}
+  nav{gap:6px}nav button{width:36px;height:36px}nav svg{width:17px}
+  #mini{width:82px}.spot{bottom:max(24px,env(safe-area-inset-bottom));right:var(--margin);left:auto;flex-direction:column;gap:8px}
+  .campus{display:none}.caption h2{font-size:15px;margin:0}
+  #act{bottom:25%;font-size:14px}
+  .orbit #act{bottom:22%}
+  #stick{display:block;width:104px;height:104px;border:1.5px solid #fff9;border-radius:50%;background:#132d3f42;position:absolute;left:25px;bottom:max(26px,env(safe-area-inset-bottom));pointer-events:auto}
+  #stick div{margin:28px;background:#fffd;border-radius:50%;width:45px;height:45px;box-shadow:0 1px 4px #0002}
+}
+
+#game:focus{outline:none}
+#guide button{touch-action:none;text-shadow:inherit}
+#guide>button{display:flex;align-items:center;gap:8px}
+#guide [data-move],#guide kbd{font:600 14px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;display:inline-grid;place-items:center;height:34px;min-width:34px;padding:0 7px;border:1.3px solid #fffd;border-radius:7px;background:#102b3b66;box-shadow:0 1px 2px #1425361f}
+#guide [data-move]:hover,#guide button:hover kbd{border-color:var(--gold);color:var(--gold)}
+#guide [data-move].held,#guide button.held kbd,#guide button:active kbd{background:var(--gold);border-color:var(--gold);color:#183644;text-shadow:none;transform:translateY(1px)}
+@media(max-width:990px){#guide [data-move],#guide kbd{height:30px;min-width:30px;font-size:12px}#guide>button{gap:6px}}
+.area-tabs{display:flex;background:#e5ece8;padding:4px;border-radius:12px;margin:0 0 14px}
+.area-tabs button{flex:1;font-size:14px;font-weight:600;border-radius:9px;padding:9px 0;color:#416365}
+.area-tabs button[aria-pressed=true],#collect{background:#236663;color:#fff}
+.order{display:flex;align-items:center;gap:12px;border-block:1px dashed #b4c6be;padding:22px 0}
+.order svg{width:51px;height:auto;stroke:none}
+#amount{margin-left:auto;font-weight:650;color:#b3561f;white-space:nowrap}
+#collect{width:100%;padding:13px;border-radius:10px;margin-top:17px;font-weight:600;letter-spacing:.1em}
+#collect:hover,.area-tabs button[aria-pressed=true]:hover{background:#2b7973}
+@media(max-width:1120px){#guide #navKey{display:none}}
+.entrance{position:absolute;transform:translate(-50%,calc(-100% - 19px));background:#134445f2;color:#fff8e7;font-size:14px;font-weight:650;letter-spacing:.07em;white-space:nowrap;border:1px solid #ffffffab;border-radius:9px;padding:7px 12px;box-shadow:0 2px 9px #1b252f33}
+.entrance:before,.entrance:after{content:'';position:absolute;left:50%;transform:translateX(-50%);background:#fff}
+.entrance:before{top:100%;height:18px;width:2px}
+.entrance:after{bottom:-26px;width:10px;height:10px;border-radius:50%;border:2px solid white;background:#efaa45;box-shadow:0 1px 5px #2348}
+.entrance:hover{background:#ffda76;color:#183644}
+#crossingPin{pointer-events:none}
+@media(max-width:600px){.entrance{font-size:12px;padding:6px}}
+@media(max-width:385px){nav{gap:4px}nav button{width:33px;height:33px}.identity svg{display:none}}
+
+/* Campus wayfinding echoes the dark green direction signs on the dorms. */
+#school{width:auto;display:flex;font-size:14px;padding:0 14px;gap:7px;border-radius:22px;font-weight:600}
+#guide em{font-style:normal}
+#campusPins{display:none}
+.all-campus.orbit #campusPins{display:block}
+.poi{--offset:0px;--stem:15px;transform:translateX(-50%);padding:0 10px;height:30px;background:#114545f5;letter-spacing:.025em;border-radius:8px;line-height:1;box-shadow:0 3px 9px #102f363b}
+.poi.secondary{background:#214259dc}
+.poi.campusGate{background:#164c50f5;border-color:#ffe4a5;color:#fff5d6}
+.poi.roadPin{background:#143949f5;border-color:#ffdf81;color:#fff8e4}
+.gateAtlas .campusGate.below:before,.ringAtlas .roadPin.below:before{top:auto;bottom:100%}
+.gateAtlas .campusGate.below:after,.ringAtlas .roadPin.below:after{top:calc(-6px - var(--stem));bottom:auto}
+.westDirectory .campusGate{transform:translate(-50%,-50%)}
+.westDirectory .campusGate:before,.westDirectory .campusGate:after{display:none}
+@media(max-height:600px),(max-width:820px){
+  .gateAtlas .campusGate,.ringAtlas .roadPin{font-size:11px;height:24px;padding:0 6px}
+  .westDirectory .campusGate{font-size:10px;height:18px;padding:0 4px}
+}
+.poi:before,.poi:after{left:calc(50% + var(--offset))}
+.poi:before{height:var(--stem)}
+.poi:after{bottom:calc(-6px - var(--stem));width:8px;height:8px;border-color:#fffbe9}
+.poi:hover{z-index:3}
+.poi.campusGate:hover{background:var(--gold);color:#173444}
+#transport{display:flex;align-items:center;position:absolute;right:var(--margin);top:calc(clamp(24px,3.6vh,56px) + 59px);gap:2px;background:#102f3cd1;backdrop-filter:blur(10px);padding:4px;border-radius:26px;box-shadow:0 4px 12px #071d2826;border:1px solid #ffffff52}
+#transport button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 11px;min-height:36px;border-radius:22px;font-weight:600;font-size:13px;white-space:nowrap}
+#transport button:hover,#transport button:active,#brake.held{background:var(--gold);color:#153c42}
+#transport svg{width:20px;height:20px}
+#transport kbd{font-size:11px;min-width:18px;height:18px;padding:1px;border-color:#ffffff85}
+#brake{touch-action:none}
+#task,#speed{font-size:15px;font-weight:600;position:absolute;left:50%;transform:translateX(-50%);border:1px solid #fff5;background:#0e3341e8;backdrop-filter:blur(10px);border-radius:24px;white-space:pre;padding:11px 20px}
+#task{top:5%;text-align:center;color:#ffedb8}
+#speed{bottom:calc(21% + 58px);padding:5px 17px;font:600 12px Arial}
+#speed strong{font:700 23px Arial;font-variant-numeric:tabular-nums}
+#speed[hidden],#task[hidden],#transport[hidden]{display:none}
+.all-campus.orbit #transport{top:auto;bottom:calc(clamp(22px,4vh,56px) + 2px)}
+.all-campus.orbit #orbitGuide{bottom:calc(clamp(22px,4vh,56px) + 62px);font-size:12px}
+.all-campus.orbit #act{background:#ffda76}
+#quickHome{display:block;width:100%;background:#e2efe8;color:#144948;border-radius:9px;padding:11px;margin-top:10px;font-size:14px;font-weight:650}
+#quickHome:hover{background:#cee8db}
+#toast{z-index:6;max-width:92vw;white-space:normal;text-align:center;top:19%}
+@media(max-width:1070px){
+ #task{top:calc(5% + 94px);font-size:13px}
+ .all-campus #guide span:nth-child(3){display:none}
+}
+@media(pointer:coarse),(max-width:820px){
+ #school{padding:0 8px}#school span,#transport kbd{display:none}
+ #transport{top:calc(max(18px,env(safe-area-inset-top)) + 45px);padding:2px;right:14px}
+ #transport button{font-size:12px;padding:7px 10px;gap:5px;min-height:34px}
+ #transport svg{width:17px;height:17px}
+ #task{top:calc(max(18px,env(safe-area-inset-top)) + 93px);width:max-content;max-width:94vw;white-space:pre-wrap;padding:9px 11px;font-size:12px;line-height:1.4}
+ #speed{font-size:11px;bottom:calc(25% + 54px)}
+ #toast{top:27%;font-size:13px}
+ .all-campus.orbit .spot{bottom:24px;right:16px}
+ .all-campus.orbit #mini{display:none}
+ .all-campus.orbit #transport{bottom:9%;transform:translateX(50%);right:50%}
+ .all-campus.orbit #act{bottom:17%}
+ .all-campus.orbit .caption h2{font-size:14px}
+ .poi{font-size:11px;padding:0 6px;height:24px}
+ .poi:after{border-width:1.5px}
+}
+@media(max-width:480px){
+ .identity svg{display:none}
+ nav{gap:4px}nav button{width:32px;height:32px}
+ .all-campus.orbit .identity svg{display:block}
+ #full{display:none}
+}
+@media(max-height:520px){
+ #transport{top:62px}
+ #task{top:13px;max-width:40vw;padding:8px;white-space:normal}
+ .all-campus.orbit #act{bottom:5%}
+ .all-campus.orbit #transport{bottom:5%;right:16px;transform:none}
+ .all-campus.orbit .spot{left:18px;right:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.driving #speed,.driving #act{transform:none;left:auto;right:var(--margin)}
+.driving #act{bottom:24%}
+.driving #speed{bottom:calc(24% + 58px)}
+@media(pointer:coarse),(max-width:820px){
+  .driving #speed{bottom:calc(29% + 58px)}
+  .driving #act{bottom:29%}
+}
+.poi:before,.poi:after{pointer-events:none}
+
+/* Flight director and sky presets */
+header{z-index:9}
+#flightGroup,#weather,#fly{display:flex;align-items:center;font-size:14px;font-weight:650}
+#flightGroup{background:var(--gold);color:#153744;border-radius:25px;box-shadow:0 3px 14px #14223225}
+#flightGroup button{background:none;backdrop-filter:none;border:0;width:auto;border-radius:24px 0 0 24px}
+#flightGroup button:hover,#flightGroup [aria-expanded=true]{background:#ffffff61}
+#fly{gap:7px;padding:0 10px 0 14px}
+#flightGroup #flightMenu{padding:0 11px 0 8px;border-radius:0 24px 24px;border-left:1px solid #123b4929}
+#weather{width:auto;border-radius:24px;gap:7px;padding:0 13px}
+#weather[aria-expanded=true]{background:white;color:#163243}
+#weather .caret,#flightMenu svg{width:12px;height:12px}
+nav button:not([data-tip]):after{display:none}
+nav button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.sky-panel,#flightDeck{
+  position:absolute;pointer-events:auto;text-shadow:none;
+  background:#0e2b39ed;backdrop-filter:blur(18px);
+  border:1px solid #ffffff40;box-shadow:0 8px 36px #07192440;
+  border-radius:19px;font-size:14px
+}
+.sky-panel{top:calc(100% + 12px);right:0;padding:16px;width:min(292px,92vw);max-height:calc(100dvh - 114px);overflow:auto}
+#flightList{right:min(23vw,257px);width:min(312px,92vw);overflow:auto}
+#flightList:not([hidden]){display:flex;flex-direction:column}
+#flightList>:not(#chapters){flex:none}
+#weatherList{right:105px}
+.sky-heading,.sky-panel button,.flight-info>div{display:flex;align-items:center;justify-content:space-between}
+.sky-heading{letter-spacing:.055em;font-weight:650;padding:0 5px 10px}
+.sky-heading kbd,.sky-heading small{color:#abd4d1;font-size:11px}
+.sky-panel button{border-radius:10px;font-size:14px}
+#flightList button{width:100%;padding:10px 12px}
+.flight-tours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:3px;background:#071d286b;border-radius:13px;margin-bottom:10px}
+.flight-tours button{grid-column:span 2}
+.flight-tours button:nth-child(-n+2){grid-column:span 3}
+#flightList .flight-tours button{padding:8px 3px;white-space:nowrap;font-size:clamp(12px,3.5vw,14px);justify-content:center;font-weight:600;color:#b6d3d5}
+#flightList .flight-tours button:hover{color:white}
+#flightList .flight-tours [aria-pressed=true]{background:#38626b;color:white;box-shadow:inset 0 0 0 1px #ffffff21}
+#playAll{margin-bottom:6px;background:var(--gold);color:#163342;font-weight:bold}
+#playAll:hover{background:#ffe397}
+#playAll span{display:flex;align-items:center;gap:7px}
+#playAll svg{width:16px;height:16px}
+#chapters{min-height:40px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#86a7ab80 transparent}
+#chapters button{gap:6px;text-align:left;outline-offset:-2px}
+#chapters button.selected{color:var(--gold);background:#fff1}
+#chapters button:hover,.weather-options button:hover,.flight-actions button:hover{background:#ffffff26}
+.sky-panel time,.flight-info time{font:12px/1 Menlo,monospace;opacity:.85}
+.weather-options{display:flex;gap:6px}
+.weather-options+.sky-heading{margin-top:17px}
+.weather-options button{gap:7px;padding:12px 4px;flex:1;background:#ffffff12;justify-content:center}
+.weather-options button[data-weather]{flex-direction:column}
+.weather-options button[aria-pressed=true]{color:#123240;background:var(--gold);font-weight:bold}
+#noonRush,#nightShow{margin-top:12px;padding:10px 12px;width:100%;gap:10px;color:var(--gold);background:#ffda7615;border:1px solid #ffda7655;font-weight:650}
+#nightShow span{margin-right:auto}
+#nightShow kbd{font-size:11px;height:21px;min-width:21px;border-color:#ffda7677}
+#noonRush:hover,#noonRush[aria-pressed=true],#nightShow:hover,#nightShow[aria-pressed=true]{background:#ffda7633}
+.hud nav #fireworks{color:var(--gold)}
+.hud nav #fireworks[aria-pressed=true]{background:var(--gold);color:#183644}
+@media(max-width:430px){.hud nav #fireworks{display:none}}
+@media(max-height:460px){
+  #weatherList{max-height:calc(100dvh - 70px);padding:10px}
+  #weatherList .sky-heading{padding-bottom:5px}
+  #weatherList .weather-options+.sky-heading,#nightShow{margin-top:8px}
+  .weather-options button{padding:7px 4px}
+}
+body.flying :is(.spot,#transport,#act,#guide,#stick,#orbitGuide,#campusPins,#speed,#task,#map,#freeFly){display:none!important}
+.flying #game{cursor:default}
+.flying #flightList{max-height:calc(100dvh - 232px)}
+.flying .hud{transition:opacity .25s}
+.flight-hidden .hud{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.flight-hidden .hud *{pointer-events:none!important}
+.flight-hidden #game{cursor:none}
+#flightDeck:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+  bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  width:min(760px,94vw);padding:16px 22px 9px;column-gap:14px
+}
+.flight-info>div{color:#c7dedb;gap:12px;font-size:12px;justify-content:flex-start;white-space:nowrap}
+.flight-info time{font-size:11px;color:white}
+.flight-info strong{display:block;font-size:18px;margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.player{display:flex;align-items:center}
+.player button{display:grid;place-items:center;border-radius:50%;width:40px;height:40px}
+.player button:hover{background:#fff2}
+.player #pauseFlight{background:var(--gold);color:#143243;width:44px;height:44px}
+.flight-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.flight-actions button{white-space:nowrap;font-size:13px;font-weight:600;padding:0 14px;height:38px;border-radius:23px;border:1px solid #fff6}
+#flightRate{width:56px;padding:0;font:600 14px Arial,sans-serif;font-variant-numeric:tabular-nums}
+#exportFlight{display:flex;align-items:center;justify-content:center;gap:6px;background:#275660;border-color:#8cb9b7;padding:0 12px}
+#exportFlight:hover{background:#387178}
+#exportFlight svg{width:16px;height:16px}
+@media(max-width:760px){
+  #exportFlight{width:38px;padding:0}
+  #exportFlight span{display:none}
+}
+.scrubber{position:relative;grid-column:1/-1;margin-top:5px;height:26px;display:flex;align-items:center}
+.flight-stops{position:absolute;pointer-events:none;inset:0 6.5px;display:flex;align-items:center}
+.flight-stops i{position:absolute;height:6px;width:6px;border-radius:50%;background:white;transform:translateX(-50%)}
+#flightTime{margin:0;cursor:pointer;width:100%;height:100%;appearance:none;touch-action:none;background:linear-gradient(to right,var(--gold) var(--elapsed),#ffffff40 var(--elapsed)) center/100% 3px no-repeat}
+#flightTime::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--gold);position:relative;z-index:1}
+#flightTime::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--gold);border:0}
+@media(max-width:1400px){
+  #task{top:calc(5% + 94px)}
+  #task:not([hidden])~#toast{top:max(19%,calc(5% + 148px))}
+}
+@media(max-width:820px),(pointer:coarse){
+  #weather{padding:0 9px;gap:4px}
+  #weather span,#weather .caret{display:none}
+  #fly{font-size:13px;gap:5px;padding:0 7px 0 10px}
+  #flightGroup #flightMenu{padding:0 8px 0 6px}
+  #flightList,#weatherList{right:0}
+  #task{top:115px}
+  #task:not([hidden])~#toast{top:max(27%,174px)}
+}
+@media(max-width:640px){
+  #flightDeck:not([hidden]){grid-template-columns:minmax(0,1fr) auto;padding:11px 13px 6px;row-gap:4px;column-gap:6px}
+  .flight-info{display:contents}
+  .flight-info strong{font-size:16px;grid-area:2/1;margin:0}
+  .flight-info>div{gap:6px;font-size:11px;grid-area:1/1}
+  .player{grid-area:2/2;justify-content:space-between}
+  .player button,.player #pauseFlight{width:38px;height:38px}
+  .flight-actions{grid-area:1/2;gap:5px}
+  .flight-actions button{height:33px;font-size:12px;padding:0 10px}
+  #flightRate{width:48px;font-size:13px}
+  #exportFlight{width:33px}
+  .scrubber{margin:0 4px}
+  body:not(.flying) #full{display:none}
+}
+@media(max-width:388px){
+  .flight-info>div{flex-direction:column;gap:3px;align-items:flex-start}
+  .flight-actions button{padding:0 7px}
+  #flightRate{width:39px}
+}
+@media(max-width:530px){
+  header{left:12px;right:12px}
+  body:not(.flying) .identity svg,body:not(.flying) #fly svg{display:none!important}
+  #weather{padding:0;width:32px;justify-content:center}
+}
+@media(max-width:390px){body:not(.flying,.free-flight) #photo{display:none}}
+@media(max-width:355px){header{left:7px;right:7px}.identity svg,.all-campus.orbit .identity svg{display:none}}
+@media(max-width:375px){
+  .flight-info strong{font-size:14px;white-space:normal;line-height:1.25;text-wrap:balance}
+}
+@media(max-height:520px){
+  #flightDeck:not([hidden]){bottom:max(8px,env(safe-area-inset-bottom));padding:8px 12px 4px}
+  .scrubber{margin-top:0}
+  #flightList{max-height:calc(100dvh - 86px);padding:10px}
+  #flightList .sky-heading{display:none}
+  .flight-tours{margin-bottom:5px}
+}
+@media(max-height:440px){
+  .flying #flightList{max-height:calc(100dvh - 86px)}
+  .flying .hud:has(.sky-panel:not([hidden])) #flightDeck{display:none}
+}
+
+/* The orbit and the campus use the same drawing surface. */
+body.opening .hud,body.opening #flash{visibility:hidden}
+body.opening #game{cursor:default}
+#loading{background:radial-gradient(ellipse at 50% 75%,#184362,#071626 70%);z-index:9}
+@media(max-width:760px){
+  .identity h1{font-size:17px;letter-spacing:.01em}
+}
+@media(max-width:530px){
+  .identity h1{font-size:13px;letter-spacing:0}.identity small{font-size:6px}
+}
+#eastAtlas{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 14px;color:#155957;background:#e5f1ec;border-radius:10px;font-size:14px;font-weight:650;margin:0 0 10px}
+#eastAtlas span{font-size:12px;color:#496e71}
+#districtMap{position:absolute;top:calc(max(24px,3.6vh) + 56px);right:var(--margin);padding:10px 17px;border-radius:28px;border:1px solid #fff8;background:#173748e3;font-size:14px;font-weight:600}
+.residence,.directory .poi{position:absolute;transform:translate(-50%,-50%);height:26px;white-space:nowrap;padding:0 9px;border:1px solid #fffd;border-radius:7px;box-shadow:0 2px 6px #09162746;font-size:14px;line-height:1;font-weight:650;letter-spacing:.01em;background:#fffbf1f5;color:#174052}
+.directory .poi{color:white;background:#145451}
+.coveredRoads{position:absolute;fill:none;inset:0;width:100%;height:100%;pointer-events:none;stroke:#304e5d;stroke-width:2.5;stroke-dasharray:4 5;filter:drop-shadow(0 0 1px white)}
+.coveredRoads.techPass{stroke:#11648a;stroke-width:4;stroke-linecap:round;stroke-dasharray:6 7;filter:drop-shadow(0 0 1.5px white) drop-shadow(0 0 1px white)}
+.ringAtlas .coveredRoads{fill:none;stroke:#ffd15d;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;filter:drop-shadow(0 1px 2px #1e343dec)}
+.ringAtlas .coveredRoads path:first-child{stroke:#7ef6ef;stroke-width:4}
+@media(max-width:760px){.ringAtlas .coveredRoads{stroke-width:3.5}.ringAtlas .coveredRoads path:first-child{stroke-width:2.5}}
+.streetName{position:absolute;white-space:nowrap;pointer-events:none;font-size:12px;font-weight:650;letter-spacing:.08em;color:white;-webkit-text-stroke:3px #405560b8;paint-order:stroke fill;text-shadow:0 1px 3px #1b304b}
+.academicPin.engineer{background:#d7f4fc;color:#154759}
+.academicPin.lab{background:#e8e3ff;color:#382e65}
+.academicPin.science{background:#d9f4df;color:#17492e}
+.academicPin.institute{background:#fff2d3;color:#533c1a}
+.teachingPin.north{background:#d9f5e6;color:#154f44}
+.teachingPin.south{background:#fff2c5;color:#594016}
+.teachingPin.lecture{background:#e8e3ff;color:#382e65}
+.teachingPin.training{background:#daf0ff;color:#164360}
+.teachingPin.valley{background:#214259;color:white}
+.westPin.hall{background:#145451;color:white}
+.parkPin{background:#e8f6db;color:#164b39}
+.westPin.small{font-size:10px;height:16px;padding:0 2px;border-radius:5px}
+.residence.stairPin{background:#ffda81;color:#132f3b;border-color:#ffedbe}
+.directory .poi:before,.directory .poi:after{display:none}
+.residence:hover,.directory .poi:hover,#districtMap:hover{background:var(--gold);color:#12323e}
+.directory .spot #mini{display:none}
+.flying #districtMap{display:none}
+@media(max-width:760px),(max-height:660px){
+  .residence,.directory .poi{font-size:11px;height:20px;padding:0 5px;border-radius:5px}
+  #districtMap{font-size:12px;padding:8px 12px;top:71px;right:14px}
+}
+
+#atlasTools{display:none;position:absolute;left:var(--margin);top:calc(max(24px,3.6vh) + 56px);z-index:4;gap:8px;pointer-events:auto;font-size:14px;font-weight:600}
+.orbit:not(.flying) #atlasTools,#atlasViews,#atlasPan{display:flex;align-items:center}
+#atlasViews,#atlasPan,#atlasTools .prefChoice{background:#123347ed;border:1px solid #fff7;color:white;border-radius:24px;box-shadow:0 3px 12px #10253126}
+#atlasViews{padding:3px;gap:1px}
+#atlasViews button{border-radius:20px;padding:8px 12px;line-height:16px}
+@media(max-width:1240px){#atlasViews button{padding-inline:6px}}
+#atlasPan{gap:6px;padding:0 15px;height:40px}
+#atlasPan svg{width:17px;height:17px}
+#atlasTools button:hover{background:#326372}
+#atlasTools button[aria-pressed=true]{background:var(--gold);color:#12323e}
+#atlasTools .prefChoice{display:none;font:inherit;pointer-events:auto;padding:0 8px;height:36px}
+#regionPlaces:not([hidden]){display:flex;align-items:center;position:absolute;top:calc(100% + 8px);left:0;width:max-content;max-width:calc(100vw - 2 * var(--margin));padding:3px;border-radius:21px;background:#123347ed;box-shadow:0 3px 12px #10253126;border:1px solid #fff7;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+#regionPlaces button{padding:7px 12px;border-radius:18px;line-height:16px;font-size:13px}
+#regionPlaces button[aria-pressed=true]{color:#123347;background:#fffbf1}
+#atlasViews button[aria-pressed=false]{color:#d0dadd}
+#atlasViews button[aria-pressed=false]:hover{color:white}
+#atlasTools .prefChoice:not([data-view=school]){background:var(--gold);color:#123347}
+@media(max-width:990px),(max-height:660px){
+  #atlasViews{display:none}
+  #atlasTools .prefChoice{display:flex;min-height:36px;padding:0 12px}
+  #atlasPan{height:36px;padding:0 11px}
+}
+@media(max-width:760px),(max-height:660px){
+  #atlasTools{top:71px;left:12px;font-size:12px;gap:4px}
+  #atlasPan{padding:0 8px;gap:3px}
+  #atlasPan svg{width:14px}
+  #regionPlaces:not([hidden]){top:calc(100% + 5px);max-width:calc(100vw - 24px)}
+  #regionPlaces button{padding:7px 8px;font-size:12px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #regionPlaces:not([hidden]){flex-wrap:wrap;max-width:165px;border-radius:17px}
+}
+.regionOverview :is(.academicPin,.teachingPin,.parkPin,.westPin:not(.small)){font-size:12px;height:22px;padding:0 6px}
+.regionOverview .teachingPin.small{font-size:11px;height:18px;padding:0 4px;border-radius:5px}
+@media(max-width:355px){
+  #atlasTools .prefChoice{max-width:92px}
+  #districtMap{right:6px;padding-inline:6px}
+}
+
+/* Short roof tags share one collision layout with the destination buttons. */
+#campusPins.schoolOverview button{
+  transform:translate(-50%,-50%);width:var(--label-width);height:var(--label-height);
+  font-size:var(--label-size);padding:0;line-height:1;letter-spacing:0;text-shadow:none;
+  border-radius:6px;box-shadow:0 1px 4px #0e292f4a
+}
+.schoolOverview .poi:after,.schoolOverview .poi:before{display:none}
+#campusPins.schoolOverview button[data-kind]{
+  background:#fffdf2f5;color:#24463f;border:1px solid #ffffffbd;border-radius:8px
+}
+#campusPins.schoolOverview button:is([data-kind=major],[data-kind=place]){
+  background:#14534d;color:white
+}
+#campusPins.schoolOverview button[data-kind=major]{
+  padding-left:12px;background:radial-gradient(circle at 12px 50%,#f4ca76 3.5px,transparent 4px),#14534d
+}
+#campusPins.schoolOverview button[data-kind=region]{
+  color:white;background:transparent;border-color:transparent;box-shadow:none;
+  letter-spacing:.13em;text-shadow:0 1px 3px #102f30,0 0 7px #102f30
+}
+#campusPins.schoolOverview.panorama button:is([data-kind=major],[data-kind=minor])::before,
+#campusPins.schoolOverview.panorama button:is([data-kind=major],[data-kind=minor])::after{
+  content:'';display:block;position:absolute;pointer-events:none;left:50%;top:100%;
+  /* The containing block ends just inside the sign's 1px border. */
+  --length:calc(var(--leader) + 1px);width:1.5px;height:var(--length);
+  transform:translateX(-50%);background:white;box-shadow:0 1px 3px #16332d66
+}
+#campusPins.schoolOverview.panorama button:is([data-kind=major],[data-kind=minor])::after{
+  width:7px;height:7px;border:1.5px solid white;border-radius:50%;bottom:auto;
+  top:calc(100% + var(--length));transform:translate(-50%,-50%)
+}
+#campusPins.schoolOverview.panorama button[data-kind=major]::after{background:#f4ca76;width:9px;height:9px}
+#campusPins.schoolOverview button[data-kind]:is(:hover,:focus-visible){background:var(--gold);color:#102f3c;text-shadow:none;z-index:3}
+
+/* Film export shares the flight camera but has its own modal controls. */
+#videoExport{width:min(460px,94vw);max-height:94dvh;padding:24px;font-size:14px;font-variant-numeric:tabular-nums}
+#videoExport .kicker{font:inherit;font-size:13px;font-weight:600;letter-spacing:.06em}
+#videoSettings fieldset{padding:0;margin:0 0 15px;border:0;min-width:0}
+#videoSettings legend{padding:0;margin-bottom:7px;font-weight:650}
+.video-choice,.video-quality,#exportTimes:not([hidden]){display:flex;gap:12px}
+.video-quality fieldset:first-child{flex:1.5}
+.video-quality fieldset:last-child{flex:1}
+.video-choice{padding:3px;border-radius:11px;background:#e7eeeb;gap:3px}
+.video-choice label{
+  flex:1;cursor:pointer;display:flex;gap:7px;align-items:center;justify-content:center;
+  position:relative;color:#416365;white-space:nowrap;font-size:13px;font-weight:600;height:34px;border-radius:8px
+}
+.video-choice input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.video-choice label:has(:checked){background:#216461;color:white;box-shadow:0 2px 4px #082a2b22}
+.video-choice label:has(:focus-visible){outline:2px solid #e1a738;outline-offset:1px}
+.video-choice i{width:19px;height:12px;border:1.5px solid;border-radius:2px}
+.video-choice [value=tall]+i{width:11px;height:17px}
+#exportSpan,#exportDetails{color:#4c696e;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#exportSpan{margin:-8px 0 16px}
+#exportTimes{margin-bottom:16px}
+#exportTimes label,.video-names{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#exportTimes input{width:100%;min-width:0;padding:8px 10px;border:1px solid #a7bcba;border-radius:8px;color:#143247;font:14px monospace}
+.video-names{cursor:pointer;width:fit-content}
+.video-names input{accent-color:#216461;width:17px;height:17px;margin:0}
+.video-summary{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;line-height:1.6;font-size:13px;color:#4c696e}
+.video-summary strong{color:#173343}
+#videoSettings .video-summary{margin-top:17px;border-top:1px solid #193a4324;padding-top:12px}
+#exportError{color:#a83421;margin:10px 0 0;line-height:1.5}
+#startExport,#stopExport{background:var(--gold);width:100%;border-radius:12px;height:44px;font-weight:650;margin-top:14px;font-size:15px}
+#startExport:hover{background:#ffe28c}
+#videoExport button:disabled{cursor:default;opacity:.5}
+#stopExport{background:#e3edeb;color:#175653}
+#videoDownload:not([hidden]){display:block;width:fit-content;margin:10px auto 0;color:#175653;text-underline-offset:3px}
+#exportProgress{accent-color:#216461;width:100%;height:13px;display:block;margin:12px 0 6px}
+.exporting .hud{visibility:hidden}
+.exporting #game{object-fit:contain}
+.exporting #videoExport{margin:auto auto max(22px,env(safe-area-inset-bottom))}
+.exporting #videoExport::backdrop{backdrop-filter:none;background:#0b202c22}
+@media(max-width:440px),(max-height:620px){
+  #videoExport{padding:18px}
+  .video-choice label{font-size:12px}
+  .video-quality{gap:8px}
+}
+
+.orbit #inspect,.free-flight #inspect{display:none!important}
+.showcase .hud{background:none}
+.showcase .hud>*:not(#showControls){display:none!important}
+@media(max-width:620px){
+  #transport #inspect span{display:none}
+  #transport button{padding-inline:7px}
+  #transport #inspect{padding-inline:8px}
+}
+@media(max-width:390px){
+  #transport{max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:flex-end}
+  #transport button{padding-inline:5px}
+}
+@media(max-width:450px){
+  #transport #bike span,#transport #route span{display:none}
+  #transport #bike,#transport #route,#transport #inspect{min-width:34px}
+}
+@media(max-width:360px){
+  #transport #carName{display:none}
+}
+
+/* Route selection shares the campus camera and the destination directory. */
+#places[open]{display:flex;flex-direction:column;width:min(470px,94vw);height:min(700px,89dvh);overflow:hidden;padding:clamp(16px,3vw,26px)}
+#places .title{margin-bottom:14px}
+.routeChoices,#mapPicker{display:flex;align-items:center;gap:4px;border-radius:13px;padding:4px;background:#e6ece9}
+.routeChoices>*{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:10px;font-size:14px;font-weight:650}
+.routeChoices [aria-pressed=true],#mapPicker strong{background:#ffdc79;color:#172d37}
+.routeChoices button:not([aria-pressed=true]):hover{background:#fff}
+.routeChoices svg{width:16px;height:16px}
+#places .area-tabs{margin:12px 0 0;background:transparent;padding:0;gap:6px}
+#places .area-tabs button{padding:7px 0;border:1px solid #1d555326}
+#places .area-tabs button:not([aria-pressed=true]):hover{background:#e6eee7}
+#places #destinations small{display:block;margin-top:4px;color:#476b67;font-size:12px}
+#places #destinations button b{font-variant-numeric:tabular-nums}
+#places.routing #destinations button:after{content:"带路";font-size:12px;white-space:nowrap}
+#places #eastAtlas{padding:8px 12px;margin-bottom:4px}
+@media(max-width:450px){
+  #places .routeChoices>*{font-size:13px;gap:4px;padding:9px 2px}
+  #places .routeChoices svg{display:none}
+  #places .title h2{font-size:20px;margin-top:2px}
+}
+#placeSearch{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:#173343;background:white;border:1px solid #bccbc8;padding:10px 13px;margin-top:14px;border-radius:10px}
+#placeSearch:focus{outline:2px solid #267672;outline-offset:1px}
+#placeCount{font-size:13px;color:#526b70;padding:12px 2px 8px}
+#places #destinations{display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;min-height:0}
+#places #destinations button{gap:14px;padding:13px 10px;font-size:15px}
+#places #destinations button:after{display:block;color:#38736d}
+#places #destinations button:is(:focus-visible,:hover){background:#e1ede8;outline-offset:-2px}
+#places .tip{border-top:1px solid #17334321;padding-top:10px}
+#mapPicker{display:none}
+body.picking.orbit:not(.flying) #mapPicker{display:flex;position:absolute;z-index:4;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#102735ee;color:white;white-space:nowrap;box-shadow:0 4px 20px #071d2840;font-size:14px;text-shadow:none}
+#mapPicker>*{border-radius:10px;padding:10px 14px}
+#mapPicker button:hover{background:#ffffff24}
+body.picking.orbit :is(#act,#regionPlaces,#districtMap,#transport,#orbitGuide,#campusPins .residence,.spot){display:none!important}
+.picking .poi.below:before{top:auto;bottom:100%}
+.picking .poi.below:after{top:calc(-6px - var(--stem));bottom:auto}
+.picking .poi:is(:hover,:focus-visible){background:#ffdc79;color:#132b39}
+@media(max-width:820px),(max-height:600px){
+ .picking #campusPins .poi{font-size:11px;height:24px;padding:0 6px}
+}
+@media(max-height:520px){
+ #places .title>div,#places .tip{display:none}
+ #places .title{position:absolute;right:14px;top:12px}
+ #places[open]{padding:10px 14px;height:94dvh;max-height:94dvh}
+ #placeSearch{margin-top:6px;padding:7px 12px}
+ #places .area-tabs{margin-top:6px}
+ #placeCount{padding:5px 2px}
+ #places #eastAtlas,#places #quickHome{padding:5px 9px;margin:3px 0}
+ .routeChoices{margin-right:44px}
+ #places[open]{overflow:auto}
+ #places #destinations{min-height:84px}
+}
+
+#atlasLabs{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;white-space:nowrap;border-radius:24px;background:#123347ed;color:white;border:1px solid #fff7;box-shadow:0 3px 12px #10253126}
+#atlasLabs svg{width:17px;height:17px;color:var(--gold)}
+body.picking #atlasLabs{display:none}
+#labHint{position:absolute;z-index:6;pointer-events:none;background:#102e40f5;color:white;font-size:13px;font-weight:600;border-radius:9px;box-shadow:0 4px 14px #10253140;padding:9px 13px;max-width:calc(100vw - 16px);text-shadow:none}
+#labs{width:min(445px,94vw);padding:20px}
+#labs[open]{display:flex;flex-direction:column}
+#labs .title{margin-bottom:12px}
+#labs h2{font-size:21px;margin:0}
+#labSearch{width:100%;font:inherit;font-size:16px;color:inherit;border:1px solid #b9cbc7;border-radius:10px;padding:10px 12px;outline-color:#267672}
+#labList{margin-top:10px;overflow:auto;overscroll-behavior:contain}
+#labList h3{font-size:13px;color:#24675e;margin:13px 0 6px}
+#labList button{display:grid;align-items:center;grid-template-columns:5.4em 1fr auto;gap:12px;text-align:left;width:100%;border-top:1px solid #1733431c;padding:9px 5px;font-size:14px;line-height:1.5}
+#labList button:first-child{border:0}
+#labList b{border-radius:6px;background:#dfeee9;color:#15574f;padding:4px 0;text-align:center}
+#labList button:after{content:'→';color:#38736d}
+#labList button:is(:hover,:focus-visible){background:#eaf2ee;outline-offset:-2px}
+@media(max-width:1090px),(max-height:660px){
+  #atlasViews{display:none}
+  #atlasTools .prefChoice{display:flex;min-height:36px;padding:0 12px}
+  #atlasLabs{height:36px;padding:0 9px;gap:3px}
+  #atlasPan{height:36px}
+}
+@media(max-width:380px){
+  #atlasLabs svg{display:none}
+  #labList button{gap:7px;font-size:13px}
+}
+
+#campusPins .directoryTag{background:#114f50f2;color:#fff;border-color:#b9ece0;font-size:12px;height:22px;padding:0 7px;letter-spacing:0}
+#campusPins .directoryTag.nearby{background:#fffbef;color:#714515;border-color:#ebc484}
+#campusPins .directoryTag:is(:hover,:focus-visible){background:var(--gold);color:#12323e}
+
+@media(min-width:960px){
+  body.all-campus.orbit.researchMap #act{left:50%;bottom:18px}
+  body.all-campus.orbit.researchMap #transport{left:calc(50% + 90px);right:auto;bottom:18px;transform:none}
+}
+
+/* Keep the ball moves next to the existing shoot/pass prompt. */
+#hoopsMoves:not([hidden]){
+  display:flex;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(21% - 59px);
+  gap:6px;white-space:nowrap
+}
+#hoopsMoves button{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  padding:0 12px;background:#102f3cef;border:1px solid #fff6;border-radius:24px;
+  box-shadow:0 3px 12px #071d2833;font-size:14px;font-weight:650;touch-action:manipulation
+}
+#hoopsMoves svg{color:var(--gold);width:20px;height:20px}
+#hoopsMoves kbd{font-size:11px;height:19px;min-width:19px;padding:0;border-color:#ffffff85}
+#hoopsMoves button:is(:hover,:active,:focus-visible){background:#20536a;border-color:var(--gold)}
+body:is(.orbit,.free-flight,.flying,.showcase) #hoopsMoves{display:none}
+@media(min-width:851px) and (max-width:1100px) and (pointer:fine){
+  #hoopsMoves svg{display:none}
+  #hoopsMoves button{padding-inline:8px}
+}
+@media(pointer:coarse),(max-width:850px),(max-height:580px){
+  #hoopsMoves kbd{display:none}
+  #hoopsMoves button{font-size:13px;padding-inline:10px}
+  #hoopsMoves:not([hidden]){bottom:max(157px,calc(133px + env(safe-area-inset-bottom)))}
+  body .hud:has(#hoopsMoves:not([hidden])) #act{bottom:max(216px,calc(192px + env(safe-area-inset-bottom)))}
+}
+@media(max-height:580px) and (orientation:landscape){
+  #hoopsMoves:not([hidden]){bottom:max(12px,env(safe-area-inset-bottom))}
+  body .hud:has(#hoopsMoves:not([hidden])) #act{bottom:max(70px,calc(58px + env(safe-area-inset-bottom)))}
+}
+@media(max-width:680px){
+  #hoopsMoves:not([hidden]){gap:4px}
+  #hoopsMoves button{
+    flex-direction:column;gap:2px;min-height:50px;width:clamp(46px,16.8vw,64px);
+    padding:4px 0;border-radius:15px;font-size:12px
+  }
+  #hoopsMoves svg{width:18px;height:18px}
+}
+@media(max-width:540px) and (orientation:portrait){
+  .hud:has(#hoopsMoves:not([hidden])) #task:not([hidden]){max-width:94vw;text-wrap:balance}
+}
